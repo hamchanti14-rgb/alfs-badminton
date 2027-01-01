@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ALFS Badminton Association — Hapur</title>
+  <title>ALFS Badminton Association — Hapur | Prime X</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #040914;
-      --surface: #0b1628;
-      --surface-2: #112240;
+      --bg: #07111c;
+      --surface: #0c1b28;
+      --surface-2: #112638;
+      --a: #06d9b9;
+      --b: #ffbb61;
       --red: #e63946;
-      --red-hover: #c92a37;
       --gold: #f5c542;
-      --green: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #eff9fd;
+      --muted: #8fa8b3;
       --border: rgba(255, 255, 255, 0.12);
     }
     [data-theme="light"] {
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --text: #0a192f;
@@ -31,159 +31,170 @@
     *::-webkit-scrollbar { display: none; }
     html, body {
       min-height: 100%; width: 100%;
-      background: radial-gradient(circle at 15% 15%, rgba(230,57,70,0.14), transparent 40%), var(--bg);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(6, 217, 185, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 187, 97, 0.08), transparent 40%),
+        var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
     input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
       -webkit-text-fill-color: #ffffff !important;
-      -webkit-box-shadow: 0 0 0px 1000px #071224 inset !important;
+      -webkit-box-shadow: 0 0 0px 1000px #071220 inset !important;
     }
 
-    /* LIVE TICKER */
+    /* LIVE TICKER BAR */
     #admin-ticker-bar {
       display: none; position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 400;
-      background: linear-gradient(90deg, #071224, #2a0a12, #071224);
-      border-bottom: 1.5px solid var(--gold); color: #fff; font-size: 12px; font-weight: 800;
+      background: linear-gradient(90deg, #071220, #0d2b36, #071220);
+      border-bottom: 1.5px solid var(--a); color: #fff; font-size: 12px; font-weight: 800;
       align-items: center; overflow: hidden; white-space: nowrap;
     }
-    .ticker-badge { background: var(--red); color: #fff; padding: 0 12px; height: 100%; display: inline-flex; align-items: center; font-weight: 900; z-index: 2; flex-shrink: 0; }
+    .ticker-badge { background: var(--a); color: #041b1e; padding: 0 12px; height: 100%; display: inline-flex; align-items: center; font-weight: 900; z-index: 2; flex-shrink: 0; }
     .ticker-track { display: inline-block; padding-left: 100%; animation: marqueeScroll 20s linear infinite; }
     @keyframes marqueeScroll { to { transform: translateX(-100%); } }
     body.has-ticker .sidebar { top: 34px; }
-    body.has-ticker .main-area { padding-top: 54px; }
+    body.has-ticker .main-area { padding-top: 52px; }
 
-    /* SCORE VFX OVERLAY */
+    /* PRIME X LOWER-THIRD CUE OVERLAY (FOR ALL 52 TICKERS) */
     #fx-overlay {
-      position: fixed; inset: 0; z-index: 9000; pointer-events: none;
-      display: none; align-items: center; justify-content: center; flex-direction: column;
-      background: radial-gradient(circle, rgba(230,57,70,0.38) 0%, rgba(4,9,20,0.78) 100%);
-      animation: fxFade 1.5s ease forwards;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 9000;
+      display: none; width: min(94vw, 640px);
+      background: linear-gradient(105deg, #07202dea, #0d2e39fb 65%, #0c1c29fa);
+      border: 1px solid rgba(6,217,185,0.45); border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65); overflow: hidden;
+      animation: cueIn 0.45s cubic-bezier(.14,.81,.17,1) forwards;
     }
-    #fx-overlay.show { display: flex; }
-    .fx-banner { font-size: clamp(32px, 7vw, 64px); font-weight: 900; color: var(--gold); text-shadow: 0 0 28px var(--red); animation: fxPop 0.5s ease forwards; text-align: center; }
-    .fx-sub { margin-top: 8px; font-size: 16px; font-weight: 800; color: #fff; background: var(--red); padding: 6px 18px; border-radius: 999px; border: 1px solid var(--gold); }
-    @keyframes fxPop { from { transform: scale(0.4); } to { transform: scale(1); } }
-    @keyframes fxFade { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+    #fx-overlay.show { display: grid; grid-template-columns: 76px 1fr; }
+    .fx-icon { background: var(--tone, var(--a)); color: #041b1e; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+    .fx-body { padding: 12px 16px; }
+    .fx-kicker { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: var(--tone, var(--a)); text-transform: uppercase; }
+    .fx-title { font-size: 24px; font-weight: 900; color: #fff; text-transform: uppercase; }
+    .fx-sub { font-size: 12px; color: #bcd9e0; font-weight: 600; margin-top: 2px; }
+    @keyframes cueIn { from { opacity: 0; transform: translate(-50%, 26px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
     /* WELCOME SCREEN */
     #welcome-screen {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at center, #0f2342 0%, #030712 75%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      background: radial-gradient(circle at center, #0e2836 0%, #050c14 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
     #welcome-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-logo-img { width: 190px; height: 190px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(245,197,66,0.45)); animation: logoPop 1.3s ease-in-out infinite alternate; }
+    .splash-logo-img { width: 185px; height: 185px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(6,217,185,0.35)); animation: logoPop 1.3s ease-in-out infinite alternate; }
     @keyframes logoPop { from { transform: scale(0.95); } to { transform: scale(1.04); } }
     .splash-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #fff; text-align: center; }
-    .splash-sub { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 2px; }
-    .skip-splash-btn { margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .splash-sub { font-size: 12px; color: var(--a); font-weight: 800; letter-spacing: 2.5px; }
+    .skip-splash-btn { margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: rgba(6,217,185,0.12); border: 1px solid var(--a); color: var(--a); font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* AUTH GATE */
+    /* AUTH GATE — MOBILE OTP + EMAIL OTP + SIGN UP */
     #auth-gate { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { width: 100%; max-width: 410px; background: rgba(11,22,40,0.95); border: 1px solid var(--border); border-radius: 20px; padding: 26px 24px; color: #fff; }
+    .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(6,217,185,0.28); border-radius: 18px; padding: 26px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
     .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 16px; }
-    .brand-logo-img { width: 104px; height: 104px; object-fit: contain; margin-bottom: 6px; }
+    .brand-logo-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 6px; }
     .brand-header h1 { font-size: 21px; font-weight: 900; }
-    .brand-header h1 span { color: var(--red); }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; }
-    .auth-tab { padding: 9px; border: none; border-radius: 8px; background: transparent; color: #94a3b8; font-weight: 700; cursor: pointer; }
-    .auth-tab.active { background: var(--red); color: #fff; }
+    .brand-header h1 span { color: var(--a); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 16px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; }
+    .auth-tab { padding: 8px 4px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .auth-tab.active { background: var(--a); color: #041b1e; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #071224; color: #fff; font-size: 14px; outline: none; font-family: inherit;
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #071220; color: #fff; font-size: 14px; outline: none; font-family: inherit;
     }
-    .btn { width: 100%; padding: 11px 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: var(--red); color: #fff; }
-    .btn-gold { background: var(--gold); color: #040914; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--a); }
+    .btn { width: 100%; padding: 11px 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: var(--a); color: #041b1e; }
+    .btn-amber { background: var(--b); color: #07111c; }
     .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
     .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; }
     .toggle-otp-link { display: block; text-align: center; margin-top: 12px; font-size: 12px; color: var(--muted); cursor: pointer; text-decoration: underline; }
     #otp-step-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
     #auth-msg { margin-top: 12px; font-size: 12px; text-align: center; min-height: 16px; font-weight: 600; }
     .msg-ok { color: #4ade80; }
-    .msg-err { color: #f87171; }
+    .msg-err { color: #ff8080; }
 
     /* APP SHELL */
     #app-shell { display: none; min-height: 100vh; }
     .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 248px; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 5px; z-index: 100; }
     .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
     .sb-brand img { width: 34px; height: 34px; object-fit: contain; }
-    .sb-brand span { font-size: 14px; font-weight: 900; color: var(--text); }
-    .profile-mini { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); margin-bottom: 6px; cursor: pointer; }
-    .avatar-round { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; flex-shrink: 0; border: 2px solid var(--gold); }
+    .sb-brand span { font-size: 14px; font-weight: 900; color: var(--a); }
+    .profile-mini { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(6,217,185,0.08); border: 1px solid rgba(6,217,185,0.28); margin-bottom: 6px; cursor: pointer; }
+    .avatar-round { width: 40px; height: 40px; border-radius: 50%; background: var(--a); color: #041b1e; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid var(--b); }
     .avatar-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; }
-    .nav-item.active, .nav-item:hover { background: var(--red); color: #fff; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; }
+    .nav-item.active, .nav-item:hover { background: rgba(6,217,185,0.18); color: var(--a); }
     .main-area { margin-left: 248px; padding: 20px 24px 92px; min-height: 100vh; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
     .theme-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .view-section { display: none; }
     .view-section.active { display: block; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    /* CRICBUZZ-STYLE STRIP & MATCH CARDS */
-    .cb-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scroll-behavior: smooth; }
+    /* MATCH CENTER & RANKINGS */
+    .cb-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
     .cb-match-card { min-width: 255px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; flex-shrink: 0; }
-    .cb-match-card.live { border-color: var(--gold); }
-    .badge-live { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(230,57,70,0.22); color: #ff6b78; font-size: 10px; font-weight: 800; }
-    .fixture-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,0.22); border: 1px solid var(--border); margin-top: 10px; flex-wrap: wrap; }
-
-    /* CRICBUZZ-STYLE RANKING TABS */
+    .cb-match-card.live { border-color: var(--a); }
+    .badge-live { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(6,217,185,0.2); color: var(--a); font-size: 10px; font-weight: 800; }
     .pill-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .pill-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .pill-tab.active { background: var(--gold); color: #040914; border-color: var(--gold); }
+    .pill-tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pill-tab.active { background: var(--a); color: #041b1e; border-color: var(--a); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--gold); font-weight: 800; }
+    th { color: var(--b); font-weight: 800; }
     .rank-badge { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; }
     .rank-1 { background: #f5c542; color: #040914; }
     .rank-2 { background: #cbd5e1; color: #040914; }
     .rank-3 { background: #cd7f32; color: #fff; }
 
     /* SOCIAL FEED */
-    .post-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 12px; }
-    .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-top: 10px; }
+    .post-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
     .post-actions { display: flex; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .post-btn { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .post-btn { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
     .post-btn.liked { color: var(--red); }
 
-    /* LIVE COMMENTARY BOX */
+    /* COMMENTARY & PRIME X SCOREBOARD */
     .comm-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .comm-item { padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,0.28); border-left: 3px solid var(--gold); font-size: 13px; line-height: 1.4; }
-    .comm-score { color: var(--gold); font-weight: 900; margin-right: 6px; }
-
-    /* PROFILE & GALLERY */
-    .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .stat-box { background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-val { font-size: 22px; font-weight: 900; color: var(--gold); }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
-    .gallery-item { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1 / 1; background: #071224; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .comm-item { padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,0.28); border-left: 3px solid var(--a); font-size: 13px; }
+    .comm-score { color: var(--b); font-weight: 900; margin-right: 6px; }
+    .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; background: #0a1a28; border-radius: 12px; padding: 14px; border: 1px solid rgba(6,217,185,0.35); }
+    .score-num { font-size: 46px; font-weight: 900; color: var(--a); }
+    .pips { display: flex; gap: 4px; justify-content: center; margin-top: 10px; }
+    .pip { width: 18px; height: 10px; transform: skew(-10deg); }
 
     /* 3D COURT */
     .court-3d-wrap { perspective: 900px; margin: 16px auto; max-width: 540px; }
-    .court-3d { position: relative; width: 100%; aspect-ratio: 13.4 / 6.1; background: linear-gradient(180deg, #0b5c4c 0%, #0f8a72 100%); border: 3px solid #fff; transform: rotateX(24deg); border-radius: 8px; box-shadow: 0 22px 40px rgba(0,0,0,0.45); cursor: crosshair; overflow: hidden; }
+    .court-3d { position: relative; width: 100%; aspect-ratio: 13.4 / 6.1; background: linear-gradient(180deg, #0b5c4c 0%, #0f8a72 100%); border: 3px solid #fff; transform: rotateX(24deg); border-radius: 8px; cursor: crosshair; overflow: hidden; }
     .court-net { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #fff; transform: translateX(-50%); }
     .court-line-h { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.85); }
-    .shuttle-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 2px solid #fff; transform: translate(-50%, -50%); display: none; }
-    .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; background: rgba(0,0,0,0.28); border-radius: 14px; padding: 14px; border: 1px solid var(--border); }
-    .score-num { font-size: 44px; font-weight: 900; color: var(--gold); }
+    .shuttle-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--b); border: 2px solid #fff; transform: translate(-50%, -50%); display: none; }
+
+    /* 52 TICKERS GRID */
+    .ticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; }
+    .t-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid #304654; background: #132532; color: #eff9fd; text-align: left; cursor: pointer; font-size: 11.5px; font-weight: 700; }
+    .t-btn:hover { border-color: var(--a); }
+    .t-btn span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat-box { background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 900; color: var(--a); }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+    .gallery-item { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1 / 1; background: #071220; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; z-index: 600; padding: 16px; }
-    .modal-box { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; color: var(--text); text-align: center; }
+    .modal-box { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--a); border-radius: 16px; padding: 18px; color: var(--text); text-align: center; }
     #camera-video { width: 100%; border-radius: 12px; background: #000; margin: 12px 0; aspect-ratio: 1/1; object-fit: cover; }
     .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
 
     .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 8px 4px; z-index: 200; justify-content: space-around; }
     @media (max-width: 820px) {
@@ -196,55 +207,77 @@
 </head>
 <body>
 
-  <!-- SCORE VFX OVERLAY -->
+  <!-- PRIME X LOWER-THIRD CUE OVERLAY -->
   <div id="fx-overlay">
-    <div class="fx-banner" id="fx-title">SMASH!</div>
-    <div class="fx-sub" id="fx-sub">POINT SCORED</div>
+    <div class="fx-icon" id="fx-icon">PT</div>
+    <div class="fx-body">
+      <div class="fx-kicker" id="fx-kicker">SCORING HEROES / PRIME X</div>
+      <div class="fx-title" id="fx-title">RALLY POINT</div>
+      <div class="fx-sub" id="fx-sub">Point secured</div>
+    </div>
   </div>
 
   <!-- ADMIN LIVE TICKER BAR -->
   <div id="admin-ticker-bar">
-    <span class="ticker-badge">🔴 LIVE</span>
-    <span class="ticker-track" id="ticker-live-text">ALFS Badminton Association (Hapur) • Live Match Broadcast Active</span>
+    <span class="ticker-badge">● LIVE</span>
+    <span class="ticker-track" id="ticker-live-text">ALFS Badminton Association (Hapur) • Prime X Live Broadcast Active</span>
   </div>
 
   <!-- 1. WELCOME SCREEN -->
   <div id="welcome-screen">
     <img src="/logo.png" alt="ALFS Logo" class="splash-logo-img" onerror="handleLogoError(this)" />
     <div class="splash-title">ALFS Badminton Association</div>
-    <div class="splash-sub">HAPUR • LIVE SCORING</div>
+    <div class="splash-sub">HAPUR • PRIME X LIVE SCORING</div>
     <button class="skip-splash-btn" onclick="hideWelcome()">Enter App →</button>
   </div>
 
-  <!-- 2. AUTH GATE -->
+  <!-- 2. AUTH GATE (MOBILE OTP + EMAIL OTP + SIGN UP) -->
   <div id="auth-gate">
     <div class="auth-card">
       <div class="brand-header">
         <img src="/logo.png" alt="ALFS Logo" class="brand-logo-img" onerror="handleLogoError(this)" />
         <h1>ALFS <span>Badminton</span></h1>
-        <p style="font-size:12px;color:var(--muted);">Hapur Association • Secure Login</p>
+        <p style="font-size:12px;color:var(--muted);">Mobile OTP • Email OTP • Secure Login</p>
       </div>
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Login</button>
-        <button class="auth-tab" id="tab-btn-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+        <button class="auth-tab active" id="tab-btn-mobile" onclick="switchAuthTab('mobile')">📱 Mobile OTP</button>
+        <button class="auth-tab" id="tab-btn-email" onclick="switchAuthTab('email')">📧 Email OTP</button>
+        <button class="auth-tab" id="tab-btn-signup" onclick="switchAuthTab('signup')">✨ Sign Up</button>
       </div>
-      <div id="login-form">
-        <div class="form-group"><label>Email or Mobile Number</label><input type="text" id="login-identifier" autocomplete="off" placeholder="player@gmail.com or +919876543210" /></div>
-        <button class="btn btn-primary" onclick="sendOtp('login')">Send OTP</button>
+
+      <!-- MOBILE OTP FORM -->
+      <div id="mobile-form">
+        <div class="form-group">
+          <label>Mobile Number (+91)</label>
+          <input type="tel" id="login-mobile" maxlength="13" autocomplete="off" placeholder="+91 9876543210" />
+        </div>
+        <button class="btn btn-primary" onclick="sendOtp('mobile')">Send Mobile OTP</button>
       </div>
+
+      <!-- EMAIL OTP FORM -->
+      <div id="email-form" style="display:none;">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" autocomplete="off" placeholder="player@gmail.com" />
+        </div>
+        <button class="btn btn-primary" onclick="sendOtp('email')">Send Email OTP</button>
+      </div>
+
+      <!-- SIGN UP FORM -->
       <div id="signup-form" style="display:none;">
         <div class="form-group"><label>Full Name</label><input type="text" id="su-name" autocomplete="off" placeholder="Full Name" /></div>
-        <div class="form-group"><label>Mobile Number</label><input type="tel" id="su-phone" maxlength="13" autocomplete="off" placeholder="10-digit mobile" /></div>
+        <div class="form-group"><label>Mobile Number (+91)</label><input type="tel" id="su-phone" maxlength="13" autocomplete="off" placeholder="10-digit mobile" /></div>
         <div class="form-group"><label>Email Address</label><input type="email" id="su-email" autocomplete="off" placeholder="you@gmail.com" /></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="form-group"><label>Age</label><input type="number" id="su-age" placeholder="22" /></div>
           <div class="form-group"><label>Pincode</label><input type="text" id="su-pincode" placeholder="245101" /></div>
         </div>
-        <button class="btn btn-primary" onclick="sendOtp('signup')">Create Account & Send OTP</button>
+        <button class="btn btn-amber" onclick="sendOtp('signup')">Create Account & Send OTP</button>
       </div>
+
       <span class="toggle-otp-link" onclick="toggleOtpBox()">Already received an OTP? Enter it here</span>
       <div id="otp-step-box">
-        <div class="form-group"><label>Verification Code (6 or 8 digits)</label><input type="text" id="otp-code" maxlength="8" inputmode="numeric" placeholder="Enter code" style="letter-spacing:4px;font-weight:800;text-align:center;" /></div>
+        <div class="form-group"><label>Verification Code (6 or 8 digits)</label><input type="text" id="otp-code" maxlength="8" inputmode="numeric" placeholder="Enter OTP" style="letter-spacing:4px;font-weight:800;text-align:center;" /></div>
         <button class="btn btn-primary" onclick="verifyOtp()">Verify & Enter App</button>
       </div>
       <div id="auth-msg"></div>
@@ -254,42 +287,39 @@
   <!-- 3. MAIN APP SHELL -->
   <div id="app-shell">
     <aside class="sidebar">
-      <div class="sb-brand"><img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" /><span>ALFS HAPUR</span></div>
+      <div class="sb-brand"><img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" /><span>ALFS PRIME X</span></div>
       <div class="profile-mini" onclick="openTab('profile')">
         <div class="avatar-round" id="sb-avatar">AL</div>
         <div style="overflow:hidden;">
           <div id="sb-name" style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Player</div>
-          <div id="sb-role" style="font-size:11px;color:var(--gold);font-weight:600;">Member</div>
+          <div id="sb-role" style="font-size:11px;color:var(--a);font-weight:700;">Member</div>
         </div>
       </div>
       <button class="nav-item active" onclick="openTab('matches', this)">🏟️ Match Center</button>
       <button class="nav-item" onclick="openTab('rankings', this)">🏆 Rankings</button>
       <button class="nav-item" onclick="openTab('feed', this)">💬 Social Feed</button>
       <button class="nav-item" onclick="openTab('scorer', this)">🏸 3D Court Scorer</button>
+      <button class="nav-item" onclick="openTab('tickers', this)">📺 52 Tickers & FX</button>
       <button class="nav-item" onclick="openTab('profile', this)">👤 Profile & Share</button>
       <button class="nav-item" onclick="openTab('gallery', this)">🖼️ Gallery</button>
-      <button class="nav-item" id="admin-nav-btn" style="display:none;" onclick="openTab('admin', this)">🛡️ Admin Tickers & FX</button>
-      <button class="nav-item" style="margin-top:auto;color:#f87171;" onclick="logoutUser()">🚪 Logout</button>
+      <button class="nav-item" style="margin-top:auto;color:#ff8080;" onclick="logoutUser()">🚪 Logout</button>
     </aside>
 
     <main class="main-area">
       <div class="topbar">
-        <h2 style="font-size:18px;font-weight:900;">ALFS <span style="color:var(--red);">Badminton</span></h2>
+        <h2 style="font-size:18px;font-weight:900;">ALFS <span style="color:var(--a);">Badminton</span></h2>
         <div style="display:flex;gap:8px;">
-          <button class="theme-btn" id="voice-btn" onclick="toggleVoiceComm()">🔇 Voice Comm</button>
+          <button class="theme-btn" id="voice-btn" onclick="toggleVoiceComm()">🔇 Voice</button>
           <button class="theme-btn" onclick="toggleTheme()">🌗 Theme</button>
         </div>
       </div>
 
-      <!-- 1. MATCH CENTER (CRICBUZZ STYLE) -->
+      <!-- 1. MATCH CENTER -->
       <section id="tab-matches" class="view-section active">
         <div class="card">
           <h3 style="margin-bottom:10px;">🏟️ Live Match Center (ALFS Priority → API)</h3>
-          <div class="cb-strip" id="cb-live-strip">
-            <p style="font-size:13px;color:var(--muted);">No live matches yet. Start one below!</p>
-          </div>
+          <div class="cb-strip" id="cb-live-strip"><p style="font-size:13px;color:var(--muted);">No live matches yet. Start one below!</p></div>
         </div>
-
         <div class="grid-2">
           <div class="card">
             <h3 style="margin-bottom:10px;">🏸 Start Single Match</h3>
@@ -297,28 +327,25 @@
             <div class="form-group"><label>Player B / Team B</label><input type="text" id="m-player-b" placeholder="e.g. Rahul" /></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <div class="form-group"><label>Type</label><select id="m-type"><option value="Singles">Singles</option><option value="Doubles">Doubles</option></select></div>
-              <div class="form-group"><label>Points (BWF)</label><select id="m-points"><option value="21">3 × 21 (Cap 30)</option><option value="15">3 × 15 (Cap 21)</option></select></div>
+              <div class="form-group"><label>Points</label><select id="m-points"><option value="21">3 × 21 (Cap 30)</option><option value="15">3 × 15 (Cap 21)</option></select></div>
             </div>
             <button class="btn btn-primary" onclick="createAndStartMatch()">▶ Start Match Now</button>
           </div>
           <div class="card">
             <h3 style="margin-bottom:10px;">🏆 Create & Start Tournament</h3>
             <div class="form-group"><label>Tournament Name</label><input type="text" id="t-name" placeholder="e.g. ALFS Hapur Open 2027" /></div>
-            <div class="form-group"><label>Format</label><select id="t-format"><option value="Knockout">Knockout</option><option value="League">League / Round Robin</option></select></div>
+            <div class="form-group"><label>Format</label><select id="t-format"><option value="Knockout">Knockout</option><option value="League">League</option></select></div>
             <div class="form-group"><label>Players (comma separated)</label><input type="text" id="t-players" placeholder="Hemanth, Rahul, Arjun, Vivek" /></div>
-            <button class="btn btn-gold" onclick="createTournament()">⚡ Create Fixtures</button>
+            <button class="btn btn-amber" onclick="createTournament()">⚡ Create Fixtures</button>
           </div>
         </div>
-
         <div class="card">
-          <h3 style="margin-bottom:6px;">🎙️ Live Commentary for Viewers</h3>
-          <div class="comm-list" id="mc-comm-list">
-            <div class="comm-item">Match commentary will appear here ball-by-ball / point-by-point.</div>
-          </div>
+          <h3 style="margin-bottom:6px;">🎙️ Live Commentary</h3>
+          <div class="comm-list" id="mc-comm-list"><div class="comm-item">Point-by-point commentary will appear here.</div></div>
         </div>
       </section>
 
-      <!-- 2. CRICBUZZ-STYLE RANKINGS -->
+      <!-- 2. RANKINGS -->
       <section id="tab-rankings" class="view-section">
         <div class="card">
           <h3 style="margin-bottom:10px;">🏆 ALFS Rankings Leaderboard</h3>
@@ -328,57 +355,73 @@
             <button class="pill-tab" onclick="setRankCat('Mixed', this)">Mixed</button>
           </div>
           <table>
-            <thead><tr><th>Rank</th><th>Player</th><th>M</th><th>W/L</th><th>Win%</th><th>Pts</th></tr></thead>
-            <tbody id="rankings-body"><tr><td colspan="6">Loading rankings...</td></tr></tbody>
+            <thead><tr><th>#</th><th>Player</th><th>M</th><th>W/L</th><th>Win%</th><th>Pts</th></tr></thead>
+            <tbody id="rankings-body"><tr><td colspan="6">Loading...</td></tr></tbody>
           </table>
         </div>
       </section>
 
-      <!-- 3. PLAYERS SOCIAL MEDIA FEED -->
+      <!-- 3. SOCIAL FEED -->
       <section id="tab-feed" class="view-section">
         <div class="card">
           <h3 style="margin-bottom:10px;">💬 Players Social Feed</h3>
-          <div class="form-group">
-            <textarea id="post-text" rows="2" placeholder="Share your match win, practice moment, or challenge players..."></textarea>
-          </div>
+          <div class="form-group"><textarea id="post-text" rows="2" placeholder="Share your match update or challenge players..."></textarea></div>
           <input type="file" id="post-photo-input" accept="image/*" style="display:none;" onchange="previewPostPhoto(event)" />
-          <div id="post-preview-wrap" style="margin-bottom:10px;display:none;">
-            <img id="post-preview-img" style="max-height:160px;border-radius:10px;" />
-          </div>
+          <div id="post-preview-wrap" style="margin-bottom:10px;display:none;"><img id="post-preview-img" style="max-height:150px;border-radius:10px;" /></div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('post-photo-input').click()">📷 Add Photo</button>
-            <button class="btn btn-primary btn-sm" onclick="createSocialPost()">🚀 Post Update</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('post-photo-input').click()">📷 Photo</button>
+            <button class="btn btn-primary btn-sm" onclick="createSocialPost()">🚀 Post</button>
           </div>
         </div>
         <div id="social-feed-list"></div>
       </section>
 
-      <!-- 4. 3D COURT SCORER + LIVE COMMENTARY -->
+      <!-- 4. 3D COURT SCORER -->
       <section id="tab-scorer" class="view-section">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <strong id="scorer-title">Live 3D Court Scorer</strong>
-            <select id="pt-mode" style="padding:6px 10px;border-radius:8px;background:#071224;color:#fff;border:1px solid var(--border);">
+            <select id="pt-mode" style="padding:6px 10px;border-radius:8px;background:#071220;color:#fff;border:1px solid var(--border);">
               <option value="21">BWF 21 (Cap 30)</option>
               <option value="15">BWF 15 (Cap 21)</option>
             </select>
           </div>
           <div class="scoreboard">
             <div><div id="lbl-player-a" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER A</div><div class="score-num" id="score-a">0</div></div>
-            <div style="font-weight:800;color:var(--red);">VS</div>
-            <div><div id="lbl-player-b" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER B</div><div class="score-num" id="score-b">0</div></div>
+            <div style="font-weight:800;color:var(--b);">VS</div>
+            <div><div id="lbl-player-b" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER B</div><div class="score-num" id="score-b" style="color:var(--b);">0</div></div>
           </div>
+          <div class="pips" id="rally-pips"></div>
           <div class="court-3d-wrap">
             <div class="court-3d" id="badminton-court" onclick="onCourtClick(event)">
               <div class="court-net"></div><div class="court-line-h"></div><div class="shuttle-dot" id="shuttle-dot"></div>
             </div>
           </div>
           <button class="btn btn-secondary" onclick="resetMatch()">Reset Match</button>
-          <div class="comm-list" id="scorer-comm-list" style="margin-top:12px;"></div>
+          <div class="comm-list" id="scorer-comm-list"></div>
         </div>
       </section>
 
-      <!-- 5. PROFILE TAB -->
+      <!-- 5. 52 TICKERS & BROADCAST FX STUDIO -->
+      <section id="tab-tickers" class="view-section">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h3>📺 Prime X — 52 Broadcast Tickers</h3>
+            <a href="/tickers.html" target="_blank" class="btn btn-amber btn-sm" style="text-decoration:none;">Open Full OBS Suite ↗</a>
+          </div>
+          <div class="form-group" id="admin-ticker-edit" style="display:none;">
+            <label>Live Top Ticker Text (Admin Only)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="admin-ticker-input" value="ALFS Badminton Association (Hapur) • Prime X Live Broadcast Active" />
+              <button class="btn btn-primary btn-sm" onclick="updateTickerText()">Update</button>
+              <button class="btn btn-secondary btn-sm" onclick="toggleTickerBar()">Show/Hide</button>
+            </div>
+          </div>
+          <div class="ticker-grid" id="ticker-52-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. PROFILE -->
       <section id="tab-profile" class="view-section">
         <div class="card">
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -386,7 +429,7 @@
             <div style="flex:1;min-width:180px;">
               <h3 id="prof-name" style="font-size:20px;font-weight:800;">Player Name</h3>
               <p id="prof-email" style="font-size:13px;color:var(--muted);"></p>
-              <p id="prof-phone" style="font-size:13px;color:var(--gold);font-weight:600;"></p>
+              <p id="prof-phone" style="font-size:13px;color:var(--a);font-weight:600;"></p>
             </div>
           </div>
           <input type="file" id="photo-upload-input" accept="image/*" style="display:none;" onchange="handleFileUpload(event)" />
@@ -405,33 +448,15 @@
         </div>
       </section>
 
-      <!-- 6. GALLERY TAB -->
+      <!-- 7. GALLERY -->
       <section id="tab-gallery" class="view-section">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3>🖼️ Player & Match Gallery</h3>
+            <h3>🖼️ Gallery</h3>
             <button class="btn btn-primary btn-sm" onclick="document.getElementById('gallery-upload-input').click()">+ Upload</button>
           </div>
           <input type="file" id="gallery-upload-input" accept="image/*" style="display:none;" onchange="uploadGalleryPhoto(event)" />
           <div class="gallery-grid" id="gallery-grid"><p style="font-size:13px;color:var(--muted);">No photos yet.</p></div>
-        </div>
-      </section>
-
-      <!-- 7. ADMIN TICKERS & FX -->
-      <section id="tab-admin" class="view-section">
-        <div class="card" style="border-color:var(--gold);">
-          <h3 style="color:var(--gold);margin-bottom:6px;">🛡️ Admin Broadcast Tickers & FX</h3>
-          <div class="form-group"><label>Live Ticker Text</label><input type="text" id="admin-ticker-input" value="ALFS Badminton Association (Hapur) • Live Match Broadcast Active" /></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-            <button class="btn btn-primary btn-sm" onclick="updateTickerText()">Update Ticker</button>
-            <button class="btn btn-secondary btn-sm" onclick="toggleTickerBar()">Show / Hide Ticker</button>
-          </div>
-          <div class="fx-grid">
-            <button class="btn btn-primary btn-sm" onclick="playFX('SMASH!','UNSTOPPABLE')">🔥 SMASH</button>
-            <button class="btn btn-gold btn-sm" onclick="playFX('GAME POINT','DECIDING RALLY')">🏆 GAME PT</button>
-            <button class="btn btn-primary btn-sm" onclick="playFX('MATCH POINT','FINAL POINT')">⚡ MATCH PT</button>
-            <button class="btn btn-secondary btn-sm" onclick="playFX('ACE!','SERVICE WINNER')">🚀 ACE</button>
-          </div>
         </div>
       </section>
     </main>
@@ -441,24 +466,49 @@
       <button class="nav-item" onclick="openTab('rankings', this)">🏆<span>Rank</span></button>
       <button class="nav-item" onclick="openTab('feed', this)">💬<span>Feed</span></button>
       <button class="nav-item" onclick="openTab('scorer', this)">🏸<span>Scorer</span></button>
-      <button class="nav-item" onclick="openTab('profile', this)">👤<span>Profile</span></button>
+      <button class="nav-item" onclick="openTab('tickers', this)">📺<span>52 FX</span></button>
     </nav>
   </div>
 
-  <!-- Modals -->
-  <div class="modal-backdrop" id="camera-modal">
-    <div class="modal-box"><h4>Take Profile Selfie</h4><video id="camera-video" autoplay playsinline muted></video><div style="display:flex;gap:8px;"><button class="btn btn-primary" onclick="captureCameraPhoto()">Capture</button><button class="btn btn-secondary" onclick="closeCameraModal()">Cancel</button></div></div>
-  </div>
-  <div class="modal-backdrop" id="shot-modal">
-    <div class="modal-box"><h4 id="shot-side-title">Point Won — Select Shot</h4><div class="shot-grid"><button class="btn btn-primary" onclick="recordShot('Smash')">Smash</button><button class="btn btn-primary" onclick="recordShot('Drop')">Drop</button><button class="btn btn-secondary" onclick="recordShot('Clear')">Clear</button><button class="btn btn-secondary" onclick="recordShot('Net')">Net</button><button class="btn btn-secondary" onclick="recordShot('Ace')">Ace</button><button class="btn btn-secondary" onclick="closeShotModal()">Cancel</button></div></div>
-  </div>
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="camera-modal"><div class="modal-box"><h4>Take Selfie</h4><video id="camera-video" autoplay playsinline muted></video><div style="display:flex;gap:8px;"><button class="btn btn-primary" onclick="captureCameraPhoto()">Capture</button><button class="btn btn-secondary" onclick="closeCameraModal()">Cancel</button></div></div></div>
+  <div class="modal-backdrop" id="shot-modal"><div class="modal-box"><h4 id="shot-side-title">Point Won — Select Shot</h4><div class="shot-grid"><button class="btn btn-primary" onclick="recordShot('Smash')">Smash</button><button class="btn btn-primary" onclick="recordShot('Drop')">Drop</button><button class="btn btn-secondary" onclick="recordShot('Clear')">Clear</button><button class="btn btn-secondary" onclick="recordShot('Net')">Net</button><button class="btn btn-secondary" onclick="recordShot('Ace')">Ace</button><button class="btn btn-secondary" onclick="closeShotModal()">Cancel</button></div></div></div>
 
   <script>
     const ADMIN_EMAIL = 'ham.chanti14@gmail.com';
+    const CUES_52 = [
+      ['01','RALLY POINT','SCORING','Point secured','#06d9b9','PT'],['02','DEUCE','SCORING','Scores tied','#ffbb61','='],
+      ['03','ADVANTAGE','SCORING','One point lead','#06d9b9','AD'],['04','GAME POINT','SCORING','One rally from game','#ffbb61','GP'],
+      ['05','MATCH POINT','SCORING','One rally from match','#ffbb61','MP'],['06','CHAMPIONSHIP PT','SCORING','Title on the line','#f5c542','CP'],
+      ['07','LOVE ALL','SCORING','Game begins 0-0','#06d9b9','0-0'],['08','CAP / SUDDEN DEATH','SCORING','Max point reached','#e63946','CAP'],
+      ['09','GOLDEN POINT','SCORING','Deciding rally','#f5c542','GP'],['10','SERVICE CHANGE','SCORING','Next service','#06d9b9','⇄'],
+      ['11','LEFT COURT SERVE','SCORING','Odd score','#73bafb','L'],['12','RIGHT COURT SERVE','SCORING','Even score','#73bafb','R'],
+      ['13','JUMP SMASH','SHOTS','Steep power winner','#06d9b9','SM'],['14','CROSS SMASH','SHOTS','Sharp cross angle','#06d9b9','XS'],
+      ['15','NET KILL','SHOTS','Fast tape tap','#06d9b9','NK'],['16','DROP SHOT','SHOTS','Touch & control','#06d9b9','DR'],
+      ['17','DECEPTIVE DROP','SHOTS','Disguised slice','#06d9b9','DD'],['18','CLEAR / TOSS','SHOTS','Deep baseline','#73bafb','CL'],
+      ['19','DRIVE WINNER','SHOTS','Flat exchange won','#06d9b9','DV'],['20','BACKHAND CLEAR','SHOTS','Deep recovery','#73bafb','BH'],
+      ['21','FLICK SERVE','SHOTS','Surprise serve','#ffbb61','FS'],['22','BODY SMASH','SHOTS','Cramped return','#ff6b78','BS'],
+      ['23','DEFENSIVE BLOCK','SHOTS','Counter punch','#06d9b9','BL'],['24','LOB WINNER','SHOTS','High baseline lift','#73bafb','LB'],
+      ['25','SHUTTLE OUT','FAULTS','Outside boundary','#ff6b78','OUT'],['26','NET FAULT','FAULTS','Tape contact','#ff6b78','NF'],
+      ['27','FOOT FAULT','FAULTS','Service violation','#ffb562','FF'],['28','DOUBLE HIT','FAULTS','Two contacts','#ffb562','2×'],
+      ['29','CARRY / SLING','FAULTS','Held on strings','#ffb562','CA'],['30','WRONG COURT','FAULTS','Parity error','#ffb562','WC'],
+      ['31','LET — REPLAY','FAULTS','Rally replayed','#73bafb','LET'],['32','YELLOW CARD','FAULTS','Warning issued','#f5c542','YC'],
+      ['33','RED CARD','FAULTS','Point penalty','#e63946','RC'],['34','BLACK CARD','FAULTS','Disqualified','#ef4444','BC'],
+      ['35','CHALLENGE','REVIEW','Review in progress','#ffbb61','CH'],['36','DECISION: IN','REVIEW','Clipped the line','#06d9b9','IN'],
+      ['37','DECISION: OUT','REVIEW','Missed the line','#e63946','OUT'],['38','UMPIRE CALL','REVIEW','Official ruling','#73bafb','✓'],
+      ['39','INTERVAL 60s','MATCH','Break in play','#73bafb','60s'],['40','CHANGE OF ENDS','MATCH','Switch sides','#73bafb','⇅'],
+      ['41','WARM-UP 2m','MATCH','Knocking up','#06d9b9','WU'],['42','TOSS WON','MATCH','Side selected','#f5c542','TS'],
+      ['43','GAME WON','MATCH','120s break','#06d9b9','G'],['44','MATCH WON','MATCH','Final result','#f5c542','W'],
+      ['45','DECIDING GAME','MATCH','Final game','#ffbb61','G3'],['46','PLAYER INTRO','INFO','Court walk-in','#06d9b9','ID'],
+      ['47','HEAD TO HEAD','INFO','Past record','#73bafb','H2H'],['48','RALLY STREAK','INFO','On fire run','#ffbb61','🔥'],
+      ['49','MEDICAL TIMEOUT','INFO','Brief pause','#e63946','MD'],['50','SHUTTLE CHANGE','INFO','Fresh shuttle','#e2f5ed','SH'],
+      ['51','COURT WIPE','INFO','Mopping mat','#73bafb','CW'],['52','ALFS HAPUR LIVE','INFO','Prime X Broadcast','#f5c542','AL']
+    ];
+
     let sb = null, activeEmail = '', currentUser = null, cameraStream = null;
     let currentProfile = { name: 'Player', phone: '', wins: 0, losses: 0, tournaments: 0, avatarUrl: '' };
-    let scoreA = 0, scoreB = 0, pendingSide = 'A', welcomeHidden = false;
-    let voiceEnabled = false, rankCat = 'Singles', pendingPostImg = '';
+    let scoreA = 0, scoreB = 0, pendingSide = 'A', welcomeHidden = false, voiceEnabled = false, pendingPostImg = '';
+    let rallyHistory = [];
     let matchesList = JSON.parse(localStorage.getItem('alfs_matches') || '[]');
     let externalMatches = [];
     let commentaryLog = JSON.parse(localStorage.getItem('alfs_comm') || '[]');
@@ -471,96 +521,39 @@
       else if (tried === 'jpg') { img.dataset.tried = 'logojpg'; img.src = '/logo.jpg'; }
       else { img.style.display = 'none'; }
     }
-    function playFX(title, sub) {
+    function playFX(title, sub, tone = '#06d9b9', icon = 'PT', kicker = 'SCORING HEROES / PRIME X') {
       const ov = document.getElementById('fx-overlay');
+      ov.style.setProperty('--tone', tone);
+      document.getElementById('fx-icon').textContent = icon;
+      document.getElementById('fx-kicker').textContent = kicker;
       document.getElementById('fx-title').textContent = title;
       document.getElementById('fx-sub').textContent = sub;
       ov.classList.remove('show'); void ov.offsetWidth; ov.classList.add('show');
-      setTimeout(() => ov.classList.remove('show'), 1550);
+      setTimeout(() => ov.classList.remove('show'), 2200);
     }
-    function toggleVoiceComm() {
-      voiceEnabled = !voiceEnabled;
-      document.getElementById('voice-btn').textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice Comm';
+    function render52Tickers() {
+      document.getElementById('ticker-52-grid').innerHTML = CUES_52.map(c =>
+        `<button class="t-btn" onclick="playFX('${c[1]}','${c[3]}','${c[4]}','${c[5]}','${c[2]}')">${c[0]} / ${c[1]}<span>${c[2]} • ${c[3]}</span></button>`
+      ).join('');
     }
-    function speakLine(text) {
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.rate = 1.05; window.speechSynthesis.speak(u);
-      } catch (_) {}
-    }
+    function toggleVoiceComm() { voiceEnabled = !voiceEnabled; document.getElementById('voice-btn').textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice'; }
+    function speakLine(text) { if (!voiceEnabled || !('speechSynthesis' in window)) return; try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; window.speechSynthesis.speak(u); } catch (_) {} }
     function addCommentary(scoreStr, text) {
       commentaryLog.unshift({ score: scoreStr, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      commentaryLog = commentaryLog.slice(0, 40);
-      localStorage.setItem('alfs_comm', JSON.stringify(commentaryLog));
-      renderCommentary();
-      speakLine(`${scoreStr}. ${text}`);
+      commentaryLog = commentaryLog.slice(0, 40); localStorage.setItem('alfs_comm', JSON.stringify(commentaryLog));
+      renderCommentary(); speakLine(`${scoreStr}. ${text}`);
     }
     function renderCommentary() {
-      const html = commentaryLog.length
-        ? commentaryLog.map(c => `<div class="comm-item"><span class="comm-score">${c.score}</span>${c.text} <span style="color:var(--muted);font-size:11px;float:right;">${c.time}</span></div>`).join('')
-        : '<div class="comm-item">Match commentary will appear here point-by-point.</div>';
+      const html = commentaryLog.length ? commentaryLog.map(c => `<div class="comm-item"><span class="comm-score">${c.score}</span>${c.text} <span style="color:var(--muted);font-size:11px;float:right;">${c.time}</span></div>`).join('') : '<div class="comm-item">Point-by-point commentary will appear here.</div>';
       document.getElementById('mc-comm-list').innerHTML = html;
       document.getElementById('scorer-comm-list').innerHTML = html;
     }
 
-    // SOCIAL FEED
-    function previewPostPhoto(e) {
-      const file = e.target.files?.[0]; if (!file) return;
-      const r = new FileReader();
-      r.onloadend = () => {
-        pendingPostImg = r.result;
-        document.getElementById('post-preview-img').src = r.result;
-        document.getElementById('post-preview-wrap').style.display = 'block';
-      };
-      r.readAsDataURL(file);
-    }
-    function createSocialPost() {
-      const text = document.getElementById('post-text').value.trim();
-      if (!text && !pendingPostImg) return;
-      socialPosts.unshift({
-        id: Date.now(),
-        author: currentProfile.name || currentUser?.email || 'Player',
-        text, img: pendingPostImg, likes: 0, liked: false,
-        time: new Date().toLocaleString([], { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })
-      });
-      try { localStorage.setItem('alfs_posts', JSON.stringify(socialPosts.slice(0, 20))); } catch (_) {}
-      document.getElementById('post-text').value = '';
-      pendingPostImg = '';
-      document.getElementById('post-preview-wrap').style.display = 'none';
-      renderSocialFeed();
-    }
-    function likePost(id) {
-      const p = socialPosts.find(x => x.id === id); if (!p) return;
-      p.liked = !p.liked; p.likes += p.liked ? 1 : -1;
-      localStorage.setItem('alfs_posts', JSON.stringify(socialPosts));
-      renderSocialFeed();
-    }
-    function renderSocialFeed() {
-      const box = document.getElementById('social-feed-list');
-      if (!socialPosts.length) { box.innerHTML = '<div class="card"><p style="font-size:13px;color:var(--muted);">No posts yet. Be the first player to post an update!</p></div>'; return; }
-      box.innerHTML = socialPosts.map(p => `
-        <div class="post-card">
-          <div class="post-head">
-            <div class="avatar-round" style="width:36px;height:36px;font-size:13px;">${(p.author || 'P').slice(0,2).toUpperCase()}</div>
-            <div><div style="font-weight:800;font-size:14px;">${p.author}</div><div style="font-size:11px;color:var(--muted);">${p.time}</div></div>
-          </div>
-          ${p.text ? `<p style="font-size:14px;line-height:1.45;">${p.text}</p>` : ''}
-          ${p.img ? `<img src="${p.img}" class="post-img" />` : ''}
-          <div class="post-actions">
-            <button class="post-btn ${p.liked ? 'liked' : ''}" onclick="likePost(${p.id})">${p.liked ? '❤️' : '🤍'} ${p.likes} Likes</button>
-            <button class="post-btn" onclick="navigator.clipboard?.writeText('${(p.text || 'ALFS Post').replace(/'/g,'')}')">🔗 Share</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // AUTH & BOOT
+    // AUTH & OTP (MOBILE + EMAIL + SIGN UP)
     function hideWelcome() { if (welcomeHidden) return; welcomeHidden = true; document.getElementById('welcome-screen').classList.add('hidden'); checkSession(); }
     async function bootApp() {
       try { const res = await fetch('/config'); const cfg = await res.json(); if (cfg.supabaseUrl && cfg.supabaseAnonKey) sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey); } catch (_) {}
-      setTimeout(hideWelcome, 2400);
+      setTimeout(hideWelcome, 2300);
     }
     async function checkSession() {
       if (!sb) { document.getElementById('auth-gate').style.display = 'flex'; return; }
@@ -568,10 +561,10 @@
       if (session && session.user) enterApp(session.user); else document.getElementById('auth-gate').style.display = 'flex';
     }
     function switchAuthTab(tab) {
-      document.getElementById('tab-btn-login').classList.toggle('active', tab === 'login');
-      document.getElementById('tab-btn-signup').classList.toggle('active', tab === 'signup');
-      document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
-      document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+      ['mobile','email','signup'].forEach(t => {
+        document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+        document.getElementById(t + '-form').style.display = t === tab ? 'block' : 'none';
+      });
       setMsg('');
     }
     function toggleOtpBox() { const b = document.getElementById('otp-step-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
@@ -579,20 +572,20 @@
     async function sendOtp(mode) {
       if (!sb) return setMsg('Supabase config missing.', true);
       let email = '';
-      if (mode === 'login') {
-        const raw = document.getElementById('login-identifier').value.trim();
-        if (!raw) return setMsg('Enter email or 10-digit mobile.', true);
-        const cleanPhone = raw.replace(/^\+91/, '').replace(/\D/g, '');
-        if (cleanPhone.length === 10 && !raw.includes('@')) {
-          const { data } = await sb.from('players').select('email').eq('phone', cleanPhone).maybeSingle();
-          if (!data || !data.email) return setMsg('Mobile not found. Login with Email first.', true);
-          email = data.email;
-        } else email = raw;
+      if (mode === 'mobile') {
+        const raw = document.getElementById('login-mobile').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
+        if (raw.length !== 10) return setMsg('Enter a valid 10-digit mobile number.', true);
+        const { data } = await sb.from('players').select('email').eq('phone', raw).maybeSingle();
+        if (!data || !data.email) return setMsg('Mobile not linked yet. Use Email OTP or Sign Up first.', true);
+        email = data.email;
+      } else if (mode === 'email') {
+        email = document.getElementById('login-email').value.trim();
+        if (!email.includes('@')) return setMsg('Enter a valid email address.', true);
       } else {
         email = document.getElementById('su-email').value.trim();
         const name = document.getElementById('su-name').value.trim();
         const phone = document.getElementById('su-phone').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
-        if (!name || !email || phone.length !== 10) return setMsg('Enter valid Name, Mobile & Email.', true);
+        if (!name || !email.includes('@') || phone.length !== 10) return setMsg('Enter valid Name, 10-digit Mobile & Email.', true);
         localStorage.setItem('alfs_pending_profile', JSON.stringify({ name, phone, email, age: Number(document.getElementById('su-age').value) || null, pincode: document.getElementById('su-pincode').value.trim() }));
       }
       activeEmail = email; document.getElementById('otp-step-box').style.display = 'block';
@@ -602,19 +595,17 @@
     }
     async function verifyOtp() {
       const token = document.getElementById('otp-code').value.trim();
-      const emailToUse = activeEmail || document.getElementById('su-email').value.trim() || document.getElementById('login-identifier').value.trim();
-      if (!emailToUse || !emailToUse.includes('@')) return setMsg('Enter email first.', true);
-      if (token.length < 6 || token.length > 8) return setMsg('Enter 6 or 8-digit OTP.', true);
+      const emailToUse = activeEmail || document.getElementById('login-email').value.trim() || document.getElementById('su-email').value.trim();
+      if (!emailToUse || !emailToUse.includes('@')) return setMsg('Enter your email first.', true);
+      if (token.length < 6 || token.length > 8) return setMsg('Enter the 6 or 8-digit OTP.', true);
       const { data, error } = await sb.auth.verifyOtp({ email: emailToUse, token, type: 'email' });
       if (error) return setMsg(error.message, true);
       const pending = localStorage.getItem('alfs_pending_profile');
       if (pending && data.user) { const p = JSON.parse(pending); await sb.from('players').upsert({ id: data.user.id, name: p.name, phone: p.phone, email: p.email, age: p.age, pincode: p.pincode }); localStorage.removeItem('alfs_pending_profile'); }
       enterApp(data.user);
     }
-    function renderAvatar(url, fallback) {
-      const a = document.getElementById('sb-avatar'), b = document.getElementById('prof-avatar-box');
-      if (url) { a.innerHTML = `<img src="${url}" />`; b.innerHTML = `<img src="${url}" />`; } else { a.textContent = fallback; b.textContent = fallback; }
-    }
+
+    function renderAvatar(url, fallback) { const a = document.getElementById('sb-avatar'), b = document.getElementById('prof-avatar-box'); if (url) { a.innerHTML = `<img src="${url}" />`; b.innerHTML = `<img src="${url}" />`; } else { a.textContent = fallback; b.textContent = fallback; } }
     async function enterApp(user) {
       currentUser = user;
       document.getElementById('auth-gate').style.display = 'none';
@@ -622,14 +613,14 @@
       const email = user.email || '', initials = email.slice(0,2).toUpperCase();
       document.getElementById('prof-email').textContent = email;
       if (email.toLowerCase() === ADMIN_EMAIL) {
-        document.getElementById('admin-nav-btn').style.display = 'flex';
         document.getElementById('admin-ticker-bar').style.display = 'flex';
+        document.getElementById('admin-ticker-edit').style.display = 'block';
         document.body.classList.add('has-ticker');
         document.getElementById('sb-role').textContent = 'Main Admin';
       }
       const saved = localStorage.getItem('alfs_avatar_' + email) || '';
       renderAvatar(saved, initials);
-      renderMatches(); fetchExternalMatches(); renderCommentary(); renderSocialFeed(); renderGallery();
+      render52Tickers(); renderMatches(); fetchExternalMatches(); renderCommentary(); renderSocialFeed(); renderGallery();
       if (sb) {
         const { data: prof } = await sb.from('players').select('*').eq('email', email).maybeSingle();
         if (prof) {
@@ -646,110 +637,35 @@
       }
     }
 
-    // MATCHES & RANKINGS
-    async function fetchExternalMatches() {
-      try {
-        const res = await fetch('/api/live-badminton'); const data = await res.json();
-        if (Array.isArray(data.matches) && data.matches.length) {
-          externalMatches = data.matches.slice(0, 8).map((m, i) => ({ id: 'ext-' + i, label: m.league?.name || 'International', a: m.teams?.home?.name || 'Team A', b: m.teams?.away?.name || 'Team B', pts: '21', status: m.status?.short || 'LIVE', isExternal: true }));
-          renderMatches();
-        }
-      } catch (_) {}
-    }
-    function createAndStartMatch() {
-      const a = document.getElementById('m-player-a').value.trim() || 'Player A';
-      const b = document.getElementById('m-player-b').value.trim() || 'Player B';
-      const type = document.getElementById('m-type').value, pts = document.getElementById('m-points').value;
-      const m = { id: Date.now(), label: `${type} Match`, a, b, pts, status: 'LIVE' };
-      matchesList.unshift(m); localStorage.setItem('alfs_matches', JSON.stringify(matchesList));
-      renderMatches(); launchMatchInScorer(a, b, pts, m.label);
-      addCommentary('0-0', `Match started: ${a} vs ${b} (${type}, ${pts} pts)`);
-      playFX('MATCH LIVE!', `${a} VS ${b}`);
-    }
-    function createTournament() {
-      const name = document.getElementById('t-name').value.trim() || 'ALFS Tournament';
-      const format = document.getElementById('t-format').value;
-      const players = document.getElementById('t-players').value.split(',').map(s => s.trim()).filter(Boolean);
-      if (players.length < 2) return alert('Enter at least 2 players.');
-      for (let i = 0; i < players.length; i += 2) matchesList.unshift({ id: Date.now() + i, label: `${name} (${format})`, a: players[i], b: players[i+1] || 'BYE', pts: '21', status: 'UPCOMING' });
-      localStorage.setItem('alfs_matches', JSON.stringify(matchesList));
-      renderMatches(); playFX('TOURNAMENT READY', name);
-    }
-    function renderMatches() {
-      const strip = document.getElementById('cb-live-strip');
-      const combined = [...matchesList.map(m => ({ ...m, isExternal: false })), ...externalMatches];
-      if (!combined.length) { strip.innerHTML = '<p style="font-size:13px;color:var(--muted);">No live matches yet. Start one below!</p>'; return; }
-      strip.innerHTML = combined.map(m => `
-        <div class="cb-match-card ${m.status === 'LIVE' ? 'live' : ''}" onclick="${m.isExternal ? '' : `launchMatchInScorer('${m.a.replace(/'/g,'')}','${m.b.replace(/'/g,'')}','${m.pts}','${m.label.replace(/'/g,'')}')`}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:10px;color:${m.isExternal ? 'var(--muted)' : 'var(--gold)'};font-weight:700;">${m.isExternal ? '🌐 API' : '🏠 ALFS'} • ${m.label}</span>
-            <span class="badge-live">${m.status}</span>
-          </div>
-          <div style="font-weight:800;font-size:14px;">${m.a}</div>
-          <div style="font-weight:800;font-size:14px;margin-top:2px;">${m.b}</div>
-        </div>
-      `).join('');
-    }
-    function setRankCat(cat, btn) {
-      rankCat = cat;
-      document.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); loadRankings();
-    }
-    async function loadRankings() {
-      const tbody = document.getElementById('rankings-body');
-      const { data } = await sb.from('public_player_cards').select('*').limit(50);
-      if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="6">No ranked players yet.</td></tr>'; return; }
-      const list = data.filter(p => (p.email || '').toLowerCase() !== ADMIN_EMAIL)
-        .map(p => { const w = p.wins || 0, l = p.losses || 0, m = w + l; return { name: p.name || 'Player', m, w, l, wp: m ? Math.round((w/m)*100) : 0, pts: w*3 + l + (p.tournaments||0)*2 }; })
-        .sort((a,b) => b.pts - a.pts);
-      tbody.innerHTML = list.map((p,i) => `<tr><td><span class="rank-badge rank-${i+1}">${i+1}</span></td><td><strong>${p.name}</strong></td><td>${p.m}</td><td>${p.w}/${p.l}</td><td>${p.wp}%</td><td><strong>${p.pts}</strong></td></tr>`).join('');
-    }
-
-    function launchMatchInScorer(a, b, pts, label) {
-      document.getElementById('lbl-player-a').textContent = a.toUpperCase();
-      document.getElementById('lbl-player-b').textContent = b.toUpperCase();
-      document.getElementById('pt-mode').value = pts;
-      document.getElementById('scorer-title').textContent = label || 'Live 3D Court Scorer';
-      resetMatch(); openTab('scorer');
-    }
-    function onCourtClick(e) {
-      const r = document.getElementById('badminton-court').getBoundingClientRect();
-      const x = ((e.clientX - r.left)/r.width)*100, y = ((e.clientY - r.top)/r.height)*100;
-      const dot = document.getElementById('shuttle-dot'); dot.style.left = x+'%'; dot.style.top = y+'%'; dot.style.display = 'block';
-      pendingSide = x < 50 ? 'B' : 'A';
-      const label = pendingSide === 'A' ? document.getElementById('lbl-player-a').textContent : document.getElementById('lbl-player-b').textContent;
-      document.getElementById('shot-side-title').textContent = `Point for ${label} — Select Shot`;
-      document.getElementById('shot-modal').style.display = 'flex';
-    }
-    function recordShot(shot) {
-      const target = Number(document.getElementById('pt-mode').value), cap = target === 15 ? 21 : 30;
-      if (pendingSide === 'A') scoreA++; else scoreB++;
-      document.getElementById('score-a').textContent = scoreA;
-      document.getElementById('score-b').textContent = scoreB;
-      const winner = pendingSide === 'A' ? document.getElementById('lbl-player-a').textContent : document.getElementById('lbl-player-b').textContent;
-      closeShotModal();
-      addCommentary(`${scoreA}-${scoreB}`, `${winner} wins the rally with a brilliant ${shot.toUpperCase()}!`);
-      playFX(shot.toUpperCase() + '!', `${winner} (${scoreA} - ${scoreB})`);
-      if ((scoreA >= target && scoreA - scoreB >= 2) || scoreA >= cap) playFX('GAME WON!', document.getElementById('lbl-player-a').textContent);
-      if ((scoreB >= target && scoreB - scoreA >= 2) || scoreB >= cap) playFX('GAME WON!', document.getElementById('lbl-player-b').textContent);
-    }
+    // MATCHES, RANKINGS, SOCIAL FEED, SCORER
+    async function fetchExternalMatches() { try { const res = await fetch('/api/live-badminton'); const data = await res.json(); if (Array.isArray(data.matches) && data.matches.length) { externalMatches = data.matches.slice(0,8).map((m,i) => ({ id:'ext-'+i, label:m.league?.name||'International', a:m.teams?.home?.name||'Team A', b:m.teams?.away?.name||'Team B', pts:'21', status:m.status?.short||'LIVE', isExternal:true })); renderMatches(); } } catch (_) {} }
+    function createAndStartMatch() { const a = document.getElementById('m-player-a').value.trim()||'Player A', b = document.getElementById('m-player-b').value.trim()||'Player B', type = document.getElementById('m-type').value, pts = document.getElementById('m-points').value; const m = { id:Date.now(), label:`${type} Match`, a, b, pts, status:'LIVE' }; matchesList.unshift(m); localStorage.setItem('alfs_matches', JSON.stringify(matchesList)); renderMatches(); launchMatchInScorer(a, b, pts, m.label); addCommentary('0-0', `Match started: ${a} vs ${b}`); playFX('MATCH LIVE', `${a} vs ${b}`, '#06d9b9', 'LIVE', type.toUpperCase()); }
+    function createTournament() { const name = document.getElementById('t-name').value.trim()||'ALFS Tournament', fmt = document.getElementById('t-format').value, ps = document.getElementById('t-players').value.split(',').map(s=>s.trim()).filter(Boolean); if (ps.length < 2) return alert('Enter at least 2 players.'); for (let i=0;i<ps.length;i+=2) matchesList.unshift({ id:Date.now()+i, label:`${name} (${fmt})`, a:ps[i], b:ps[i+1]||'BYE', pts:'21', status:'UPCOMING' }); localStorage.setItem('alfs_matches', JSON.stringify(matchesList)); renderMatches(); playFX('TOURNAMENT CREATED', name, '#ffbb61', 'TR', fmt.toUpperCase()); }
+    function renderMatches() { const strip = document.getElementById('cb-live-strip'), comb = [...matchesList.map(m=>({...m,isExternal:false})), ...externalMatches]; if (!comb.length) { strip.innerHTML = '<p style="font-size:13px;color:var(--muted);">No live matches yet. Start one below!</p>'; return; } strip.innerHTML = comb.map(m => `<div class="cb-match-card ${m.status==='LIVE'?'live':''}" onclick="${m.isExternal?'':`launchMatchInScorer('${m.a.replace(/'/g,'')}','${m.b.replace(/'/g,'')}','${m.pts}','${m.label.replace(/'/g,'')}')`}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:10px;color:${m.isExternal?'var(--muted)':'var(--a)'};font-weight:700;">${m.isExternal?'🌐 API':'🏠 ALFS'} • ${m.label}</span><span class="badge-live">${m.status}</span></div><div style="font-weight:800;font-size:14px;">${m.a}</div><div style="font-weight:800;font-size:14px;margin-top:2px;">${m.b}</div></div>`).join(''); }
+    function setRankCat(cat, btn) { document.querySelectorAll('.pill-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); loadRankings(); }
+    async function loadRankings() { const tbody = document.getElementById('rankings-body'); const { data } = await sb.from('public_player_cards').select('*').limit(50); if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="6">No ranked players yet.</td></tr>'; return; } const list = data.filter(p=>(p.email||'').toLowerCase()!==ADMIN_EMAIL).map(p=>{const w=p.wins||0,l=p.losses||0,m=w+l;return{name:p.name||'Player',m,w,l,wp:m?Math.round(w/m*100):0,pts:w*3+l+(p.tournaments||0)*2};}).sort((a,b)=>b.pts-a.pts); tbody.innerHTML = list.map((p,i)=>`<tr><td><span class="rank-badge rank-${i+1}">${i+1}</span></td><td><strong>${p.name}</strong></td><td>${p.m}</td><td>${p.w}/${p.l}</td><td>${p.wp}%</td><td><strong>${p.pts}</strong></td></tr>`).join(''); }
+    function previewPostPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { pendingPostImg = r.result; document.getElementById('post-preview-img').src = r.result; document.getElementById('post-preview-wrap').style.display = 'block'; }; r.readAsDataURL(f); }
+    function createSocialPost() { const text = document.getElementById('post-text').value.trim(); if (!text && !pendingPostImg) return; socialPosts.unshift({ id:Date.now(), author:currentProfile.name||currentUser?.email||'Player', text, img:pendingPostImg, likes:0, liked:false, time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) }); try{localStorage.setItem('alfs_posts',JSON.stringify(socialPosts.slice(0,20)));}catch(_){} document.getElementById('post-text').value=''; pendingPostImg=''; document.getElementById('post-preview-wrap').style.display='none'; renderSocialFeed(); }
+    function likePost(id) { const p = socialPosts.find(x=>x.id===id); if (!p) return; p.liked=!p.liked; p.likes+=p.liked?1:-1; localStorage.setItem('alfs_posts',JSON.stringify(socialPosts)); renderSocialFeed(); }
+    function renderSocialFeed() { const box = document.getElementById('social-feed-list'); box.innerHTML = socialPosts.length ? socialPosts.map(p=>`<div class="post-card"><div class="post-head"><div class="avatar-round" style="width:36px;height:36px;font-size:13px;">${(p.author||'P').slice(0,2).toUpperCase()}</div><div><div style="font-weight:800;font-size:14px;">${p.author}</div><div style="font-size:11px;color:var(--muted);">${p.time}</div></div></div>${p.text?`<p style="font-size:14px;">${p.text}</p>`:''}${p.img?`<img src="${p.img}" class="post-img"/>`:''}<div class="post-actions"><button class="post-btn ${p.liked?'liked':''}" onclick="likePost(${p.id})">${p.liked?'❤️':'🤍'} ${p.likes}</button></div></div>`).join('') : '<div class="card"><p style="font-size:13px;color:var(--muted);">No posts yet.</p></div>'; }
+    function launchMatchInScorer(a, b, pts, label) { document.getElementById('lbl-player-a').textContent = a.toUpperCase(); document.getElementById('lbl-player-b').textContent = b.toUpperCase(); document.getElementById('pt-mode').value = pts; document.getElementById('scorer-title').textContent = label || 'Live 3D Court Scorer'; resetMatch(); openTab('scorer'); }
+    function onCourtClick(e) { const r = document.getElementById('badminton-court').getBoundingClientRect(), x = ((e.clientX-r.left)/r.width)*100, y = ((e.clientY-r.top)/r.height)*100; const dot = document.getElementById('shuttle-dot'); dot.style.left=x+'%'; dot.style.top=y+'%'; dot.style.display='block'; pendingSide = x < 50 ? 'B' : 'A'; const lbl = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; document.getElementById('shot-side-title').textContent = `Point for ${lbl} — Select Shot`; document.getElementById('shot-modal').style.display = 'flex'; }
+    function recordShot(shot) { const target = Number(document.getElementById('pt-mode').value), cap = target===15?21:30; if (pendingSide==='A') scoreA++; else scoreB++; rallyHistory.push(pendingSide); document.getElementById('score-a').textContent=scoreA; document.getElementById('score-b').textContent=scoreB; document.getElementById('rally-pips').innerHTML = rallyHistory.slice(-12).map(s=>`<i class="pip" style="background:${s==='A'?'#06d9b9':'#ffbb61'}"></i>`).join(''); const winner = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; closeShotModal(); addCommentary(`${scoreA}-${scoreB}`, `${winner} scores with a ${shot.toUpperCase()}!`); playFX(shot.toUpperCase(), `${winner} • ${scoreA}-${scoreB}`, pendingSide==='A'?'#06d9b9':'#ffbb61', shot.slice(0,2).toUpperCase(), 'POINT SCORED'); if ((scoreA>=target&&scoreA-scoreB>=2)||scoreA>=cap) playFX('GAME WON', document.getElementById('lbl-player-a').textContent, '#f5c542', 'W', 'FINAL'); if ((scoreB>=target&&scoreB-scoreA>=2)||scoreB>=cap) playFX('GAME WON', document.getElementById('lbl-player-b').textContent, '#f5c542', 'W', 'FINAL'); }
     function closeShotModal() { document.getElementById('shot-modal').style.display = 'none'; }
-    function resetMatch() { scoreA = 0; scoreB = 0; document.getElementById('score-a').textContent = '0'; document.getElementById('score-b').textContent = '0'; }
-
-    // GALLERY, PROFILE & HELPERS
-    function uploadGalleryPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { galleryList.unshift(r.result); try { localStorage.setItem('alfs_gallery', JSON.stringify(galleryList.slice(0,12))); } catch (_) {} renderGallery(); }; r.readAsDataURL(f); }
-    function renderGallery() { document.getElementById('gallery-grid').innerHTML = galleryList.length ? galleryList.map(s => `<div class="gallery-item"><img src="${s}" /></div>`).join('') : '<p style="font-size:13px;color:var(--muted);">No photos yet.</p>'; }
+    function resetMatch() { scoreA=0; scoreB=0; rallyHistory=[]; document.getElementById('score-a').textContent='0'; document.getElementById('score-b').textContent='0'; document.getElementById('rally-pips').innerHTML=''; }
     function updateTickerText() { const t = document.getElementById('admin-ticker-input').value.trim(); if (t) document.getElementById('ticker-live-text').textContent = t; }
     function toggleTickerBar() { const b = document.getElementById('admin-ticker-bar'), show = b.style.display !== 'flex'; b.style.display = show ? 'flex' : 'none'; document.body.classList.toggle('has-ticker', show); }
-    async function saveAvatarBlob(blob) { const status = document.getElementById('upload-status'), email = currentUser?.email || 'player'; renderAvatar(URL.createObjectURL(blob), email.slice(0,2).toUpperCase()); const r = new FileReader(); r.onloadend = () => { try { localStorage.setItem('alfs_avatar_' + email, r.result); } catch (_) {} }; r.readAsDataURL(blob); if (sb && currentUser) { const fp = `${currentUser.id}-${Date.now()}.jpg`; const { error } = await sb.storage.from('player-photos').upload(fp, blob, { upsert: true, contentType: 'image/jpeg' }); if (!error) { const { data: pub } = sb.storage.from('player-photos').getPublicUrl(fp); if (pub?.publicUrl) { await sb.from('players').update({ avatar_url: pub.publicUrl }).eq('email', email); status.textContent = 'Photo saved.'; return; } } } status.textContent = 'Photo saved locally.'; }
+    function uploadGalleryPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { galleryList.unshift(r.result); try{localStorage.setItem('alfs_gallery',JSON.stringify(galleryList.slice(0,12)));}catch(_){} renderGallery(); }; r.readAsDataURL(f); }
+    function renderGallery() { document.getElementById('gallery-grid').innerHTML = galleryList.length ? galleryList.map(s=>`<div class="gallery-item"><img src="${s}"/></div>`).join('') : '<p style="font-size:13px;color:var(--muted);">No photos yet.</p>'; }
+    async function saveAvatarBlob(blob) { const status = document.getElementById('upload-status'), email = currentUser?.email||'player'; renderAvatar(URL.createObjectURL(blob), email.slice(0,2).toUpperCase()); const r = new FileReader(); r.onloadend = () => { try{localStorage.setItem('alfs_avatar_'+email,r.result);}catch(_){} }; r.readAsDataURL(blob); if (sb && currentUser) { const fp = `${currentUser.id}-${Date.now()}.jpg`; const { error } = await sb.storage.from('player-photos').upload(fp, blob, { upsert:true, contentType:'image/jpeg' }); if (!error) { const { data:pub } = sb.storage.from('player-photos').getPublicUrl(fp); if (pub?.publicUrl) { await sb.from('players').update({ avatar_url:pub.publicUrl }).eq('email', email); status.textContent='Photo saved.'; return; } } } status.textContent='Photo saved locally.'; }
     function handleFileUpload(e) { if (e.target.files?.[0]) saveAvatarBlob(e.target.files[0]); }
-    async function openCameraModal() { document.getElementById('camera-modal').style.display = 'flex'; try { cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); document.getElementById('camera-video').srcObject = cameraStream; } catch (_) { closeCameraModal(); } }
-    function captureCameraPhoto() { const v = document.getElementById('camera-video'), c = document.createElement('canvas'); c.width = 400; c.height = 400; c.getContext('2d').drawImage(v,0,0,400,400); c.toBlob(b => { if (b) saveAvatarBlob(b); closeCameraModal(); }, 'image/jpeg', 0.88); }
-    function closeCameraModal() { document.getElementById('camera-modal').style.display = 'none'; if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; } }
-    async function shareProfile() { const text = `ALFS Badminton (Hapur)\nPlayer: ${currentProfile.name}\nW/L: ${currentProfile.wins}/${currentProfile.losses}`; if (navigator.share) { try { await navigator.share({ title: 'ALFS Player', text, url: location.origin }); return; } catch (_) {} } await navigator.clipboard.writeText(text); document.getElementById('upload-status').textContent = 'Profile copied.'; }
-    function downloadPlayerCard() { const c = document.createElement('canvas'); c.width = 600; c.height = 340; const ctx = c.getContext('2d'); const g = ctx.createLinearGradient(0,0,600,340); g.addColorStop(0,'#0a192f'); g.addColorStop(1,'#47121f'); ctx.fillStyle = g; ctx.fillRect(0,0,600,340); ctx.strokeStyle = '#f5c542'; ctx.lineWidth = 4; ctx.strokeRect(12,12,576,316); ctx.fillStyle = '#f5c542'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('ALFS BADMINTON — HAPUR', 36, 56); ctx.fillStyle = '#fff'; ctx.font = 'bold 34px sans-serif'; ctx.fillText(currentProfile.name, 36, 130); const a = document.createElement('a'); a.download = 'ALFS-Card.png'; a.href = c.toDataURL('image/png'); a.click(); }
-    function openTab(id, btn) { document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active')); document.getElementById('tab-' + id).classList.add('active'); if (btn) { document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } }
-    function toggleTheme() { document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+    async function openCameraModal() { document.getElementById('camera-modal').style.display='flex'; try { cameraStream = await navigator.mediaDevices.getUserMedia({ video:{facingMode:'user'}, audio:false }); document.getElementById('camera-video').srcObject = cameraStream; } catch (_) { closeCameraModal(); } }
+    function captureCameraPhoto() { const v = document.getElementById('camera-video'), c = document.createElement('canvas'); c.width=400; c.height=400; c.getContext('2d').drawImage(v,0,0,400,400); c.toBlob(b=>{ if(b) saveAvatarBlob(b); closeCameraModal(); }, 'image/jpeg', 0.88); }
+    function closeCameraModal() { document.getElementById('camera-modal').style.display='none'; if (cameraStream) { cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; } }
+    async function shareProfile() { const text = `ALFS Badminton (Hapur)\nPlayer: ${currentProfile.name}\nW/L: ${currentProfile.wins}/${currentProfile.losses}`; if (navigator.share) { try { await navigator.share({ title:'ALFS Player', text, url:location.origin }); return; } catch (_) {} } await navigator.clipboard.writeText(text); document.getElementById('upload-status').textContent='Profile copied.'; }
+    function downloadPlayerCard() { const c = document.createElement('canvas'); c.width=600; c.height=340; const ctx = c.getContext('2d'), g = ctx.createLinearGradient(0,0,600,340); g.addColorStop(0,'#07111c'); g.addColorStop(1,'#0d3b38'); ctx.fillStyle=g; ctx.fillRect(0,0,600,340); ctx.strokeStyle='#06d9b9'; ctx.lineWidth=4; ctx.strokeRect(12,12,576,316); ctx.fillStyle='#06d9b9'; ctx.font='bold 24px sans-serif'; ctx.fillText('ALFS BADMINTON — PRIME X', 36, 56); ctx.fillStyle='#fff'; ctx.font='bold 34px sans-serif'; ctx.fillText(currentProfile.name, 36, 130); const a = document.createElement('a'); a.download='ALFS-Card.png'; a.href=c.toDataURL('image/png'); a.click(); }
+    function openTab(id, btn) { document.querySelectorAll('.view-section').forEach(s=>s.classList.remove('active')); document.getElementById('tab-'+id).classList.add('active'); if (btn) { document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); } }
+    function toggleTheme() { document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); }
     async function logoutUser() { if (sb) await sb.auth.signOut(); location.reload(); }
 
     bootApp();
