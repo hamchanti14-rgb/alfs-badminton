@@ -66,7 +66,7 @@
     }
     #welcome-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo-img {
-      width: 185px; height: 185px; object-fit: contain;
+      width: 190px; height: 190px; object-fit: contain;
       filter: drop-shadow(0 0 28px rgba(245, 197, 66, 0.35));
       animation: logoPop 1.4s ease-in-out infinite alternate;
     }
@@ -87,7 +87,7 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.6); color: #fff;
     }
     .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
-    .brand-logo-img { width: 102px; height: 102px; object-fit: contain; margin-bottom: 6px; }
+    .brand-logo-img { width: 108px; height: 108px; object-fit: contain; margin-bottom: 6px; }
     .brand-header h1 { font-size: 21px; font-weight: 900; }
     .brand-header h1 span { color: var(--red); }
     .brand-header p { font-size: 12px; color: var(--muted); }
@@ -228,7 +228,7 @@
 
   <!-- 1. WELCOME SCREEN -->
   <div id="welcome-screen">
-    <img src="/logo.png" alt="ALFS Badminton Logo" class="splash-logo-img" />
+    <img src="/logo.png" alt="ALFS Badminton Logo" class="splash-logo-img" onerror="handleLogoError(this)" />
     <div class="splash-title">ALFS Badminton Association</div>
     <div class="splash-sub">HAPUR • LIVE SCORING</div>
     <button class="skip-splash-btn" onclick="hideWelcome()">Enter App →</button>
@@ -238,7 +238,7 @@
   <div id="auth-gate">
     <div class="auth-card">
       <div class="brand-header">
-        <img src="/logo.png" alt="ALFS Badminton Logo" class="brand-logo-img" />
+        <img src="/logo.png" alt="ALFS Badminton Logo" class="brand-logo-img" onerror="handleLogoError(this)" />
         <h1>ALFS <span>Badminton</span></h1>
         <p>Hapur Association • Secure Login</p>
       </div>
@@ -249,13 +249,13 @@
       <div id="login-form">
         <div class="form-group">
           <label>Email or Mobile Number</label>
-          <input type="text" id="login-identifier" autocomplete="off" placeholder="player@gmail.com or 9876543210" />
+          <input type="text" id="login-identifier" autocomplete="off" placeholder="player@gmail.com or +919876543210" />
         </div>
         <button class="btn btn-primary" onclick="sendOtp('login')">Send OTP</button>
       </div>
       <div id="signup-form" style="display:none;">
         <div class="form-group"><label>Full Name</label><input type="text" id="su-name" autocomplete="off" placeholder="Enter your full name" /></div>
-        <div class="form-group"><label>Mobile Number</label><input type="tel" id="su-phone" maxlength="10" autocomplete="off" placeholder="10-digit mobile" /></div>
+        <div class="form-group"><label>Mobile Number</label><input type="tel" id="su-phone" maxlength="13" autocomplete="off" placeholder="10-digit mobile" /></div>
         <div class="form-group"><label>Email Address</label><input type="email" id="su-email" autocomplete="off" placeholder="you@gmail.com" /></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="form-group"><label>Age</label><input type="number" id="su-age" placeholder="22" /></div>
@@ -279,7 +279,7 @@
   <div id="app-shell">
     <aside class="sidebar">
       <div class="sb-brand">
-        <img src="/logo.png" alt="ALFS" />
+        <img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" />
         <span>ALFS HAPUR</span>
       </div>
       <div class="profile-mini" onclick="openTab('profile')">
@@ -476,6 +476,19 @@
     let externalMatches = [];
     let galleryList = JSON.parse(localStorage.getItem('alfs_gallery') || '[]');
 
+    function handleLogoError(img) {
+      const tried = img.dataset.tried || '';
+      if (!tried) {
+        img.dataset.tried = 'jpg';
+        img.src = '/ALFS_Badminton_Cup_Hapur_Session1.jpg';
+      } else if (tried === 'jpg') {
+        img.dataset.tried = 'logojpg';
+        img.src = '/logo.jpg';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
     function hideWelcome() {
       if (welcomeHidden) return;
       welcomeHidden = true;
@@ -518,16 +531,20 @@
       if (mode === 'login') {
         const raw = document.getElementById('login-identifier').value.trim();
         if (!raw) return setMsg('Enter email or 10-digit mobile.', true);
-        if (/^\d{10}$/.test(raw)) {
-          const { data } = await sb.from('players').select('email').eq('phone', raw).maybeSingle();
-          if (!data || !data.email) return setMsg('Mobile not found. Please Sign Up first.', true);
+        const cleanPhone = raw.replace(/^\+91/, '').replace(/\D/g, '');
+        if (cleanPhone.length === 10 && !raw.includes('@')) {
+          const { data } = await sb.from('players').select('email').eq('phone', cleanPhone).maybeSingle();
+          if (!data || !data.email) return setMsg('Mobile not found. Please Sign Up or login with Email.', true);
           email = data.email;
-        } else email = raw;
+        } else {
+          email = raw;
+        }
       } else {
         email = document.getElementById('su-email').value.trim();
         const name = document.getElementById('su-name').value.trim();
-        const phone = document.getElementById('su-phone').value.trim();
-        if (!name || !email || !/^\d{10}$/.test(phone)) return setMsg('Enter valid Name, Mobile & Email.', true);
+        const rawPhone = document.getElementById('su-phone').value.trim();
+        const phone = rawPhone.replace(/^\+91/, '').replace(/\D/g, '');
+        if (!name || !email || phone.length !== 10) return setMsg('Enter valid Name, 10-digit Mobile & Email.', true);
         localStorage.setItem('alfs_pending_profile', JSON.stringify({
           name, phone, email, age: Number(document.getElementById('su-age').value) || null,
           pincode: document.getElementById('su-pincode').value.trim()
@@ -542,7 +559,7 @@
     async function verifyOtp() {
       const token = document.getElementById('otp-code').value.trim();
       const emailToUse = activeEmail || document.getElementById('su-email').value.trim() || document.getElementById('login-identifier').value.trim();
-      if (!emailToUse || !emailToUse.includes('@')) return setMsg('Enter your email first.', true);
+      if (!emailToUse || !emailToUse.includes('@')) return setMsg('Enter your email address first.', true);
       if (token.length < 6 || token.length > 8) return setMsg('Enter the 6 or 8-digit OTP.', true);
       const { data, error } = await sb.auth.verifyOtp({ email: emailToUse, token, type: 'email' });
       if (error) return setMsg(error.message, true);
