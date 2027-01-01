@@ -44,6 +44,7 @@
       -webkit-box-shadow: 0 0 0px 1000px #071220 inset !important;
     }
 
+    /* LIVE TICKER BAR */
     #admin-ticker-bar {
       display: none; position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 400;
       background: linear-gradient(90deg, #071220, #0d2b36, #071220);
@@ -56,22 +57,24 @@
     body.has-ticker .sidebar { top: 34px; }
     body.has-ticker .main-area { padding-top: 52px; }
 
+    /* PRIME X LOWER-THIRD CUE OVERLAY */
     #fx-overlay {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 9000;
-      display: none; width: min(94vw, 640px);
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 9000;
+      display: none; width: min(94vw, 620px);
       background: linear-gradient(105deg, #07202dea, #0d2e39fb 65%, #0c1c29fa);
       border: 1px solid rgba(6,217,185,0.45); border-radius: 10px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.65); overflow: hidden;
       animation: cueIn 0.45s cubic-bezier(.14,.81,.17,1) forwards;
     }
     #fx-overlay.show { display: grid; grid-template-columns: 76px 1fr; }
-    .fx-icon { background: var(--tone, var(--a)); color: #041b1e; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+    .fx-icon { background: var(--tone, var(--a)); color: #041b1e; display: grid; place-items: center; font-size: 22px; font-weight: 900; }
     .fx-body { padding: 12px 16px; }
     .fx-kicker { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: var(--tone, var(--a)); text-transform: uppercase; }
-    .fx-title { font-size: 24px; font-weight: 900; color: #fff; text-transform: uppercase; }
+    .fx-title { font-size: 22px; font-weight: 900; color: #fff; text-transform: uppercase; }
     .fx-sub { font-size: 12px; color: #bcd9e0; font-weight: 600; margin-top: 2px; }
     @keyframes cueIn { from { opacity: 0; transform: translate(-50%, 26px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
+    /* WELCOME SCREEN */
     #welcome-screen {
       position: fixed; inset: 0; z-index: 9999;
       background: radial-gradient(circle at center, #0e2836 0%, #050c14 75%);
@@ -85,6 +88,7 @@
     .splash-sub { font-size: 12px; color: var(--a); font-weight: 800; letter-spacing: 2.5px; }
     .skip-splash-btn { margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: rgba(6,217,185,0.12); border: 1px solid var(--a); color: var(--a); font-size: 12px; font-weight: 700; cursor: pointer; }
 
+    /* AUTH GATE */
     #auth-gate { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
     .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(6,217,185,0.28); border-radius: 18px; padding: 26px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
     .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 16px; }
@@ -97,10 +101,14 @@
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #071220; color: #fff; font-size: 14px; outline: none; font-family: inherit;
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #071220; color: #fff; font-size: 13.5px; outline: none; font-family: inherit;
     }
+    .form-group input[type="file"] { padding: 7px 10px; font-size: 12px; }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--a); }
+    .upload-preview-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+    .mini-logo-prev { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--a); display: none; }
+    .mini-banner-prev { width: 100%; max-height: 90px; border-radius: 8px; object-fit: cover; border: 1px solid var(--b); display: none; margin-top: 6px; }
     .btn { width: 100%; padding: 11px 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--a); color: #041b1e; }
     .btn-amber { background: var(--b); color: #07111c; }
@@ -112,18 +120,21 @@
     .msg-ok { color: #4ade80; }
     .msg-err { color: #ff8080; }
 
+    /* APP SHELL */
     #app-shell { display: none; min-height: 100vh; }
     .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 248px; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 5px; z-index: 100; }
     .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
-    .sb-brand img { width: 34px; height: 34px; object-fit: contain; }
+    .sb-brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; }
     .sb-brand span { font-size: 14px; font-weight: 900; color: var(--a); }
     .profile-mini { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(6,217,185,0.08); border: 1px solid rgba(6,217,185,0.28); margin-bottom: 6px; cursor: pointer; }
     .avatar-round { width: 40px; height: 40px; border-radius: 50%; background: var(--a); color: #041b1e; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid var(--b); }
     .avatar-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; }
     .nav-item.active, .nav-item:hover { background: rgba(6,217,185,0.18); color: var(--a); }
-    .main-area { margin-left: 248px; padding: 20px 24px 92px; min-height: 100vh; }
+    .main-area { margin-left: 248px; padding: 18px 24px 96px; min-height: 100vh; }
     .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
     .theme-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .view-section { display: none; }
@@ -131,9 +142,13 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
 
+    /* MATCH CENTER & TOURNAMENT CARDS */
     .cb-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
-    .cb-match-card { min-width: 265px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; flex-shrink: 0; }
+    .cb-match-card { min-width: 270px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; flex-shrink: 0; overflow: hidden; }
     .cb-match-card.live { border-color: var(--a); }
+    .mc-banner { width: 100%; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
+    .mc-team-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .mc-team-logo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
     .badge-live { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(6,217,185,0.2); color: var(--a); font-size: 10px; font-weight: 800; }
     .badge-fin { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(255,187,97,0.2); color: var(--b); font-size: 10px; font-weight: 800; }
     .pill-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -147,6 +162,7 @@
     .rank-2 { background: #cbd5e1; color: #040914; }
     .rank-3 { background: #cd7f32; color: #fff; }
 
+    /* SOCIAL FEED */
     .post-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; }
     .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
@@ -154,20 +170,24 @@
     .post-btn { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
     .post-btn.liked { color: var(--red); }
 
+    /* COMMENTARY & SCOREBOARD */
     .comm-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .comm-item { padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,0.28); border-left: 3px solid var(--a); font-size: 13px; }
     .comm-score { color: var(--b); font-weight: 900; margin-right: 6px; }
     .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; background: #0a1a28; border-radius: 12px; padding: 14px; border: 1px solid rgba(6,217,185,0.35); }
+    .sb-team-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--a); margin: 0 auto 6px; display: none; }
     .score-num { font-size: 46px; font-weight: 900; color: var(--a); }
     .pips { display: flex; gap: 4px; justify-content: center; margin-top: 10px; }
     .pip { width: 18px; height: 10px; transform: skew(-10deg); }
 
+    /* 3D COURT */
     .court-3d-wrap { perspective: 900px; margin: 16px auto; max-width: 540px; }
     .court-3d { position: relative; width: 100%; aspect-ratio: 13.4 / 6.1; background: linear-gradient(180deg, #0b5c4c 0%, #0f8a72 100%); border: 3px solid #fff; transform: rotateX(24deg); border-radius: 8px; cursor: crosshair; overflow: hidden; }
     .court-net { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #fff; transform: translateX(-50%); }
     .court-line-h { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.85); }
     .shuttle-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--b); border: 2px solid #fff; transform: translate(-50%, -50%); display: none; }
 
+    /* 52 TICKERS */
     .ticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; }
     .t-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid #304654; background: #132532; color: #eff9fd; text-align: left; cursor: pointer; font-size: 11.5px; font-weight: 700; }
     .t-btn:hover { border-color: var(--a); }
@@ -187,17 +207,37 @@
     #camera-video { width: 100%; border-radius: 12px; background: #000; margin: 12px 0; aspect-ratio: 1/1; object-fit: cover; }
     .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 
-    .mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 8px 4px; z-index: 200; justify-content: space-around; }
+    /* ALWAYS-VISIBLE BOTTOM NAVIGATION + CENTER + BUTTON */
+    .mobile-nav {
+      display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 10px; z-index: 300; justify-content: space-around; align-items: center;
+    }
+    .mobile-nav .nav-item {
+      flex-direction: column; gap: 2px; padding: 6px; font-size: 11px;
+      text-align: center; width: auto; justify-content: center;
+    }
+    .nav-plus-btn {
+      width: 54px; height: 54px; border-radius: 50%; margin-top: -26px;
+      background: linear-gradient(135deg, var(--a), #08a890); color: #041b1e;
+      border: 3px solid var(--bg); font-size: 30px; font-weight: 900; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(6, 217, 185, 0.45);
+    }
+    .nav-plus-btn:active { transform: scale(0.94); }
+
     @media (max-width: 820px) {
       .sidebar { display: none; }
-      .main-area { margin-left: 0; padding: 14px 12px 84px; }
-      .mobile-nav { display: flex; }
-      .mobile-nav .nav-item { flex-direction: column; gap: 2px; padding: 5px; font-size: 10px; text-align: center; width: auto; }
+      .main-area { margin-left: 0; padding: 14px 12px 86px; }
+    }
+    @media (min-width: 821px) {
+      .mobile-nav { left: 248px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- PRIME X LOWER-THIRD CUE OVERLAY -->
   <div id="fx-overlay">
     <div class="fx-icon" id="fx-icon">PT</div>
     <div class="fx-body">
@@ -207,11 +247,13 @@
     </div>
   </div>
 
+  <!-- ADMIN LIVE TICKER BAR -->
   <div id="admin-ticker-bar">
     <span class="ticker-badge">● LIVE</span>
     <span class="ticker-track" id="ticker-live-text">ALFS Badminton Association (Hapur) • Prime X Live Broadcast Active</span>
   </div>
 
+  <!-- 1. WELCOME SCREEN -->
   <div id="welcome-screen">
     <img src="/logo.png" alt="ALFS Logo" class="splash-logo-img" onerror="handleLogoError(this)" />
     <div class="splash-title">ALFS Badminton Association</div>
@@ -219,6 +261,7 @@
     <button class="skip-splash-btn" onclick="hideWelcome()">Enter App →</button>
   </div>
 
+  <!-- 2. AUTH GATE -->
   <div id="auth-gate">
     <div class="auth-card">
       <div class="brand-header">
@@ -264,6 +307,7 @@
     </div>
   </div>
 
+  <!-- 3. MAIN APP SHELL -->
   <div id="app-shell">
     <aside class="sidebar">
       <div class="sb-brand"><img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" /><span>ALFS PRIME X</span></div>
@@ -286,44 +330,80 @@
 
     <main class="main-area">
       <div class="topbar">
-        <h2 style="font-size:18px;font-weight:900;">ALFS <span style="color:var(--a);">Badminton</span></h2>
+        <div class="topbar-brand">
+          <img src="/logo.png" alt="ALFS" class="topbar-logo" onerror="handleLogoError(this)" />
+          <h2 style="font-size:18px;font-weight:900;">ALFS <span style="color:var(--a);">Badminton</span></h2>
+        </div>
         <div style="display:flex;gap:8px;">
           <button class="theme-btn" id="voice-btn" onclick="toggleVoiceComm()">🔇 Voice</button>
           <button class="theme-btn" onclick="toggleTheme()">🌗 Theme</button>
         </div>
       </div>
 
+      <!-- 1. MATCH CENTER + TEAM/TOURNAMENT LOGO & BANNER UPLOAD -->
       <section id="tab-matches" class="view-section active">
         <div class="card">
           <h3 style="margin-bottom:4px;">🏟️ Live Match Center (ALFS Priority → API / Demo)</h3>
           <p id="mc-source-note" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Showing ALFS matches first, with live/demo fallback.</p>
           <div class="cb-strip" id="cb-live-strip"></div>
         </div>
+
         <div class="grid-2">
+          <!-- START SINGLE MATCH WITH TEAM A & TEAM B LOGO UPLOADS -->
           <div class="card">
             <h3 style="margin-bottom:10px;">🏸 Start Single Match</h3>
-            <div class="form-group"><label>Player A / Team A</label><input type="text" id="m-player-a" placeholder="e.g. Hemanth" /></div>
-            <div class="form-group"><label>Player B / Team B</label><input type="text" id="m-player-b" placeholder="e.g. Rahul" /></div>
+            <div class="form-group">
+              <label>Player A / Team A</label>
+              <input type="text" id="m-player-a" placeholder="e.g. Hemanth" />
+              <div class="upload-preview-row">
+                <input type="file" id="m-logo-a" accept="image/*" style="flex:1;" onchange="previewImageFile(event, 'prev-logo-a', 'teamA')" />
+                <img id="prev-logo-a" class="mini-logo-prev" alt="Team A Logo" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Player B / Team B</label>
+              <input type="text" id="m-player-b" placeholder="e.g. Rahul" />
+              <div class="upload-preview-row">
+                <input type="file" id="m-logo-b" accept="image/*" style="flex:1;" onchange="previewImageFile(event, 'prev-logo-b', 'teamB')" />
+                <img id="prev-logo-b" class="mini-logo-prev" alt="Team B Logo" />
+              </div>
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <div class="form-group"><label>Type</label><select id="m-type"><option value="Singles">Singles</option><option value="Doubles">Doubles</option></select></div>
               <div class="form-group"><label>Points</label><select id="m-points"><option value="21">3 × 21 (Cap 30)</option><option value="15">3 × 15 (Cap 21)</option></select></div>
             </div>
             <button class="btn btn-primary" onclick="createAndStartMatch()">▶ Start Match Now</button>
           </div>
+
+          <!-- CREATE TOURNAMENT WITH TOURNAMENT LOGO & BANNER UPLOADS -->
           <div class="card">
             <h3 style="margin-bottom:10px;">🏆 Create & Start Tournament</h3>
             <div class="form-group"><label>Tournament Name</label><input type="text" id="t-name" placeholder="e.g. ALFS Hapur Open 2027" /></div>
+            <div class="form-group">
+              <label>Tournament Logo (Upload)</label>
+              <div class="upload-preview-row">
+                <input type="file" id="t-logo-input" accept="image/*" style="flex:1;" onchange="previewImageFile(event, 'prev-t-logo', 'tourLogo')" />
+                <img id="prev-t-logo" class="mini-logo-prev" alt="Tournament Logo" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tournament Banner (Upload)</label>
+              <input type="file" id="t-banner-input" accept="image/*" onchange="previewImageFile(event, 'prev-t-banner', 'tourBanner')" />
+              <img id="prev-t-banner" class="mini-banner-prev" alt="Tournament Banner" />
+            </div>
             <div class="form-group"><label>Format</label><select id="t-format"><option value="Knockout">Knockout</option><option value="League">League</option></select></div>
             <div class="form-group"><label>Players (comma separated)</label><input type="text" id="t-players" placeholder="Hemanth, Rahul, Arjun, Vivek" /></div>
             <button class="btn btn-amber" onclick="createTournament()">⚡ Create Fixtures</button>
           </div>
         </div>
+
         <div class="card">
           <h3 style="margin-bottom:6px;">🎙️ Live Commentary</h3>
           <div class="comm-list" id="mc-comm-list"><div class="comm-item">Point-by-point commentary will appear here.</div></div>
         </div>
       </section>
 
+      <!-- 2. RANKINGS -->
       <section id="tab-rankings" class="view-section">
         <div class="card">
           <h3 style="margin-bottom:10px;">🏆 ALFS Rankings Leaderboard</h3>
@@ -339,6 +419,7 @@
         </div>
       </section>
 
+      <!-- 3. SOCIAL FEED -->
       <section id="tab-feed" class="view-section">
         <div class="card">
           <h3 style="margin-bottom:10px;">💬 Players Social Feed</h3>
@@ -353,6 +434,7 @@
         <div id="social-feed-list"></div>
       </section>
 
+      <!-- 4. 3D COURT SCORER (WITH UNDO BUTTON & TEAM LOGOS) -->
       <section id="tab-scorer" class="view-section">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -363,9 +445,17 @@
             </select>
           </div>
           <div class="scoreboard">
-            <div><div id="lbl-player-a" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER A</div><div class="score-num" id="score-a">0</div></div>
+            <div>
+              <img id="sb-logo-a" class="sb-team-logo" alt="Team A" />
+              <div id="lbl-player-a" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER A</div>
+              <div class="score-num" id="score-a">0</div>
+            </div>
             <div style="font-weight:800;color:var(--b);">VS</div>
-            <div><div id="lbl-player-b" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER B</div><div class="score-num" id="score-b" style="color:var(--b);">0</div></div>
+            <div>
+              <img id="sb-logo-b" class="sb-team-logo" alt="Team B" style="border-color:var(--b);" />
+              <div id="lbl-player-b" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER B</div>
+              <div class="score-num" id="score-b" style="color:var(--b);">0</div>
+            </div>
           </div>
           <div class="pips" id="rally-pips"></div>
           <div class="court-3d-wrap">
@@ -373,11 +463,15 @@
               <div class="court-net"></div><div class="court-line-h"></div><div class="shuttle-dot" id="shuttle-dot"></div>
             </div>
           </div>
-          <button class="btn btn-secondary" onclick="resetMatch()">Reset Match</button>
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <button class="btn btn-amber" onclick="undoLastPoint()">↩ Undo Point</button>
+            <button class="btn btn-secondary" onclick="resetMatch()">🔄 Reset Match</button>
+          </div>
           <div class="comm-list" id="scorer-comm-list"></div>
         </div>
       </section>
 
+      <!-- 5. 52 TICKERS & FX -->
       <section id="tab-tickers" class="view-section">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -396,6 +490,7 @@
         </div>
       </section>
 
+      <!-- 6. PROFILE -->
       <section id="tab-profile" class="view-section">
         <div class="card">
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
@@ -422,6 +517,7 @@
         </div>
       </section>
 
+      <!-- 7. GALLERY -->
       <section id="tab-gallery" class="view-section">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -434,21 +530,35 @@
       </section>
     </main>
 
+    <!-- ALWAYS-VISIBLE BOTTOM NAVIGATION + CENTER + BUTTON -->
     <nav class="mobile-nav">
       <button class="nav-item active" onclick="openTab('matches', this)">🏟️<span>Matches</span></button>
       <button class="nav-item" onclick="openTab('rankings', this)">🏆<span>Rank</span></button>
+      <button class="nav-plus-btn" onclick="openQuickStartModal()" title="Start Match / Tournament">+</button>
       <button class="nav-item" onclick="openTab('feed', this)">💬<span>Feed</span></button>
-      <button class="nav-item" onclick="openTab('scorer', this)">🏸<span>Scorer</span></button>
-      <button class="nav-item" onclick="openTab('tickers', this)">📺<span>52 FX</span></button>
+      <button class="nav-item" onclick="openTab('profile', this)">👤<span>Profile</span></button>
     </nav>
   </div>
 
+  <!-- QUICK START MODAL (CENTER +) -->
+  <div class="modal-backdrop" id="quick-start-modal">
+    <div class="modal-box">
+      <h3 style="margin-bottom:14px;color:var(--a);">Quick Start</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" onclick="closeQuickStartModal(); openTab('matches'); document.getElementById('m-player-a').focus();">🏸 Start Single Match</button>
+        <button class="btn btn-amber" onclick="closeQuickStartModal(); openTab('matches'); document.getElementById('t-name').focus();">🏆 Create Tournament</button>
+        <button class="btn btn-secondary" onclick="closeQuickStartModal(); openTab('scorer');">📊 Open Live Scorer</button>
+        <button class="btn btn-secondary" onclick="closeQuickStartModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA & SHOT MODALS -->
   <div class="modal-backdrop" id="camera-modal"><div class="modal-box"><h4>Take Selfie</h4><video id="camera-video" autoplay playsinline muted></video><div style="display:flex;gap:8px;"><button class="btn btn-primary" onclick="captureCameraPhoto()">Capture</button><button class="btn btn-secondary" onclick="closeCameraModal()">Cancel</button></div></div></div>
   <div class="modal-backdrop" id="shot-modal"><div class="modal-box"><h4 id="shot-side-title">Point Won — Select Shot</h4><div class="shot-grid"><button class="btn btn-primary" onclick="recordShot('Smash')">Smash</button><button class="btn btn-primary" onclick="recordShot('Drop')">Drop</button><button class="btn btn-secondary" onclick="recordShot('Clear')">Clear</button><button class="btn btn-secondary" onclick="recordShot('Net')">Net</button><button class="btn btn-secondary" onclick="recordShot('Ace')">Ace</button><button class="btn btn-secondary" onclick="closeShotModal()">Cancel</button></div></div></div>
 
   <script>
     const ADMIN_EMAIL = 'ham.chanti14@gmail.com';
-    // Built-in Demo Matches (shown automatically if no API key / no live feed matches)
     const DEMO_API_MATCHES = [
       { id: 'demo-1', label: 'DEMO • ALFS Hapur Open', a: 'Hemanth', b: 'Rahul', score: '14 - 11', pts: '21', status: 'LIVE', isDemo: true },
       { id: 'demo-2', label: 'DEMO • Doubles Final', a: 'Arjun / Vivek', b: 'Aman / Rohit', score: '21 - 18', pts: '21', status: 'FINISHED', isDemo: true },
@@ -488,18 +598,37 @@
     let currentProfile = { name: 'Player', phone: '', wins: 0, losses: 0, tournaments: 0, avatarUrl: '' };
     let scoreA = 0, scoreB = 0, pendingSide = 'A', welcomeHidden = false, voiceEnabled = false, pendingPostImg = '';
     let rallyHistory = [];
+    let pendingUploads = { teamA: '', teamB: '', tourLogo: '', tourBanner: '' };
     let matchesList = JSON.parse(localStorage.getItem('alfs_matches') || '[]');
     let externalMatches = [];
     let commentaryLog = JSON.parse(localStorage.getItem('alfs_comm') || '[]');
     let socialPosts = JSON.parse(localStorage.getItem('alfs_posts') || '[]');
     let galleryList = JSON.parse(localStorage.getItem('alfs_gallery') || '[]');
 
+    function previewImageFile(e, imgId, key) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onloadend = () => {
+        pendingUploads[key] = r.result;
+        const img = document.getElementById(imgId);
+        if (img) { img.src = r.result; img.style.display = 'block'; }
+      };
+      r.readAsDataURL(f);
+    }
+
     function handleLogoError(img) {
+      const customSaved = localStorage.getItem('alfs_custom_brand_logo');
+      if (customSaved && img.src !== customSaved) { img.src = customSaved; return; }
       const tried = img.dataset.tried || '';
-      if (!tried) { img.dataset.tried = 'jpg'; img.src = '/ALFS_Badminton_Cup_Hapur_Session1.jpg'; }
-      else if (tried === 'jpg') { img.dataset.tried = 'logojpg'; img.src = '/logo.jpg'; }
+      if (!tried) { img.dataset.tried = 'session1'; img.src = '/ALFS_Badminton_Cup_Hapur_Session1.jpg'; }
+      else if (tried === 'session1') { img.dataset.tried = 'logojpg'; img.src = '/logo.jpg'; }
       else { img.style.display = 'none'; }
     }
+
+    function openQuickStartModal() { document.getElementById('quick-start-modal').style.display = 'flex'; }
+    function closeQuickStartModal() { document.getElementById('quick-start-modal').style.display = 'none'; }
+
     function playFX(title, sub, tone = '#06d9b9', icon = 'PT', kicker = 'SCORING HEROES / PRIME X') {
       const ov = document.getElementById('fx-overlay');
       ov.style.setProperty('--tone', tone);
@@ -641,9 +770,17 @@
       const b = document.getElementById('m-player-b').value.trim() || 'Player B';
       const type = document.getElementById('m-type').value;
       const pts = document.getElementById('m-points').value;
-      const m = { id: Date.now(), label: `${type} Match`, a, b, score: '0 - 0', pts, status: 'LIVE' };
-      matchesList.unshift(m); localStorage.setItem('alfs_matches', JSON.stringify(matchesList));
-      renderMatches(); launchMatchInScorer(a, b, pts, m.label);
+      const m = {
+        id: Date.now(), label: `${type} Match`, a, b, score: '0 - 0', pts, status: 'LIVE',
+        logoA: pendingUploads.teamA || '', logoB: pendingUploads.teamB || ''
+      };
+      matchesList.unshift(m);
+      try { localStorage.setItem('alfs_matches', JSON.stringify(matchesList.slice(0, 15))); } catch (_) {}
+      pendingUploads.teamA = ''; pendingUploads.teamB = '';
+      document.getElementById('prev-logo-a').style.display = 'none';
+      document.getElementById('prev-logo-b').style.display = 'none';
+      renderMatches();
+      launchMatchInScorer(m.id);
       addCommentary('0-0', `Match started: ${a} vs ${b}`);
       playFX('MATCH LIVE', `${a} vs ${b}`, '#06d9b9', 'LIVE', type.toUpperCase());
     }
@@ -653,9 +790,21 @@
       const fmt = document.getElementById('t-format').value;
       const ps = document.getElementById('t-players').value.split(',').map(s => s.trim()).filter(Boolean);
       if (ps.length < 2) return alert('Enter at least 2 players.');
-      for (let i = 0; i < ps.length; i += 2) matchesList.unshift({ id: Date.now() + i, label: `${name} (${fmt})`, a: ps[i], b: ps[i+1] || 'BYE', score: '0 - 0', pts: '21', status: 'UPCOMING' });
-      localStorage.setItem('alfs_matches', JSON.stringify(matchesList));
-      renderMatches(); playFX('TOURNAMENT CREATED', name, '#ffbb61', 'TR', fmt.toUpperCase());
+      const tLogo = pendingUploads.tourLogo || '';
+      const tBanner = pendingUploads.tourBanner || '';
+      for (let i = 0; i < ps.length; i += 2) {
+        matchesList.unshift({
+          id: Date.now() + i, label: `${name} (${fmt})`, a: ps[i], b: ps[i+1] || 'BYE',
+          score: '0 - 0', pts: '21', status: 'UPCOMING',
+          tourLogo: tLogo, tourBanner: tBanner
+        });
+      }
+      try { localStorage.setItem('alfs_matches', JSON.stringify(matchesList.slice(0, 20))); } catch (_) {}
+      pendingUploads.tourLogo = ''; pendingUploads.tourBanner = '';
+      document.getElementById('prev-t-logo').style.display = 'none';
+      document.getElementById('prev-t-banner').style.display = 'none';
+      renderMatches();
+      playFX('TOURNAMENT CREATED', name, '#ffbb61', 'TR', fmt.toUpperCase());
     }
 
     function renderMatches() {
@@ -668,17 +817,53 @@
       strip.innerHTML = finalList.map(m => {
         const badgeCls = m.status === 'FINISHED' ? 'badge-fin' : 'badge-live';
         const tag = m.isDemo ? '🧪 ' : (m.isExternal ? '🌐 API • ' : '🏠 ALFS • ');
-        const onClick = m.isExternal ? '' : `launchMatchInScorer('${m.a.replace(/'/g,'')}','${m.b.replace(/'/g,'')}','${m.pts}','${m.label.replace(/'/g,'')}')`;
+        const onClick = m.isExternal ? '' : `launchMatchInScorer('${m.id}')`;
+        const bannerHtml = m.tourBanner ? `<img src="${m.tourBanner}" class="mc-banner" alt="Banner" />` : '';
+        const tLogoHtml = m.tourLogo ? `<img src="${m.tourLogo}" class="mc-team-logo" alt="Tour" />` : '';
+        const logoAHtml = m.logoA ? `<img src="${m.logoA}" class="mc-team-logo" alt="A" />` : '';
+        const logoBHtml = m.logoB ? `<img src="${m.logoB}" class="mc-team-logo" alt="B" />` : '';
         return `<div class="cb-match-card ${m.status === 'LIVE' ? 'live' : ''}" onclick="${onClick}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:10px;color:${m.isExternal || m.isDemo ? 'var(--b)' : 'var(--a)'};font-weight:700;">${tag}${m.label}</span>
+          ${bannerHtml}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              ${tLogoHtml}
+              <span style="font-size:10px;color:${m.isExternal || m.isDemo ? 'var(--b)' : 'var(--a)'};font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tag}${m.label}</span>
+            </div>
             <span class="${badgeCls}">${m.status}</span>
           </div>
-          <div style="font-weight:800;font-size:14px;">${m.a}</div>
-          <div style="font-weight:800;font-size:14px;margin-top:2px;">${m.b}</div>
+          <div class="mc-team-row">${logoAHtml}<span style="font-weight:800;font-size:14px;">${m.a}</span></div>
+          <div class="mc-team-row">${logoBHtml}<span style="font-weight:800;font-size:14px;">${m.b}</span></div>
           ${m.score ? `<div style="font-size:12px;color:var(--a);font-weight:800;margin-top:6px;">Score: ${m.score}</div>` : ''}
         </div>`;
       }).join('');
+    }
+
+    function launchMatchInScorer(matchId) {
+      const all = [...matchesList, ...DEMO_API_MATCHES];
+      const m = all.find(x => String(x.id) === String(matchId));
+      if (!m) return openTab('scorer');
+      document.getElementById('lbl-player-a').textContent = (m.a || 'PLAYER A').toUpperCase();
+      document.getElementById('lbl-player-b').textContent = (m.b || 'PLAYER B').toUpperCase();
+      document.getElementById('pt-mode').value = m.pts || '21';
+      document.getElementById('scorer-title').textContent = m.label || 'Live 3D Court Scorer';
+      const lA = document.getElementById('sb-logo-a'), lB = document.getElementById('sb-logo-b');
+      if (m.logoA) { lA.src = m.logoA; lA.style.display = 'block'; } else lA.style.display = 'none';
+      if (m.logoB) { lB.src = m.logoB; lB.style.display = 'block'; } else lB.style.display = 'none';
+      resetMatch();
+      openTab('scorer');
+    }
+
+    function undoLastPoint() {
+      if (!rallyHistory.length) return;
+      const last = rallyHistory.pop();
+      if (last === 'A' && scoreA > 0) scoreA--;
+      if (last === 'B' && scoreB > 0) scoreB--;
+      document.getElementById('score-a').textContent = scoreA;
+      document.getElementById('score-b').textContent = scoreB;
+      document.getElementById('rally-pips').innerHTML = rallyHistory.slice(-12)
+        .map(s => `<i class="pip" style="background:${s === 'A' ? '#06d9b9' : '#ffbb61'}"></i>`).join('');
+      const lbl = last === 'A' ? document.getElementById('lbl-player-a').textContent : document.getElementById('lbl-player-b').textContent;
+      addCommentary(`${scoreA}-${scoreB}`, `Undo: Last point (${lbl}) removed.`);
     }
 
     function setRankCat(cat, btn) { document.querySelectorAll('.pill-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); loadRankings(); }
@@ -695,11 +880,12 @@
     function createSocialPost() { const text = document.getElementById('post-text').value.trim(); if (!text && !pendingPostImg) return; socialPosts.unshift({ id:Date.now(), author:currentProfile.name||currentUser?.email||'Player', text, img:pendingPostImg, likes:0, liked:false, time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) }); try{localStorage.setItem('alfs_posts',JSON.stringify(socialPosts.slice(0,20)));}catch(_){} document.getElementById('post-text').value=''; pendingPostImg=''; document.getElementById('post-preview-wrap').style.display='none'; renderSocialFeed(); }
     function likePost(id) { const p = socialPosts.find(x=>x.id===id); if (!p) return; p.liked=!p.liked; p.likes+=p.liked?1:-1; localStorage.setItem('alfs_posts',JSON.stringify(socialPosts)); renderSocialFeed(); }
     function renderSocialFeed() { const box = document.getElementById('social-feed-list'); box.innerHTML = socialPosts.length ? socialPosts.map(p=>`<div class="post-card"><div class="post-head"><div class="avatar-round" style="width:36px;height:36px;font-size:13px;">${(p.author||'P').slice(0,2).toUpperCase()}</div><div><div style="font-weight:800;font-size:14px;">${p.author}</div><div style="font-size:11px;color:var(--muted);">${p.time}</div></div></div>${p.text?`<p style="font-size:14px;">${p.text}</p>`:''}${p.img?`<img src="${p.img}" class="post-img"/>`:''}<div class="post-actions"><button class="post-btn ${p.liked?'liked':''}" onclick="likePost(${p.id})">${p.liked?'❤️':'🤍'} ${p.likes}</button></div></div>`).join('') : '<div class="card"><p style="font-size:13px;color:var(--muted);">No posts yet.</p></div>'; }
-    function launchMatchInScorer(a, b, pts, label) { document.getElementById('lbl-player-a').textContent = a.toUpperCase(); document.getElementById('lbl-player-b').textContent = b.toUpperCase(); document.getElementById('pt-mode').value = pts; document.getElementById('scorer-title').textContent = label || 'Live 3D Court Scorer'; resetMatch(); openTab('scorer'); }
+
     function onCourtClick(e) { const r = document.getElementById('badminton-court').getBoundingClientRect(), x = ((e.clientX-r.left)/r.width)*100, y = ((e.clientY-r.top)/r.height)*100; const dot = document.getElementById('shuttle-dot'); dot.style.left=x+'%'; dot.style.top=y+'%'; dot.style.display='block'; pendingSide = x < 50 ? 'B' : 'A'; const lbl = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; document.getElementById('shot-side-title').textContent = `Point for ${lbl} — Select Shot`; document.getElementById('shot-modal').style.display = 'flex'; }
     function recordShot(shot) { const target = Number(document.getElementById('pt-mode').value), cap = target===15?21:30; if (pendingSide==='A') scoreA++; else scoreB++; rallyHistory.push(pendingSide); document.getElementById('score-a').textContent=scoreA; document.getElementById('score-b').textContent=scoreB; document.getElementById('rally-pips').innerHTML = rallyHistory.slice(-12).map(s=>`<i class="pip" style="background:${s==='A'?'#06d9b9':'#ffbb61'}"></i>`).join(''); const winner = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; closeShotModal(); addCommentary(`${scoreA}-${scoreB}`, `${winner} scores with a ${shot.toUpperCase()}!`); playFX(shot.toUpperCase(), `${winner} • ${scoreA}-${scoreB}`, pendingSide==='A'?'#06d9b9':'#ffbb61', shot.slice(0,2).toUpperCase(), 'POINT SCORED'); if ((scoreA>=target&&scoreA-scoreB>=2)||scoreA>=cap) playFX('GAME WON', document.getElementById('lbl-player-a').textContent, '#f5c542', 'W', 'FINAL'); if ((scoreB>=target&&scoreB-scoreA>=2)||scoreB>=cap) playFX('GAME WON', document.getElementById('lbl-player-b').textContent, '#f5c542', 'W', 'FINAL'); }
     function closeShotModal() { document.getElementById('shot-modal').style.display = 'none'; }
     function resetMatch() { scoreA=0; scoreB=0; rallyHistory=[]; document.getElementById('score-a').textContent='0'; document.getElementById('score-b').textContent='0'; document.getElementById('rally-pips').innerHTML=''; }
+
     function updateTickerText() { const t = document.getElementById('admin-ticker-input').value.trim(); if (t) document.getElementById('ticker-live-text').textContent = t; }
     function toggleTickerBar() { const b = document.getElementById('admin-ticker-bar'), show = b.style.display !== 'flex'; b.style.display = show ? 'flex' : 'none'; document.body.classList.toggle('has-ticker', show); }
     function uploadGalleryPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { galleryList.unshift(r.result); try{localStorage.setItem('alfs_gallery',JSON.stringify(galleryList.slice(0,12)));}catch(_){} renderGallery(); }; r.readAsDataURL(f); }
