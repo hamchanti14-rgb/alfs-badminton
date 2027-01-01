@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#061329">
+  <meta name="theme-color" content="#050e20">
   <title>ALFS Badminton Association — Pro Live & Scorer</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -29,7 +29,23 @@
       --muted: #475569;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+    /* Hide ALL scrollbars globally + smooth touch scroll */
+    html, body, .nav-scroll, .rank-wrap, .sidebar, .main-area, iframe, * {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+      display: none; width: 0; height: 0;
+    }
+
+    body {
+      margin: 0; min-height: 100vh;
+      background: var(--bg); color: var(--text);
+      font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
     .hidden { display: none !important; }
     button, .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -46,7 +62,37 @@
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 
-    /* Standalone Auth Gate */
+    /* Locked Flashing Welcome Screen (Always First) */
+    #lockedWelcome {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(circle at 30% 25%, #0e3474 0%, #050f24 55%, #3d0a1e 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: #fff; overflow: hidden;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #lockedWelcome.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+    #lockedWelcome::before {
+      content: ""; position: absolute; inset: -50%;
+      background: linear-gradient(120deg, transparent 40%, rgba(225,29,72,.35) 48%, rgba(255,255,255,.55) 50%, rgba(13,59,134,.35) 52%, transparent 60%);
+      animation: alfsFlash 2.2s linear infinite;
+    }
+    @keyframes alfsFlash { 0% { transform: translateX(-60%) rotate(15deg); } 100% { transform: translateX(60%) rotate(15deg); } }
+    .lw-ring {
+      position: relative; z-index: 2; width: 145px; height: 145px; border-radius: 50%;
+      border: 3px solid #e11d48;
+      box-shadow: 0 0 40px rgba(225,29,72,.7), inset 0 0 26px rgba(13,59,134,.85);
+      display: flex; align-items: center; justify-content: center;
+      animation: lwPulse 1.4s ease-in-out infinite;
+    }
+    .lw-ring img { width: 92px; height: 92px; object-fit: contain; }
+    @keyframes lwPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .lw-title { position: relative; z-index: 2; margin: 20px 0 4px; font-size: 28px; font-weight: 900; letter-spacing: 1.5px; text-shadow: 0 0 18px rgba(225,29,72,.85); }
+    .lw-sub { position: relative; z-index: 2; font-size: 12px; color: #fda4af; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+    .lw-bar { position: relative; z-index: 2; width: 210px; height: 4px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; }
+    .lw-bar i { display: block; height: 100%; width: 40%; background: linear-gradient(90deg, #1d4ed8, #e11d48, #f4c465); animation: lwLoad 1.2s ease-in-out infinite alternate; }
+    @keyframes lwLoad { 0% { transform: translateX(-20%); } 100% { transform: translateX(170%); } }
+
+    /* Standalone Auth Gate (Navy + Red Merge) */
     #authGate {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       padding: 18px; background: linear-gradient(145deg, #040d1e 0%, #0a1f44 52%, #3a0c1f 100%);
@@ -63,7 +109,7 @@
     .otp-box { text-align: center; letter-spacing: 8px; font-size: 22px; font-weight: 900; }
 
     /* Windows Desktop Sidebar + Mobile Layout */
-    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .layout { display: grid; grid-template-columns: 245px 1fr; min-height: 100vh; }
     .sidebar {
       position: sticky; top: 0; height: 100vh; overflow-y: auto;
       background: var(--surface); border-right: 1px solid var(--border);
@@ -74,16 +120,10 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
       margin-bottom: 10px; cursor: pointer;
     }
-    .side-avatar {
-      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--red); background: #1e3a5f; flex: 0 0 48px;
-    }
-    .side-btn {
-      width: 100%; justify-content: flex-start; background: transparent; color: var(--muted);
-      padding: 10px 12px; border-radius: 10px; font-weight: 700;
-    }
+    .side-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--red); background: #1e3a5f; flex: 0 0 48px; }
+    .side-btn { width: 100%; justify-content: flex-start; background: transparent; color: var(--muted); padding: 10px 12px; border-radius: 10px; font-weight: 700; }
     .side-btn.active { background: var(--accent); color: #fff; }
-    .main-area { padding: 16px 18px 80px; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .main-area { padding: 16px 18px 80px; max-width: 1120px; width: 100%; margin: 0 auto; overflow-x: hidden; }
     .topbar-mob {
       display: none; position: sticky; top: 0; z-index: 30;
       background: var(--surface); border-bottom: 1px solid var(--border);
@@ -105,6 +145,21 @@
       .main-area { padding: 12px 12px 78px; }
     }
 
+    /* Hover-Only < > Scroll Wrappers */
+    .scroll-box { position: relative; }
+    .nav-scroll { overflow-x: auto; white-space: nowrap; }
+    .scroll-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 15;
+      width: 32px; height: 32px; border-radius: 50%; padding: 0;
+      background: rgba(5,14,32,.88); border: 1px solid var(--red); color: #fff;
+      font-size: 18px; font-weight: 900; opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .scroll-arrow.left { left: 4px; }
+    .scroll-arrow.right { right: 4px; }
+    .scroll-box:hover .scroll-arrow,
+    .scroll-box:focus-within .scroll-arrow { opacity: 1; pointer-events: auto; }
+
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; animation: fade .2s ease; }
@@ -122,35 +177,24 @@
       transform: rotateX(22deg); box-shadow: 0 22px 35px rgba(0,0,0,.55);
       cursor: crosshair; overflow: hidden;
     }
-    .court-net {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 4px;
-      background: #e11d48; transform: translateX(-50%); box-shadow: 0 0 12px #e11d48;
-      pointer-events: none;
-    }
+    .court-net { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #e11d48; transform: translateX(-50%); box-shadow: 0 0 12px #e11d48; pointer-events: none; }
     .court-line-h { position: absolute; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.75); pointer-events: none; }
     .court-line-v { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.75); pointer-events: none; }
     .shuttle-dot {
       position: absolute; width: 18px; height: 18px; border-radius: 50%;
       background: #f4c465; border: 2px solid #fff; transform: translate(-50%,-50%);
-      box-shadow: 0 0 16px #f4c465; pointer-events: none;
-      animation: dotPop .4s ease;
+      box-shadow: 0 0 16px #f4c465; pointer-events: none; animation: dotPop .4s ease;
     }
     @keyframes dotPop { 0%{transform:translate(-50%,-50%) scale(2.2);opacity:.3} 100%{transform:translate(-50%,-50%) scale(1);opacity:1} }
 
-    /* Shot Selection & Live FX Flashing Overlay */
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 120; background: rgba(3,9,20,.78);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-box {
-      width: 100%; max-width: 420px; background: var(--surface);
-      border: 1.5px solid var(--red); border-radius: 16px; padding: 18px;
-    }
+    /* Modals & Flashing FX Overlay */
+    .modal-bg { position: fixed; inset: 0; z-index: 120; background: rgba(3,9,20,.78); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { width: 100%; max-width: 420px; background: var(--surface); border: 1.5px solid var(--red); border-radius: 16px; padding: 18px; }
     .shot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     #fxOverlay {
       position: fixed; inset: 0; z-index: 200; pointer-events: none;
       display: flex; align-items: center; justify-content: center; flex-direction: column;
-      background: radial-gradient(circle, rgba(225,29,72,.32), rgba(5,14,32,.9));
+      background: radial-gradient(circle, rgba(225,29,72,.32), rgba(5,14,32,.92));
       color: #fff; text-align: center;
     }
     #fxOverlay h1 { font-size: clamp(28px,6vw,54px); margin: 0; text-shadow: 0 0 24px #e11d48; animation: flashZoom .45s ease; }
@@ -165,7 +209,15 @@
 </head>
 <body>
 
-<!-- CLEAN LOGIN / SIGN UP GATE -->
+<!-- LOCKED FLASHING WELCOME SCREEN -->
+<div id="lockedWelcome">
+  <div class="lw-ring"><img src="/alfs-icon.svg" alt="ALFS Badminton"></div>
+  <div class="lw-title">ALFS BADMINTON</div>
+  <div class="lw-sub">Connecting Live Arena...</div>
+  <div class="lw-bar"><i></i></div>
+</div>
+
+<!-- CLEAN LOGIN / SIGN UP GATE ONLY -->
 <section id="authGate">
   <div class="auth-card">
     <div style="text-align:center;margin-bottom:10px">
@@ -201,12 +253,11 @@
 
 <!-- FULL APP SHELL (WINDOWS SIDEBAR + MOBILE VIEW) -->
 <div id="appShell" class="hidden">
-  <!-- Mobile Topbar -->
   <div class="topbar-mob">
     <div style="display:flex;align-items:center;gap:8px;font-weight:900">
       <img src="/alfs-icon.svg" alt="" style="width:30px;height:30px"> ALFS BADMINTON
     </div>
-    <button class="btn-sm btn-dark" onclick="toggleTheme()" id="mobThemeBtn">☀️</button>
+    <button class="btn-sm btn-dark" onclick="toggleTheme()">☀️</button>
   </div>
 
   <div class="layout">
@@ -216,7 +267,7 @@
         <img id="sideAvatar" class="side-avatar" src="/alfs-icon.svg" alt="Profile">
         <div style="min-width:0">
           <div id="sideName" style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Player</div>
-          <div id="sideRole" class="muted">Member</div>
+          <div id="sideRole" class="muted">Player</div>
         </div>
       </div>
       <button class="side-btn active" data-tab="home" onclick="openTab('home')">🏠 Home</button>
@@ -231,31 +282,38 @@
       </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-area">
       <!-- HOME -->
       <section id="tab-home" class="tab-pane active">
         <div class="card">
           <h2 style="margin:0 0 6px">ALFS Badminton Match Center</h2>
           <p class="muted" style="margin:0 0 12px">Start a single match, create a tournament, or watch live court action.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button onclick="openTab('scorer')">🏸 Start 3D Single Match</button>
-            <button class="btn-dark" onclick="openTab('tournaments')">🏆 Start / Record Tournament</button>
-            <button class="btn-dark" onclick="openTab('rankings')">🏅 Rankings</button>
-            <button class="btn-red hidden" id="adminLiveBtn" onclick="startLiveWithFx()">▶ Launch Live + FX Sequence</button>
+          <div class="scroll-box">
+            <button class="scroll-arrow left" onclick="scrollBox('homeBtns',-220)">‹</button>
+            <div id="homeBtns" class="nav-scroll" style="display:flex;gap:8px">
+              <button onclick="openTab('scorer')">🏸 Start 3D Single Match</button>
+              <button class="btn-dark" onclick="openTab('tournaments')">🏆 Start / Record Tournament</button>
+              <button class="btn-dark" onclick="openTab('rankings')">🏅 Rankings</button>
+              <button class="btn-red hidden" id="adminLiveBtn" onclick="startLiveWithFx()">▶ Launch Live + FX</button>
+            </div>
+            <button class="scroll-arrow right" onclick="scrollBox('homeBtns',220)">›</button>
           </div>
         </div>
         <div class="card">
           <h3 style="margin-top:0">Live Scoreboard Feed</h3>
-          <iframe src="/obs" style="width:100%;height:260px;border:1px solid var(--border);border-radius:10px;background:#040d1a"></iframe>
+          <iframe src="/obs" scrolling="no" style="width:100%;height:260px;border:1px solid var(--border);border-radius:10px;background:#040d1a;overflow:hidden"></iframe>
         </div>
         <div class="card">
           <h3 style="margin-top:0">Top Ranked Players</h3>
-          <div style="overflow-x:auto" id="homeRank">Loading...</div>
+          <div class="scroll-box">
+            <button class="scroll-arrow left" onclick="scrollBox('homeRank',-220)">‹</button>
+            <div id="homeRank" class="nav-scroll">Loading...</div>
+            <button class="scroll-arrow right" onclick="scrollBox('homeRank',220)">›</button>
+          </div>
         </div>
       </section>
 
-      <!-- 3D COURT SCORER (CLICK WHERE SHUTTLECOCK LANDS) -->
+      <!-- 3D COURT SCORER -->
       <section id="tab-scorer" class="tab-pane">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -269,10 +327,10 @@
             <div><label>Player / Team A</label><input id="pA" value="Player A" oninput="renderScore()"></div>
             <div><label>Player / Team B</label><input id="pB" value="Player B" oninput="renderScore()"></div>
           </div>
-          <div style="display:flex;justify-content:space-around;align-items:center;background:var(--surface-2);padding:12px;border-radius:12px;text-align:center">
-            <div><div id="lblA" style="font-weight:800">Player A</div><div id="scA" style="font-size:38px;font-weight:900">0</div><div id="srvA" class="badge">SERVE · RIGHT</div></div>
+          <div style="display:flex;justify-content:space-around;align-items:center;background:var(--surface-2);padding:12px;border-radius:12px;text-align:center;flex-wrap:wrap;gap:10px">
+            <div><div id="logoA" style="display:flex;justify-content:center;margin-bottom:4px"></div><div id="lblA" style="font-weight:800">Player A</div><div id="scA" style="font-size:38px;font-weight:900">0</div><div id="srvA" class="badge">SERVE · RIGHT</div></div>
             <div><div id="callTxt" class="badge" style="font-size:12px;padding:6px 10px">LOVE ALL</div><div class="muted" style="margin-top:6px">Shuttles: <b id="shCnt">1</b></div></div>
-            <div><div id="lblB" style="font-weight:800">Player B</div><div id="scB" style="font-size:38px;font-weight:900">0</div><div id="srvB" class="badge">RECEIVE</div></div>
+            <div><div id="logoB" style="display:flex;justify-content:center;margin-bottom:4px"></div><div id="lblB" style="font-weight:800">Player B</div><div id="scB" style="font-size:38px;font-weight:900">0</div><div id="srvB" class="badge">RECEIVE</div></div>
           </div>
           <p class="muted" style="text-align:center;margin:10px 0 4px"><b>Tap on the 3D Court</b> where the shuttlecock landed to award point & select shot:</p>
           <div class="court-3d-wrap">
@@ -304,7 +362,14 @@
 
       <!-- RANKINGS -->
       <section id="tab-rankings" class="tab-pane">
-        <div class="card"><h2>Rankings (Win=3, Loss=1, Tourney=2)</h2><div style="overflow-x:auto" id="fullRank">Loading...</div></div>
+        <div class="card">
+          <h2>Rankings (Win=3, Loss=1, Tourney=2)</h2>
+          <div class="scroll-box">
+            <button class="scroll-arrow left" onclick="scrollBox('fullRank',-220)">‹</button>
+            <div id="fullRank" class="nav-scroll">Loading...</div>
+            <button class="scroll-arrow right" onclick="scrollBox('fullRank',220)">›</button>
+          </div>
+        </div>
       </section>
 
       <!-- MATCHES / TOURNAMENTS -->
@@ -349,14 +414,15 @@
         <div class="card">
           <h2>Admin Broadcast & Private Tickers</h2>
           <p class="muted">Visible only to ham.chanti14@gmail.com. Hidden from all public players.</p>
-          <button class="btn-red" onclick="startLiveWithFx()">▶ Run Flashing FX Sequence & Go Live</button>
-          <a class="btn btn-dark" href="/obs" target="_blank">Open OBS Overlay</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-red" onclick="startLiveWithFx()">▶ Run Flashing FX Sequence & Go Live</button>
+            <a class="btn btn-dark" href="/obs" target="_blank">Open OBS Overlay</a>
+          </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav">
     <button class="active" data-tab="home" onclick="openTab('home')"><span>🏠</span>Home</button>
     <button data-tab="scorer" onclick="openTab('scorer')"><span>🏸</span>3D Court</button>
@@ -394,10 +460,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let db=null, user=null, isAdmin=false, authMode='login';
 
+// Locked Flashing Welcome Screen (Unlocks when Render backend responds)
+async function unlockWhenServerReady() {
+  const start = Date.now();
+  try { await fetch('/config', { cache: 'no-store' }); } catch (e) {}
+  const wait = Math.max(0, 1800 - (Date.now() - start));
+  setTimeout(() => { $('lockedWelcome')?.classList.add('unlocked'); }, wait);
+}
+unlockWhenServerReady();
+
+function scrollBox(id, px){ const el=$(id); if(el) el.scrollBy({left:px, behavior:'smooth'}); }
 function toggleTheme(){
   const next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
-  document.documentElement.setAttribute('data-theme',next);
-  localStorage.setItem('alfs_theme',next);
+  document.documentElement.setAttribute('data-theme',next); localStorage.setItem('alfs_theme',next);
 }
 function openTab(tab){
   if(tab==='admin' && !isAdmin) return;
@@ -418,6 +493,16 @@ async function lookupPin(val){
     const r=await fetch('https://api.postalpincode.in/pincode/'+pin).then(x=>x.json());
     if(r?.[0]?.PostOffice?.[0]) $('su_city').value=r[0].PostOffice[0].District||'';
   }catch(e){}
+}
+
+// Auto Team/Player SVG Shield Logo
+function genLogo(name, size=40){
+  const n=String(name||'ALFS').trim();
+  const ini=n.split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||'').join('')||'AL';
+  const pals=[['#0d3b86','#e11d48'],['#081e4a','#c81e3a'],['#1d4ed8','#be123c'],['#0f172a','#e11d48']];
+  let h=0; for(let i=0;i<n.length;i++) h=n.charCodeAt(i)+((h<<5)-h);
+  const [c1,c2]=pals[Math.abs(h)%pals.length], g='g'+Math.abs(h)+'_'+size;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="flex:0 0 ${size}px"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><path d="M32 4 L56 14 V31 C56 45 45 55 32 60 C19 55 8 45 8 31 V14 Z" fill="url(#${g})" stroke="#fda4af" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">${esc(ini)}</text></svg>`;
 }
 
 (async()=>{
@@ -461,9 +546,8 @@ async function enterApp(){
   if(raw){
     try{ await db.from('players').upsert({id:user.id,email:user.email,...JSON.parse(raw)}); localStorage.removeItem('alfs_pending'); }catch(e){}
   }
-  await loadProfile(); await loadPublicData();
+  await loadProfile(); await loadPublicData(); renderScore();
 }
-
 async function loadProfile(){
   const {data}=await db.from('players').select('*').eq('id',user.id).maybeSingle();
   if(data){
@@ -483,9 +567,7 @@ async function saveProfile(){
   await db.from('players').upsert(p);
   $('profMsg').textContent='Profile saved!'; await loadProfile(); await loadPublicData();
 }
-
 async function loadPublicData(){
-  // Hide admin profile (ham.chanti14@gmail.com) from other players
   const {data=[]}=await db.from('public_player_cards').select('*');
   const visible = isAdmin ? data : data.filter(p => !(p.full_name||'').toLowerCase().includes('admin'));
   const ranked = visible.map(p=>({...p,points:(p.wins||0)*3+(p.losses||0)*1+(p.tournaments||0)*2}))
@@ -493,9 +575,8 @@ async function loadPublicData(){
   const tableHtml='<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>W-L</th><th>Pts</th></tr></thead><tbody>'+
     ranked.map((p,i)=>`<tr><td>${i+1}</td><td><b>${esc(p.full_name||'Player')}</b></td><td>${p.wins}-${p.losses}</td><td><b>${p.points}</b></td></tr>`).join('')+'</tbody></table>';
   $('homeRank').innerHTML=tableHtml; $('fullRank').innerHTML=tableHtml;
-  $('playersGrid').innerHTML=ranked.map(p=>`<div class="player-tile"><img src="${esc(p.photo_url||'/alfs-icon.svg')}"><div><b>${esc(p.full_name||'Player')}</b><div class="muted">${esc(p.city||'')}</div><span class="badge">${p.points} pts</span></div></div>`).join('');
+  $('playersGrid').innerHTML=ranked.map(p=>`<div class="player-tile">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:genLogo(p.full_name||'AL',46)}<div><b>${esc(p.full_name||'Player')}</b><div class="muted">${esc(p.city||'')}</div><span class="badge">${p.points} pts</span></div></div>`).join('');
 }
-
 async function addTournament(){
   await db.from('tournament_entries').insert({player_id:user.id,tournament_name:$('tname').value.trim(),year:+$('tyear').value,result:$('tresult').value});
   alert('Tournament saved!'); await loadPublicData();
@@ -510,6 +591,7 @@ let scA=0, scB=0, srv='A', shuttles=1, pendingWinner=null;
 function renderScore(){
   const nA=$('pA').value||'Player A', nB=$('pB').value||'Player B';
   $('lblA').textContent=nA; $('lblB').textContent=nB;
+  $('logoA').innerHTML=genLogo(nA,42); $('logoB').innerHTML=genLogo(nB,42);
   $('scA').textContent=scA; $('scB').textContent=scB;
   const sScore=srv==='A'?scA:scB, box=sScore%2===0?'RIGHT':'LEFT';
   $('srvA').textContent=srv==='A'?`SERVE · ${box}`:'RECEIVE';
@@ -520,7 +602,7 @@ function handleCourtClick(e){
   const rect=$('court3d').getBoundingClientRect();
   const x=((e.clientX-rect.left)/rect.width)*100, y=((e.clientY-rect.top)/rect.height)*100;
   const dot=$('shuttleDot'); dot.style.left=x+'%'; dot.style.top=y+'%'; dot.classList.remove('hidden');
-  pendingWinner = x < 50 ? 'B' : 'A'; // shuttle landed on A's side => B wins point
+  pendingWinner = x < 50 ? 'B' : 'A';
   $('shotWinner').textContent = pendingWinner==='A'?($('pA').value||'Player A'):($('pB').value||'Player B');
   $('shotModal').classList.remove('hidden');
 }
@@ -531,8 +613,6 @@ function confirmShot(shot){
   flashFx(shot, pendingWinner==='A'?$('pA').value:$('pB').value);
 }
 function resetMatch(){ scA=0; scB=0; srv='A'; shuttles=1; $('shCnt').textContent=1; $('shuttleDot').classList.add('hidden'); renderScore(); }
-
-// Flashing FX Sequence
 function flashFx(title, sub){
   const ov=$('fxOverlay'); $('fxFlashTitle').textContent=title; $('fxFlashSub').textContent=sub;
   ov.classList.remove('hidden'); setTimeout(()=>ov.classList.add('hidden'), 950);
