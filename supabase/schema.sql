@@ -21,7 +21,8 @@ select p.id,p.full_name,p.city,p.category,p.club,p.bio,p.photo_url,
        coalesce(m.wins,0)::integer as wins,
        coalesce(m.losses,0)::integer as losses,
        coalesce(t.tournaments,0)::integer as tournaments,
-       coalesce(t.achievements,'') as achievements
+       coalesce(t.achievements,'') as achievements,
+       coalesce(t.tournament_history,'') as tournament_history
 from public.players p
 left join (
   select player_id,
@@ -31,7 +32,8 @@ left join (
 ) m on m.player_id=p.id
 left join (
   select player_id,count(*) as tournaments,
-         string_agg(distinct award,' · ') filter (where coalesce(award,'')<>'') as achievements
+         string_agg(distinct award,' · ') filter (where coalesce(award,'')<>'') as achievements,
+         string_agg(tournament_name || ' — ' || result || ' (' || year::text || ')',' · ' order by tournament_name || ' — ' || result || ' (' || year::text || ')') as tournament_history
   from public.tournament_entries group by player_id
 ) t on t.player_id=p.id;
 grant select on public.public_player_cards to anon, authenticated;
