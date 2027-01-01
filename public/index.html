@@ -98,6 +98,15 @@
     .hero-frame iframe { width: 100%; height: 330px; border: 0; display: block; background: #040d1a; }
     .hero-actions { display: flex; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-top: 1px solid var(--border); flex-wrap: wrap; }
 
+    /* Court-Side Umpire Scorer */
+    .ump-board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center; margin: 14px 0; }
+    .ump-side { background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px; padding: 14px; }
+    .ump-side.serving { border-color: var(--gold); box-shadow: 0 0 18px #e8b64f44; }
+    .ump-score { font-size: clamp(36px,7vw,58px); font-weight: 900; color: var(--gold-soft); line-height: 1; margin: 8px 0; }
+    .ump-vs { font-weight: 900; color: var(--muted); font-size: 13px; }
+    .ump-logo { display: flex; justify-content: center; margin-bottom: 6px; }
+    @media (max-width: 560px) { .ump-board { grid-template-columns: 1fr; } }
+
     /* Buttons & Forms */
     button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border: 0; border-radius: 8px; background: #e8b64f; color: #09182c; font-weight: 800; font-size: 13px; cursor: pointer; }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
@@ -129,11 +138,7 @@
     @keyframes fxGlow { 0%,100%{box-shadow:0 0 0 #e8b64f00} 50%{box-shadow:0 0 42px #e8b64fcc,inset 0 0 28px #e11d4899} }
     @keyframes fxShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
     .fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .fx-tile {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px; cursor: pointer; text-align: left;
-      transition: transform .15s, border-color .15s;
-    }
+    .fx-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: left; transition: transform .15s, border-color .15s; }
     .fx-tile:hover { transform: translateY(-2px); border-color: var(--gold); }
     .fx-tile small { display: block; color: var(--gold); font-weight: 800; font-size: 10px; }
     .fx-tile b { font-size: 12px; color: var(--text); }
@@ -186,7 +191,7 @@
 <div id="splash">
   <div class="splash-ring"><img src="/alfs-icon.svg" alt="ALFS"></div>
   <div class="splash-title">ALFS BADMINTON</div>
-  <div class="splash-sub">Live Scores · Rankings · Broadcast</div>
+  <div class="splash-sub">Live Scores · Rankings · Umpire · FX</div>
   <div class="splash-bar"><i></i></div>
   <button class="skip-btn" onclick="hideSplash()">Enter App →</button>
 </div>
@@ -197,7 +202,7 @@
       <img src="/alfs-icon.svg" alt="ALFS">
       <div>
         <div class="brand-title">ALFS BADMINTON</div>
-        <div class="brand-sub">FANCODE-STYLE MATCH CENTER</div>
+        <div class="brand-sub">LIVE · RANKINGS · UMPIRE SCORER</div>
       </div>
     </div>
     <div class="top-actions">
@@ -209,6 +214,7 @@
   <nav class="navstrip">
     <div class="navstrip-inner">
       <button class="nav-btn active" data-tab="live" onclick="openTab('live')">Live</button>
+      <button class="nav-btn" data-tab="umpire" onclick="openTab('umpire')">Umpire Scorer</button>
       <button class="nav-btn" data-tab="rankings" onclick="openTab('rankings')">Rankings</button>
       <button class="nav-btn" data-tab="players" onclick="openTab('players')">Players</button>
       <button class="nav-btn" data-tab="fx" onclick="openTab('fx')">50 Score FX</button>
@@ -230,6 +236,7 @@
       <div class="hero-frame"><iframe id="obsFrame" src="/obs" title="ALFS Live Scoreboard"></iframe></div>
       <div class="hero-actions">
         <a class="btn btn-sm btn-red" href="https://youtube.com/@shsportsclub.?si=gBhY-p4f-wVatSSg" target="_blank" rel="noopener">▶ Watch Live</a>
+        <button class="btn-sm btn-dark" onclick="openTab('umpire')">🏸 Umpire Scorer</button>
         <button class="btn-sm btn-dark" onclick="refreshScoreboard()">↻ Refresh</button>
         <button class="btn-sm btn-dark" onclick="fullscreenScoreboard()">⛶ Full Screen</button>
         <button class="btn-sm btn-dark" onclick="openTab('fx')">✨ 50 Score FX</button>
@@ -241,6 +248,50 @@
     <div id="homePlayers" class="grid">Loading players...</div>
   </section>
 
+  <!-- COURT-SIDE UMPIRE SCORER + AUTO TEAM LOGOS -->
+  <section id="tab-umpire" class="tab-pane">
+    <div class="card">
+      <div class="section-head" style="margin-top:0">
+        <h2>Court-Side Umpire Scorer</h2>
+        <select id="umpFormat" style="width:auto;margin:0" onchange="resetUmpire()">
+          <option value="21">21-Point BWF Format</option>
+          <option value="15">15-Point Fast Format</option>
+        </select>
+      </div>
+      <div class="row">
+        <div><label>Team / Player A Name</label><input id="teamAInput" value="Hapur Smashers" oninput="updateUmpireUI()"></div>
+        <div><label>Team / Player B Name</label><input id="teamBInput" value="ALFS Warriors" oninput="updateUmpireUI()"></div>
+      </div>
+      <div class="ump-board">
+        <div id="sideA" class="ump-side serving">
+          <div id="logoA" class="ump-logo"></div>
+          <b id="labelA">Hapur Smashers</b>
+          <div class="ump-score" id="scoreA">0</div>
+          <div class="muted" id="boxA" style="margin-bottom:8px">Right Box (Even) · SERVE</div>
+          <button onclick="addPoint('A')">+1 Point</button>
+          <button class="btn-dark btn-sm" onclick="subPoint('A')">−1</button>
+        </div>
+        <div class="ump-vs">
+          <div id="umpCall" class="badge" style="font-size:12px;padding:6px 10px">LOVE ALL · PLAY</div>
+          <div class="muted" style="margin-top:10px">Shuttles: <b id="shuttleCount">1</b></div>
+          <button class="btn-dark btn-sm" style="margin-top:6px" onclick="shuttles++;$('shuttleCount').textContent=shuttles">+ Shuttle</button>
+        </div>
+        <div id="sideB" class="ump-side">
+          <div id="logoB" class="ump-logo"></div>
+          <b id="labelB">ALFS Warriors</b>
+          <div class="ump-score" id="scoreB">0</div>
+          <div class="muted" id="boxB" style="margin-bottom:8px">Receive</div>
+          <button onclick="addPoint('B')">+1 Point</button>
+          <button class="btn-dark btn-sm" onclick="subPoint('B')">−1</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn-dark btn-sm" onclick="resetUmpire()">↻ Reset Game</button>
+        <button class="btn-blue btn-sm" onclick="ttsEnabled=!ttsEnabled;this.textContent='🔊 Voice: '+(ttsEnabled?'ON':'OFF')">🔊 Voice: ON</button>
+      </div>
+    </div>
+  </section>
+
   <!-- RANKINGS TAB -->
   <section id="tab-rankings" class="tab-pane">
     <div class="section-head"><h2>ALFS Player Rankings</h2><span class="muted">Win = 3 · Loss = 1 · Tournament = 2</span></div>
@@ -249,7 +300,7 @@
 
   <!-- PLAYERS TAB -->
   <section id="tab-players" class="tab-pane">
-    <div class="section-head"><h2>ALFS Player Directory</h2><span class="muted">Public player cards</span></div>
+    <div class="section-head"><h2>ALFS Player Directory</h2><span class="muted">Auto team badges when no photo uploaded</span></div>
     <div id="directory" class="grid">Loading players...</div>
   </section>
 
@@ -395,9 +446,9 @@
 
 <nav class="bottom-nav">
   <button class="active" data-tab="live" onclick="openTab('live')"><span>📺</span>Live</button>
+  <button data-tab="umpire" onclick="openTab('umpire')"><span>🏸</span>Umpire</button>
   <button data-tab="rankings" onclick="openTab('rankings')"><span>🏅</span>Rankings</button>
   <button data-tab="fx" onclick="openTab('fx')"><span>✨</span>50 FX</button>
-  <button data-tab="tournaments" onclick="openTab('tournaments')"><span>🏆</span>Records</button>
   <button data-tab="profile" onclick="openTab('profile')"><span>👤</span>Profile</button>
 </nav>
 
@@ -407,11 +458,59 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const say=s=>{ if($('msg')) $('msg').textContent=s; if($('profileMsg')) $('profileMsg').textContent=s; };
 let db=null, user=null, profile=null, authMode='login';
 
-// Splash screen
+// Automatic SVG Team/Player Logo Generator
+function generateTeamLogo(teamName, size=48){
+  const name=String(teamName||'ALFS Team').trim();
+  const initials=name.split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||'').join('')||'AL';
+  const palettes=[
+    ['#0a3c77','#e8b64f'],['#7f1d1d','#f59e0b'],['#0f172a','#e11d48'],
+    ['#1e3a8a','#38bdf8'],['#064e3b','#34d399'],['#4c1d95','#f472b6']
+  ];
+  let hash=0; for(let i=0;i<name.length;i++) hash=name.charCodeAt(i)+((hash<<5)-hash);
+  const [c1,c2]=palettes[Math.abs(hash)%palettes.length];
+  const gid='lg'+Math.abs(hash)+'_'+size;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex:0 0 ${size}px"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><path d="M32 4 L56 14 V31 C56 45 45 55 32 60 C19 55 8 45 8 31 V14 Z" fill="url(#${gid})" stroke="#ffe09a" stroke-width="2.5"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="20" font-weight="900" letter-spacing="1">${esc(initials)}</text></svg>`;
+}
+
+// Court-Side Umpire Scorer State
+let scoreA=0, scoreB=0, server='A', shuttles=1, ttsEnabled=true;
+function speakCall(text){
+  if(!ttsEnabled || !('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); }catch(e){}
+}
+function updateUmpireUI(){
+  const nameA=$('teamAInput').value.trim()||'Team A', nameB=$('teamBInput').value.trim()||'Team B';
+  $('labelA').textContent=nameA; $('labelB').textContent=nameB;
+  $('logoA').innerHTML=generateTeamLogo(nameA,52); $('logoB').innerHTML=generateTeamLogo(nameB,52);
+  $('scoreA').textContent=scoreA; $('scoreB').textContent=scoreB;
+  $('sideA').classList.toggle('serving', server==='A');
+  $('sideB').classList.toggle('serving', server==='B');
+  const sScore=server==='A'?scoreA:scoreB;
+  const boxTxt=sScore%2===0?'Right Box (Even) · SERVE':'Left Box (Odd) · SERVE';
+  $('boxA').textContent=server==='A'?boxTxt:'Receive';
+  $('boxB').textContent=server==='B'?boxTxt:'Receive';
+  const target=+$('umpFormat').value, cap=target===21?30:21;
+  let call=scoreA===scoreB?(scoreA===0?'LOVE ALL · PLAY':`${scoreA} ALL`):`${server==='A'?scoreA:scoreB} - ${server==='A'?scoreB:scoreA}`;
+  if((scoreA>=target||scoreB>=target)&&Math.abs(scoreA-scoreB)>=2 || scoreA>=cap || scoreB>=cap){
+    call=`GAME OVER · ${scoreA>scoreB?nameA:nameB} WINS`;
+  } else if((scoreA>=target-1||scoreB>=target-1)&&Math.abs(scoreA-scoreB)>=1){
+    call+=` · GAME POINT`;
+  }
+  $('umpCall').textContent=call;
+}
+function addPoint(side){
+  if(side==='A') scoreA++; else scoreB++;
+  const prev=server; server=side;
+  updateUmpireUI();
+  speakCall((prev!==side?'Service over, ':'')+$('umpCall').textContent);
+}
+function subPoint(side){ if(side==='A'&&scoreA>0) scoreA--; if(side==='B'&&scoreB>0) scoreB--; updateUmpireUI(); }
+function resetUmpire(){ scoreA=0; scoreB=0; server='A'; shuttles=1; $('shuttleCount').textContent=1; updateUmpireUI(); speakCall('Love all, play'); }
+updateUmpireUI();
+
+// Splash & Theme
 function hideSplash(){ $('splash').classList.add('hide'); }
 setTimeout(hideSplash, 2000);
-
-// Day/Night Mode
 function applyTheme(t){
   document.documentElement.setAttribute('data-theme', t);
   $('themeBtn').textContent = t==='light' ? '🌙' : '☀️';
@@ -463,9 +562,7 @@ function triggerFx(i){
   const st = $('fxStage');
   $('fxTitle').textContent = `#${i+1} · ${title}`;
   $('fxSub').textContent = sub;
-  st.className = 'fx-stage';
-  void st.offsetWidth;
-  st.classList.add(anim);
+  st.className = 'fx-stage'; void st.offsetWidth; st.classList.add(anim);
 }
 $('fxGrid').innerHTML = FX_MODULES.map((m,i)=>
   `<div class="fx-tile" onclick="triggerFx(${i})"><small>MODULE ${i+1}</small><b>${esc(m[0])}</b></div>`
@@ -650,14 +747,16 @@ async function loadGallery(){
 }
 function playerTileHtml(p){
   const loc=[p.village,p.city].filter(Boolean).join(', ');
-  return `<div class="player-tile"><div class="player-head"><img src="${esc(p.photo_url||'')}"><div><b>${esc(p.full_name||'ALFS Player')}${p.age?' ('+esc(p.age)+')':''}</b><div class="muted">${esc(loc||'ALFS')}</div><span class="badge">${esc(p.category||'Open')}</span></div></div><div class="tile-stats"><span><b>${p.wins}</b> W</span><span><b>${p.losses}</b> L</span><span><b>${p.points}</b> PTS</span></div></div>`;
+  const avatar=p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:generateTeamLogo(p.full_name||'ALFS',50);
+  return `<div class="player-tile"><div class="player-head">${avatar}<div><b>${esc(p.full_name||'ALFS Player')}${p.age?' ('+esc(p.age)+')':''}</b><div class="muted">${esc(loc||'ALFS')}</div><span class="badge">${esc(p.category||'Open')}</span></div></div><div class="tile-stats"><span><b>${p.wins}</b> W</span><span><b>${p.losses}</b> L</span><span><b>${p.points}</b> PTS</span></div></div>`;
 }
 function buildRankTable(rows){
   if(!rows.length) return '<p class="muted">No ranked players yet.</p>';
   return '<table class="rank-table"><thead><tr><th>#</th><th>Player</th><th>Category</th><th>W-L</th><th>Win%</th><th>Pts</th></tr></thead><tbody>'+
     rows.map((p,i)=>{
       const r=i+1, cls=r===1?'r1':r===2?'r2':r===3?'r3':'', tot=p.wins+p.losses, wr=tot?Math.round(p.wins/tot*100):0;
-      return `<tr><td><span class="rank-badge ${cls}">${r}</span></td><td><div class="rk-player"><img src="${esc(p.photo_url||'')}"><div><b>${esc(p.full_name||'Player')}</b><div class="muted" style="font-size:11px">${esc(p.city||'')}</div></div></div></td><td><span class="badge">${esc(p.category||'Open')}</span></td><td>${p.wins}-${p.losses}</td><td>${wr}%</td><td><span class="pts-pill">${p.points}</span></td></tr>`;
+      const avatar=p.photo_url?`<img src="${esc(p.photo_url)}" alt="">`:generateTeamLogo(p.full_name||'ALFS',32);
+      return `<tr><td><span class="rank-badge ${cls}">${r}</span></td><td><div class="rk-player">${avatar}<div><b>${esc(p.full_name||'Player')}</b><div class="muted" style="font-size:11px">${esc(p.city||'')}</div></div></div></td><td><span class="badge">${esc(p.category||'Open')}</span></td><td>${p.wins}-${p.losses}</td><td>${wr}%</td><td><span class="pts-pill">${p.points}</span></td></tr>`;
     }).join('')+'</tbody></table>';
 }
 async function loadDirectory(){
