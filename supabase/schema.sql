@@ -1,0 +1,16 @@
+create extension if not exists pgcrypto;
+create table if not exists public.players(id uuid primary key references auth.users(id) on delete cascade,email text,full_name text,city text,category text,club text,bio text,photo_url text,updated_at timestamptz default now());
+create table if not exists public.tournament_entries(id uuid primary key default gen_random_uuid(),player_id uuid not null references public.players(id) on delete cascade,tournament_name text not null,year integer not null default extract(year from now()),category text,result text not null default 'Participated',award text,created_at timestamptz default now());
+create table if not exists public.matches(id uuid primary key default gen_random_uuid(),player_id uuid not null references public.players(id) on delete cascade,opponent text not null,category text,result text not null check(result in ('win','loss')),score text,tournament_name text,played_at timestamptz default now());
+alter table public.players enable row level security; alter table public.tournament_entries enable row level security; alter table public.matches enable row level security;
+create policy "Players view profiles" on public.players for select to authenticated using (true);
+create policy "Players insert own profile" on public.players for insert to authenticated with check (auth.uid()=id);
+create policy "Players update own profile" on public.players for update to authenticated using (auth.uid()=id) with check (auth.uid()=id);
+create policy "Players view own tournament entries" on public.tournament_entries for select to authenticated using (auth.uid()=player_id);
+create policy "Players add own tournament entries" on public.tournament_entries for insert to authenticated with check (auth.uid()=player_id);
+create policy "Players view own matches" on public.matches for select to authenticated using (auth.uid()=player_id);
+create policy "Players add own matches" on public.matches for insert to authenticated with check (auth.uid()=player_id);
+insert into storage.buckets(id,name,public) values ('player-photos','player-photos',true) on conflict(id) do nothing;
+create policy "Anyone can view player photos" on storage.objects for select using (bucket_id='player-photos');
+create policy "Players upload own photo" on storage.objects for insert to authenticated with check (bucket_id='player-photos' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy "Players update own photo" on storage.objects for update to authenticated using (bucket_id='player-photos' and (storage.foldername(name))[1]=auth.uid()::text) with check (bucket_id='player-photos' and (storage.foldername(name))[1]=auth.uid()::text);
