@@ -1316,3 +1316,9 @@
   </script>
 </body>
 </html>
+create table if not exists public.live_scores(id int primary key,matches jsonb not null default '[]',updated_at timestamptz default now());
+alter table public.live_scores enable row level security;
+create policy "everyone sees live" on public.live_scores for select using (true);
+create policy "admin writes live" on public.live_scores for all to authenticated using (auth.jwt()->>'email'='ham.chanti14@gmail.com') with check (auth.jwt()->>'email'='ham.chanti14@gmail.com');
+grant select on public.live_scores to anon,authenticated;
+grant insert,update on public.live_scores to authenticated;
