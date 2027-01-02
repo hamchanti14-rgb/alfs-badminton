@@ -2,236 +2,397 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b14" />
   <title>ALFS Badminton Association — Hapur | Prime X</title>
   <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #07111c;
-      --surface: #0c1b28;
-      --surface-2: #112638;
-      --a: #06d9b9;
-      --b: #ffbb61;
-      --red: #e63946;
-      --gold: #f5c542;
-      --text: #eff9fd;
-      --muted: #8fa8b3;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #060b14;
+      --bg-2: #0a1322;
+      --surface: rgba(17, 28, 46, 0.72);
+      --surface-solid: #111c2e;
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --field: #0b1626;
+      --a: #19e6c1;
+      --a-2: #0bb89a;
+      --b: #ffb547;
+      --red: #ff4d6d;
+      --gold: #ffd166;
+      --blue: #6ea8ff;
+      --text: #f1f6fb;
+      --muted: #8a9bb0;
+      --border: rgba(255, 255, 255, 0.09);
+      --glow: 0 0 0 1px rgba(25, 230, 193, 0.35), 0 10px 30px rgba(25, 230, 193, 0.18);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      --r: 18px;
+      --nav-h: 70px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
     }
     [data-theme="light"] {
-      --bg: #eef2f7;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0a192f;
-      --muted: #475569;
-      --border: rgba(10, 25, 47, 0.14);
+      --bg: #eef3f8;
+      --bg-2: #e4ebf3;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(10, 25, 47, 0.04);
+      --field: #f5f8fc;
+      --a: #00a88a;
+      --a-2: #008f76;
+      --b: #e08a00;
+      --text: #0b1a2e;
+      --muted: #5a6b80;
+      --border: rgba(10, 25, 47, 0.10);
+      --glow: 0 0 0 1px rgba(0, 168, 138, 0.35), 0 10px 30px rgba(0, 168, 138, 0.12);
+      --shadow: 0 14px 40px rgba(15, 35, 60, 0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; -ms-overflow-style: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; -ms-overflow-style: none; -webkit-tap-highlight-color: transparent; }
     *::-webkit-scrollbar { display: none; }
     html, body {
       min-height: 100%; width: 100%;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(6, 217, 185, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(255, 187, 97, 0.08), transparent 40%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
     }
-    input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
-      -webkit-text-fill-color: #ffffff !important;
-      -webkit-box-shadow: 0 0 0px 1000px #071220 inset !important;
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(60% 45% at 0% 0%, rgba(25, 230, 193, 0.16), transparent 70%),
+        radial-gradient(50% 40% at 100% 100%, rgba(255, 181, 71, 0.12), transparent 70%),
+        radial-gradient(40% 30% at 100% 0%, rgba(110, 168, 255, 0.10), transparent 70%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
     }
+    h1, h2, h3, h4, .display { font-family: Outfit, Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+    input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+      -webkit-text-fill-color: var(--text) !important;
+      -webkit-box-shadow: 0 0 0px 1000px var(--field) inset !important;
+    }
+    button { font-family: inherit; }
 
     /* LIVE TICKER BAR */
     #admin-ticker-bar {
       display: none; position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 400;
-      background: linear-gradient(90deg, #071220, #0d2b36, #071220);
-      border-bottom: 1.5px solid var(--a); color: #fff; font-size: 12px; font-weight: 800;
+      background: linear-gradient(90deg, #05101c, #0b2a33, #05101c);
+      border-bottom: 1px solid rgba(25, 230, 193, 0.5); color: #fff; font-size: 12px; font-weight: 700;
       align-items: center; overflow: hidden; white-space: nowrap;
     }
-    .ticker-badge { background: var(--a); color: #041b1e; padding: 0 12px; height: 100%; display: inline-flex; align-items: center; font-weight: 900; z-index: 2; flex-shrink: 0; }
+    .ticker-badge { background: var(--red); color: #fff; padding: 0 12px; height: 100%; display: inline-flex; align-items: center; gap: 6px; font-weight: 900; z-index: 2; flex-shrink: 0; letter-spacing: .08em; }
+    .ticker-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
     .ticker-track { display: inline-block; padding-left: 100%; animation: marqueeScroll 20s linear infinite; }
     @keyframes marqueeScroll { to { transform: translateX(-100%); } }
     body.has-ticker .sidebar { top: 34px; }
-    body.has-ticker .main-area { padding-top: 52px; }
+    body.has-ticker .main-area { padding-top: 50px; }
 
     /* PRIME X LOWER-THIRD CUE OVERLAY */
     #fx-overlay {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 9000;
+      position: fixed; bottom: calc(var(--nav-h) + 22px + var(--safe-b)); left: 50%; transform: translateX(-50%); z-index: 9000;
       display: none; width: min(94vw, 620px);
-      background: linear-gradient(105deg, #07202dea, #0d2e39fb 65%, #0c1c29fa);
-      border: 1px solid rgba(6,217,185,0.45); border-radius: 10px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.65); overflow: hidden;
+      background: linear-gradient(105deg, rgba(6, 22, 32, 0.96), rgba(12, 40, 52, 0.97) 65%, rgba(10, 24, 38, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6); overflow: hidden;
       animation: cueIn 0.45s cubic-bezier(.14,.81,.17,1) forwards;
+      backdrop-filter: blur(10px);
     }
-    #fx-overlay.show { display: grid; grid-template-columns: 76px 1fr; }
-    .fx-icon { background: var(--tone, var(--a)); color: #041b1e; display: grid; place-items: center; font-size: 22px; font-weight: 900; }
+    #fx-overlay.show { display: grid; grid-template-columns: 78px 1fr; }
+    #fx-overlay::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--tone, var(--a)); animation: fxBar 2.2s linear forwards; transform-origin: left; }
+    @keyframes fxBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    .fx-icon { background: var(--tone, var(--a)); color: #04161a; display: grid; place-items: center; font-size: 22px; font-weight: 900; font-family: Outfit, sans-serif; }
     .fx-body { padding: 12px 16px; }
-    .fx-kicker { font-size: 11px; letter-spacing: .18em; font-weight: 900; color: var(--tone, var(--a)); text-transform: uppercase; }
-    .fx-title { font-size: 22px; font-weight: 900; color: #fff; text-transform: uppercase; }
+    .fx-kicker { font-size: 10.5px; letter-spacing: .2em; font-weight: 800; color: var(--tone, var(--a)); text-transform: uppercase; }
+    .fx-title { font-size: 22px; font-weight: 900; color: #fff; text-transform: uppercase; font-family: Outfit, sans-serif; }
     .fx-sub { font-size: 12px; color: #bcd9e0; font-weight: 600; margin-top: 2px; }
     @keyframes cueIn { from { opacity: 0; transform: translate(-50%, 26px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
     /* WELCOME SCREEN */
     #welcome-screen {
       position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at center, #0e2836 0%, #050c14 75%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      background: radial-gradient(70% 55% at 50% 40%, #0f2f3a 0%, #060b14 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     #welcome-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-logo-img { width: 185px; height: 185px; object-fit: contain; filter: drop-shadow(0 0 28px rgba(6,217,185,0.35)); animation: logoPop 1.3s ease-in-out infinite alternate; }
-    @keyframes logoPop { from { transform: scale(0.95); } to { transform: scale(1.04); } }
-    .splash-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #fff; text-align: center; }
-    .splash-sub { font-size: 12px; color: var(--a); font-weight: 800; letter-spacing: 2.5px; }
-    .skip-splash-btn { margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: rgba(6,217,185,0.12); border: 1px solid var(--a); color: var(--a); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .splash-ring { position: relative; width: 210px; height: 210px; display: grid; place-items: center; }
+    .splash-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--a), transparent 35%, var(--b) 60%, transparent 85%, var(--a)); animation: spin 2.4s linear infinite; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-logo-img { width: 170px; height: 170px; object-fit: contain; filter: drop-shadow(0 0 30px rgba(25, 230, 193, 0.35)); animation: logoPop 1.3s ease-in-out infinite alternate; }
+    @keyframes logoPop { from { transform: scale(0.96); } to { transform: scale(1.03); } }
+    .splash-title { font-family: Outfit, sans-serif; font-size: 24px; font-weight: 900; letter-spacing: .5px; color: #fff; text-align: center; margin-top: 6px; }
+    .splash-sub { font-size: 11px; color: var(--a); font-weight: 800; letter-spacing: .32em; text-align: center; }
+    .skip-splash-btn { margin-top: 10px; padding: 11px 26px; border-radius: 999px; background: linear-gradient(135deg, var(--a), var(--a-2)); border: none; color: #03201b; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 30px rgba(25, 230, 193, 0.3); }
+    .powered-splash { position: absolute; bottom: calc(22px + var(--safe-b)); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+    /* POWERED BY SCORING HEROES */
+    .powered { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+    .powered img { height: 26px; width: auto; display: block; }
+    .powered.lg img { height: 34px; }
 
     /* AUTH GATE */
-    #auth-gate { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(6,217,185,0.28); border-radius: 18px; padding: 26px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
-    .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 16px; }
-    .brand-logo-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 6px; }
-    .brand-header h1 { font-size: 21px; font-weight: 900; }
-    .brand-header h1 span { color: var(--a); }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 16px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; }
-    .auth-tab { padding: 8px 4px; border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
-    .auth-tab.active { background: var(--a); color: #041b1e; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+    #auth-gate { min-height: 100vh; min-height: 100dvh; display: none; align-items: center; justify-content: center; padding: 22px 16px calc(22px + var(--safe-b)); }
+    .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 26px 22px 18px; box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); position: relative; overflow: hidden; }
+    .auth-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--a), var(--blue), var(--b)); }
+    .brand-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 18px; }
+    .brand-logo-img { width: 92px; height: 92px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 8px 22px rgba(25, 230, 193, 0.25)); }
+    .brand-header h1 { font-size: 26px; font-weight: 900; }
+    .brand-header h1 span { background: linear-gradient(90deg, var(--a), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .brand-header p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-bottom: 18px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px; border-radius: 14px; }
+    .auth-tab { padding: 10px 4px; border: none; border-radius: 10px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: .2s; }
+    .auth-tab.active { background: linear-gradient(135deg, var(--a), var(--a-2)); color: #03201b; box-shadow: 0 6px 18px rgba(25, 230, 193, 0.25); }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #071220; color: #fff; font-size: 13.5px; outline: none; font-family: inherit;
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--field); color: var(--text); font-size: 15px; outline: none; font-family: inherit; transition: border-color .2s, box-shadow .2s;
     }
-    .form-group input[type="file"] { padding: 7px 10px; font-size: 12px; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--a); }
-    .upload-preview-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-    .mini-logo-prev { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--a); display: none; }
-    .mini-banner-prev { width: 100%; max-height: 90px; border-radius: 8px; object-fit: cover; border: 1px solid var(--b); display: none; margin-top: 6px; }
-    .btn { width: 100%; padding: 11px 14px; border: none; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: var(--a); color: #041b1e; }
-    .btn-amber { background: var(--b); color: #07111c; }
-    .btn-secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 12px; font-size: 12px; width: auto; }
-    .toggle-otp-link { display: block; text-align: center; margin-top: 12px; font-size: 12px; color: var(--muted); cursor: pointer; text-decoration: underline; }
-    #otp-step-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-    #auth-msg { margin-top: 12px; font-size: 12px; text-align: center; min-height: 16px; font-weight: 600; }
-    .msg-ok { color: #4ade80; }
-    .msg-err { color: #ff8080; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); opacity: .7; }
+    .form-group input[type="file"] { padding: 9px 10px; font-size: 12.5px; color: var(--muted); }
+    .form-group input[type="file"]::file-selector-button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 6px 10px; border-radius: 8px; margin-right: 10px; font-weight: 700; cursor: pointer; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--a); box-shadow: 0 0 0 3px rgba(25, 230, 193, 0.15); }
+    .upload-preview-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .mini-logo-prev { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1px solid var(--a); display: none; }
+    .mini-banner-prev { width: 100%; max-height: 96px; border-radius: 12px; object-fit: cover; border: 1px solid var(--b); display: none; margin-top: 8px; }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 14px; font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s, box-shadow .2s, filter .2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--a), var(--a-2)); color: #03201b; box-shadow: 0 8px 22px rgba(25, 230, 193, 0.22); }
+    .btn-amber { background: linear-gradient(135deg, var(--gold), var(--b)); color: #2a1700; box-shadow: 0 8px 22px rgba(255, 181, 71, 0.22); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(255, 77, 109, 0.12); color: var(--red); border: 1px solid rgba(255, 77, 109, 0.3); }
+    .btn-sm { padding: 9px 14px; font-size: 12.5px; width: auto; border-radius: 12px; }
+    .toggle-otp-link { display: block; text-align: center; margin-top: 14px; font-size: 12.5px; color: var(--a); cursor: pointer; font-weight: 600; }
+    #otp-step-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    #otp-code { letter-spacing: 8px !important; font-weight: 800 !important; text-align: center; font-size: 22px !important; font-family: Outfit, sans-serif; }
+    #auth-msg { margin-top: 12px; font-size: 12.5px; text-align: center; min-height: 16px; font-weight: 600; }
+    .msg-ok { color: #34d399; }
+    .msg-err { color: var(--red); }
+    .auth-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: center; }
 
     /* APP SHELL */
     #app-shell { display: none; min-height: 100vh; }
-    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 248px; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 5px; z-index: 100; }
-    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--border); }
-    .sb-brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; }
-    .sb-brand span { font-size: 14px; font-weight: 900; color: var(--a); }
-    .profile-mini { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(6,217,185,0.08); border: 1px solid rgba(6,217,185,0.28); margin-bottom: 6px; cursor: pointer; }
-    .avatar-round { width: 40px; height: 40px; border-radius: 50%; background: var(--a); color: #041b1e; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid var(--b); }
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 256px; background: var(--surface-solid); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; z-index: 700; overflow-y: auto; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 14px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .sb-brand img { width: 38px; height: 38px; object-fit: contain; border-radius: 10px; }
+    .sb-brand span { font-family: Outfit, sans-serif; font-size: 15px; font-weight: 900; letter-spacing: .04em; }
+    .sb-brand small { display: block; font-size: 10px; color: var(--a); letter-spacing: .2em; font-weight: 800; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; background: linear-gradient(135deg, rgba(25, 230, 193, 0.14), rgba(110, 168, 255, 0.08)); border: 1px solid rgba(25, 230, 193, 0.25); margin-bottom: 8px; cursor: pointer; }
+    .avatar-round { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--blue)); color: #04161a; display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.85); font-family: Outfit, sans-serif; }
     .avatar-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; }
-    .nav-item.active, .nav-item:hover { background: rgba(6,217,185,0.18); color: var(--a); }
-    .main-area { margin-left: 248px; padding: 18px 24px 96px; min-height: 100vh; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-    .topbar-brand { display: flex; align-items: center; gap: 10px; }
-    .topbar-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
-    .theme-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .view-section { display: none; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; border: none; background: transparent; width: 100%; text-align: left; transition: .15s; }
+    .nav-item .ic { width: 20px; text-align: center; font-size: 16px; }
+    .sidebar .nav-item.active { background: rgba(25, 230, 193, 0.13); color: var(--a); font-weight: 700; }
+    .sidebar .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .sb-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .drawer-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 650; display: none; backdrop-filter: blur(2px); }
+    .drawer-scrim.show { display: block; }
+    .main-area { margin-left: 256px; padding: 16px 24px calc(var(--nav-h) + 40px + var(--safe-b)); min-height: 100vh; max-width: 1180px; }
+    .topbar { position: sticky; top: 0; z-index: 90; display: flex; align-items: center; justify-content: space-between; margin: -16px -24px 16px; padding: 12px 24px; gap: 8px; background: linear-gradient(180deg, var(--bg) 60%, transparent); }
+    body.has-ticker .topbar { top: 34px; }
+    .topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-logo { width: 36px; height: 36px; object-fit: contain; border-radius: 10px; }
+    .topbar-title { font-size: 19px; font-weight: 900; white-space: nowrap; }
+    .topbar-title span { color: var(--a); }
+    .topbar-actions { display: flex; gap: 6px; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(10px); }
+    .icon-btn.on { border-color: var(--a); color: var(--a); box-shadow: var(--glow); }
+    .menu-btn { display: none; }
+    .sync-chip { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .sync-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .sync-chip.saved { color: var(--a); } .sync-chip.saved::before { background: var(--a); }
+    .sync-chip.saving::before { background: var(--b); animation: blink .8s infinite; }
+    .sync-chip.offline { color: var(--b); } .sync-chip.offline::before { background: var(--b); }
+    .pid { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; background: rgba(25, 230, 193, 0.12); color: var(--a); border: 1px solid rgba(25, 230, 193, 0.3); }
+    @media (max-width: 420px) { .sync-chip span { display: none; } .sync-chip { padding: 0 12px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+    .card-title .chip-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(25, 230, 193, 0.13); font-size: 16px; }
+    .card-title .chip-ic.amber { background: rgba(255, 181, 71, 0.15); }
+    .sub-note { font-size: 12px; color: var(--muted); margin: -6px 0 12px; }
+    .view-section { display: none; animation: fadeUp .35s ease; }
     .view-section.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-2 > .card { margin-bottom: 0; }
+    .grid-2 + .card { margin-top: 16px; }
     @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* HERO */
+    .hero { position: relative; overflow: hidden; border-radius: 22px; padding: 20px; margin-bottom: 16px; background: linear-gradient(135deg, rgba(25, 230, 193, 0.22), rgba(110, 168, 255, 0.14) 55%, rgba(255, 181, 71, 0.16)); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; border: 18px solid rgba(255, 255, 255, 0.06); }
+    .hero-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .24em; color: var(--a); text-transform: uppercase; }
+    .hero h2 { font-size: 24px; font-weight: 900; margin: 4px 0 6px; }
+    .hero p { font-size: 13px; color: var(--muted); max-width: 520px; }
+    .hero-stats { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .hero-stat { background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 12px; min-width: 84px; }
+    [data-theme="light"] .hero-stat { background: rgba(255, 255, 255, 0.6); }
+    .hero-stat b { display: block; font-family: Outfit, sans-serif; font-size: 20px; }
+    .hero-stat span { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 
     /* MATCH CENTER & TOURNAMENT CARDS */
-    .cb-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
-    .cb-match-card { min-width: 270px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; flex-shrink: 0; overflow: hidden; }
-    .cb-match-card.live { border-color: var(--a); }
-    .mc-banner { width: 100%; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .mc-team-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-    .mc-team-logo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
-    .badge-live { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(6,217,185,0.2); color: var(--a); font-size: 10px; font-weight: 800; }
-    .badge-fin { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(255,187,97,0.2); color: var(--b); font-size: 10px; font-weight: 800; }
-    .pill-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .pill-tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .pill-tab.active { background: var(--a); color: #041b1e; border-color: var(--a); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--b); font-weight: 800; }
-    .rank-badge { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; }
-    .rank-1 { background: #f5c542; color: #040914; }
-    .rank-2 { background: #cbd5e1; color: #040914; }
-    .rank-3 { background: #cd7f32; color: #fff; }
+    .cb-strip { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; }
+    .cb-match-card { min-width: 264px; max-width: 290px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; flex-shrink: 0; overflow: hidden; scroll-snap-align: start; position: relative; transition: transform .15s, border-color .2s; }
+    .cb-match-card:active { transform: scale(0.98); }
+    .cb-match-card.live { border-color: rgba(25, 230, 193, 0.55); box-shadow: var(--glow); }
+    .mc-banner { width: calc(100% + 28px); height: 72px; object-fit: cover; margin: -14px -14px 10px; display: block; }
+    .mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+    .mc-label { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+    .mc-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mc-team-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 800; font-size: 15px; font-family: Outfit, sans-serif; }
+    .mc-team-row .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mc-team-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .mc-dot { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #04161a; }
+    .mc-score { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .mc-score b { font-family: Outfit, sans-serif; font-size: 18px; color: var(--a); }
+    .badge-live, .badge-fin, .badge-up { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; flex-shrink: 0; }
+    .badge-live { background: rgba(255, 77, 109, 0.15); color: var(--red); }
+    .badge-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: blink 1s infinite; }
+    .badge-fin { background: rgba(255, 181, 71, 0.16); color: var(--b); }
+    .badge-up { background: rgba(110, 168, 255, 0.16); color: var(--blue); }
+    .pill-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px; border-radius: 14px; width: fit-content; max-width: 100%; overflow-x: auto; }
+    .pill-tab { padding: 8px 16px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-tab.active { background: linear-gradient(135deg, var(--a), var(--a-2)); color: #03201b; }
+    .table-wrap { overflow-x: auto; margin: 0 -4px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 13.5px; }
+    th { color: var(--muted); font-weight: 700; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; text-align: left; }
+    td { padding: 12px 10px; background: var(--surface-2); text-align: left; }
+    td:first-child { border-radius: 12px 0 0 12px; }
+    td:last-child { border-radius: 0 12px 12px 0; }
+    .rank-badge { display: inline-flex; width: 28px; height: 28px; border-radius: 9px; align-items: center; justify-content: center; font-weight: 900; font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--border); font-family: Outfit, sans-serif; }
+    .rank-1 { background: linear-gradient(135deg, #ffe08a, #f5b700); color: #2a1a00; border: none; }
+    .rank-2 { background: linear-gradient(135deg, #eef2f7, #b8c4d2); color: #1a2433; border: none; }
+    .rank-3 { background: linear-gradient(135deg, #f0b27a, #c06c2b); color: #fff; border: none; }
+    .empty { padding: 26px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+    .empty .big { font-size: 30px; display: block; margin-bottom: 6px; }
 
     /* SOCIAL FEED */
-    .post-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 12px; }
-    .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
-    .post-actions { display: flex; gap: 14px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .post-btn { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
-    .post-btn.liked { color: var(--red); }
+    .post-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; margin-top: 12px; box-shadow: var(--shadow); }
+    .post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .post-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px; margin-top: 10px; }
+    .post-actions { display: flex; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .post-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .post-btn.liked { color: var(--red); border-color: rgba(255, 77, 109, 0.35); }
 
     /* COMMENTARY & SCOREBOARD */
-    .comm-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .comm-item { padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,0.28); border-left: 3px solid var(--a); font-size: 13px; }
-    .comm-score { color: var(--b); font-weight: 900; margin-right: 6px; }
-    .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; text-align: center; background: #0a1a28; border-radius: 12px; padding: 14px; border: 1px solid rgba(6,217,185,0.35); }
-    .sb-team-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--a); margin: 0 auto 6px; display: none; }
-    .score-num { font-size: 46px; font-weight: 900; color: var(--a); }
-    .pips { display: flex; gap: 4px; justify-content: center; margin-top: 10px; }
-    .pip { width: 18px; height: 10px; transform: skew(-10deg); }
+    .comm-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .comm-item { padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border-left: 3px solid var(--a); font-size: 13px; line-height: 1.4; }
+    .comm-score { color: var(--b); font-weight: 900; margin-right: 8px; font-family: Outfit, sans-serif; }
+    .comm-time { color: var(--muted); font-size: 11px; float: right; margin-left: 8px; }
+    .scorer-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .scorer-top strong { font-family: Outfit, sans-serif; font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .scorer-top select { padding: 8px 10px; border-radius: 10px; background: var(--field); color: var(--text); border: 1px solid var(--border); font-weight: 700; font-size: 12.5px; }
+    .scoreboard { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; background: linear-gradient(160deg, #081a26, #0b2735 55%, #1a1d2e); border-radius: 20px; padding: 18px 12px 14px; border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; overflow: hidden; }
+    .scoreboard::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(25, 230, 193, 0.14), transparent 40%, transparent 60%, rgba(255, 181, 71, 0.14)); pointer-events: none; }
+    .sb-side { position: relative; min-width: 0; }
+    .sb-team-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--a); margin: 0 auto 6px; display: none; }
+    .sb-name { font-size: 12px; color: #c4d3e0; font-weight: 800; letter-spacing: .06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .score-num { font-family: Outfit, sans-serif; font-size: 64px; line-height: 1.05; font-weight: 900; color: #19e6c1; text-shadow: 0 0 30px rgba(25, 230, 193, 0.35); transition: transform .2s; }
+    .score-num.bump { animation: bump .35s ease; }
+    @keyframes bump { 40% { transform: scale(1.18); } }
+    #score-b { color: #ffb547; text-shadow: 0 0 30px rgba(255, 181, 71, 0.35); }
+    .sb-games { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
+    .sb-games i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.5); }
+    .sb-games i.won { background: var(--gold); border-color: var(--gold); }
+    .sb-mid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .sb-vs { font-family: Outfit, sans-serif; font-weight: 900; color: rgba(255, 255, 255, 0.55); font-size: 13px; letter-spacing: .12em; }
+    .sb-game-lbl { font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--gold); padding: 3px 8px; border-radius: 999px; background: rgba(255, 209, 102, 0.12); white-space: nowrap; }
+    .serve-tag { display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); visibility: hidden; }
+    .serve-tag.on { visibility: visible; background: rgba(25, 230, 193, 0.2); color: #19e6c1; }
+    .pips { display: flex; gap: 4px; justify-content: center; margin-top: 12px; min-height: 10px; flex-wrap: wrap; }
+    .pip { width: 18px; height: 8px; border-radius: 3px; transform: skew(-12deg); }
+    .quick-pts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .pt-btn { padding: 14px 10px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 14px; cursor: pointer; color: #04161a; }
+    .pt-btn.a { background: linear-gradient(135deg, #19e6c1, #0bb89a); }
+    .pt-btn.b { background: linear-gradient(135deg, #ffd166, #ffb547); color: #2a1700; }
+    .pt-btn:active { transform: scale(0.97); }
 
     /* 3D COURT */
-    .court-3d-wrap { perspective: 900px; margin: 16px auto; max-width: 540px; }
-    .court-3d { position: relative; width: 100%; aspect-ratio: 13.4 / 6.1; background: linear-gradient(180deg, #0b5c4c 0%, #0f8a72 100%); border: 3px solid #fff; transform: rotateX(24deg); border-radius: 8px; cursor: crosshair; overflow: hidden; }
-    .court-net { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #fff; transform: translateX(-50%); }
-    .court-line-h { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.85); }
-    .shuttle-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--b); border: 2px solid #fff; transform: translate(-50%, -50%); display: none; }
+    .court-3d-wrap { perspective: 900px; margin: 14px auto 6px; max-width: 560px; }
+    .court-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 6px; }
+    .court-3d { position: relative; width: 100%; aspect-ratio: 13.4 / 6.1; background: linear-gradient(180deg, #0a5a4b 0%, #10907a 100%); border: 3px solid #fff; transform: rotateX(26deg); border-radius: 10px; cursor: crosshair; overflow: hidden; box-shadow: 0 30px 40px rgba(0, 0, 0, 0.35); }
+    .court-3d::before { content: ""; position: absolute; inset: 7% 4%; border: 2px solid rgba(255, 255, 255, 0.8); pointer-events: none; }
+    .court-3d::after { content: ""; position: absolute; top: 7%; bottom: 7%; left: 36%; right: 36%; border-left: 2px solid rgba(255, 255, 255, 0.8); border-right: 2px solid rgba(255, 255, 255, 0.8); pointer-events: none; }
+    .court-net { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 5px; background: repeating-linear-gradient(0deg, #fff 0 4px, rgba(255, 255, 255, 0.5) 4px 7px); transform: translateX(-50%); box-shadow: 0 0 12px rgba(255, 255, 255, 0.6); z-index: 1; }
+    .court-line-h { position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; background: rgba(255, 255, 255, 0.85); }
+    .court-side { position: absolute; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 900; letter-spacing: .12em; color: rgba(255, 255, 255, 0.45); pointer-events: none; font-family: Outfit, sans-serif; max-width: 30%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .court-side.l { left: 6%; } .court-side.r { right: 6%; }
+    .shuttle-dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--b); transform: translate(-50%, -50%); display: none; box-shadow: 0 0 0 6px rgba(255, 181, 71, 0.3); z-index: 2; animation: land .4s ease; }
+    @keyframes land { from { transform: translate(-50%, -50%) scale(2.2); opacity: .3; } }
 
     /* 52 TICKERS */
-    .ticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; }
-    .t-btn { padding: 8px 10px; border-radius: 8px; border: 1px solid #304654; background: #132532; color: #eff9fd; text-align: left; cursor: pointer; font-size: 11.5px; font-weight: 700; }
-    .t-btn:hover { border-color: var(--a); }
-    .t-btn span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .ticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 420px; overflow-y: auto; margin-top: 12px; }
+    .t-btn { position: relative; padding: 10px 12px 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; font-size: 12px; font-weight: 800; overflow: hidden; font-family: Outfit, sans-serif; }
+    .t-btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tc, var(--a)); }
+    .t-btn:active { transform: scale(0.98); }
+    .t-btn span { display: block; font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 3px; font-family: Inter, sans-serif; }
+    .inline-form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .inline-form input { flex: 1; min-width: 180px; }
 
-    .profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    /* PROFILE */
+    .profile-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .profile-hero .avatar-round { width: 88px; height: 88px; font-size: 28px; border-width: 3px; box-shadow: 0 10px 30px rgba(25, 230, 193, 0.25); }
+    .profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .stat-box { background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .stat-val { font-size: 22px; font-weight: 900; color: var(--a); }
-    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
-    .gallery-item { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1 / 1; background: #071220; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px 8px; text-align: center; }
+    .stat-val { font-family: Outfit, sans-serif; font-size: 26px; font-weight: 900; color: var(--a); }
+    .stat-box:nth-child(2) .stat-val { color: var(--red); }
+    .stat-box:nth-child(3) .stat-val { color: var(--b); }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: .1em; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+    .gallery-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1 / 1; background: var(--field); }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; z-index: 600; padding: 16px; }
-    .modal-box { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--a); border-radius: 16px; padding: 18px; color: var(--text); text-align: center; }
-    #camera-video { width: 100%; border-radius: 12px; background: #000; margin: 12px 0; aspect-ratio: 1/1; object-fit: cover; }
-    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 12, 0.72); display: none; align-items: flex-end; justify-content: center; z-index: 800; padding: 0; backdrop-filter: blur(4px); }
+    .modal-box { width: 100%; max-width: 440px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px 24px 0 0; padding: 14px 18px calc(18px + var(--safe-b)); color: var(--text); text-align: center; animation: sheetUp .3s cubic-bezier(.2,.8,.2,1); }
+    .modal-box::before { content: ""; display: block; width: 42px; height: 5px; border-radius: 99px; background: var(--border); margin: 0 auto 14px; }
+    .modal-box h3, .modal-box h4 { font-size: 18px; margin-bottom: 12px; }
+    @keyframes sheetUp { from { transform: translateY(60px); opacity: 0; } }
+    @media (min-width: 821px) { .modal-backdrop { align-items: center; padding: 16px; } .modal-box { border-radius: 24px; } }
+    #camera-video { width: 100%; border-radius: 16px; background: #000; margin: 4px 0 12px; aspect-ratio: 1/1; object-fit: cover; }
+    .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .shot-grid .btn { padding: 14px 6px; font-size: 13.5px; }
+    .qs-list { display: flex; flex-direction: column; gap: 10px; }
+    .qs-item { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 700; font-size: 14.5px; cursor: pointer; text-align: left; }
+    .qs-item .qi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; background: rgba(25, 230, 193, 0.14); }
+    .qs-item small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 
-    /* ALWAYS-VISIBLE BOTTOM NAVIGATION + CENTER + BUTTON */
+    .app-foot { display: flex; justify-content: center; padding: 18px 0 6px; }
+
+    /* BOTTOM NAVIGATION + CENTER + BUTTON */
     .mobile-nav {
-      display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 6px 10px; z-index: 300; justify-content: space-around; align-items: center;
+      display: flex; position: fixed; bottom: calc(10px + var(--safe-b)); left: 12px; right: 12px; height: var(--nav-h);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 6px 8px; z-index: 300; justify-content: space-around; align-items: center;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
-    .mobile-nav .nav-item {
-      flex-direction: column; gap: 2px; padding: 6px; font-size: 11px;
-      text-align: center; width: auto; justify-content: center;
-    }
+    .mobile-nav .nav-item { flex: 1; flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 10.5px; font-weight: 700; text-align: center; width: auto; justify-content: center; border-radius: 14px; }
+    .mobile-nav .nav-item .ic { font-size: 19px; width: auto; filter: grayscale(.6); opacity: .8; transition: .2s; }
+    .mobile-nav .nav-item.active { color: var(--a); }
+    .mobile-nav .nav-item.active .ic { filter: none; opacity: 1; transform: translateY(-1px); }
     .nav-plus-btn {
-      width: 54px; height: 54px; border-radius: 50%; margin-top: -26px;
-      background: linear-gradient(135deg, var(--a), #08a890); color: #041b1e;
-      border: 3px solid var(--bg); font-size: 30px; font-weight: 900; line-height: 1;
+      width: 58px; height: 58px; border-radius: 20px; margin-top: -30px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--a), var(--blue)); color: #04161a;
+      border: 4px solid var(--bg); font-size: 30px; font-weight: 900; line-height: 1;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(6, 217, 185, 0.45);
+      box-shadow: 0 10px 26px rgba(25, 230, 193, 0.45); transform: rotate(45deg);
     }
-    .nav-plus-btn:active { transform: scale(0.94); }
+    .nav-plus-btn b { transform: rotate(-45deg); display: block; }
+    .nav-plus-btn:active { transform: rotate(45deg) scale(0.94); }
 
     @media (max-width: 820px) {
-      .sidebar { display: none; }
-      .main-area { margin-left: 0; padding: 14px 12px 86px; }
+      .sidebar { transform: translateX(-105%); box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5); }
+      .sidebar.open { transform: none; }
+      .main-area { margin-left: 0; padding: 12px 14px calc(var(--nav-h) + 40px + var(--safe-b)); }
+      .topbar { margin: -12px -14px 12px; padding: 10px 14px; }
+      .menu-btn { display: grid; }
+      .topbar-title { font-size: 17px; }
+      .score-num { font-size: 56px; }
     }
     @media (min-width: 821px) {
-      .mobile-nav { left: 248px; }
+      .mobile-nav { left: calc(256px + 24px); right: 24px; max-width: 560px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -249,16 +410,17 @@
 
   <!-- ADMIN LIVE TICKER BAR -->
   <div id="admin-ticker-bar">
-    <span class="ticker-badge">● LIVE</span>
+    <span class="ticker-badge">LIVE</span>
     <span class="ticker-track" id="ticker-live-text">ALFS Badminton Association (Hapur) • Prime X Live Broadcast Active</span>
   </div>
 
   <!-- 1. WELCOME SCREEN -->
   <div id="welcome-screen">
-    <img src="/logo.png" alt="ALFS Logo" class="splash-logo-img" onerror="handleLogoError(this)" />
+    <div class="splash-ring"><img src="/logo.png" alt="ALFS Logo" class="splash-logo-img" onerror="handleLogoError(this)" /></div>
     <div class="splash-title">ALFS Badminton Association</div>
     <div class="splash-sub">HAPUR • PRIME X LIVE SCORING</div>
     <button class="skip-splash-btn" onclick="hideWelcome()">Enter App →</button>
+    <div class="powered-splash"><span class="powered lg">Powered by <img class="sh-logo-img" alt="Scoring Heroes" /></span></div>
   </div>
 
   <!-- 2. AUTH GATE -->
@@ -267,11 +429,11 @@
       <div class="brand-header">
         <img src="/logo.png" alt="ALFS Logo" class="brand-logo-img" onerror="handleLogoError(this)" />
         <h1>ALFS <span>Badminton</span></h1>
-        <p style="font-size:12px;color:var(--muted);">Mobile OTP • Email OTP • Secure Login</p>
+        <p>Mobile OTP • Email OTP • Secure Login</p>
       </div>
       <div class="auth-tabs">
-        <button class="auth-tab active" id="tab-btn-mobile" onclick="switchAuthTab('mobile')">📱 Mobile OTP</button>
-        <button class="auth-tab" id="tab-btn-email" onclick="switchAuthTab('email')">📧 Email OTP</button>
+        <button class="auth-tab active" id="tab-btn-mobile" onclick="switchAuthTab('mobile')">📱 Mobile</button>
+        <button class="auth-tab" id="tab-btn-email" onclick="switchAuthTab('email')">✉️ Email</button>
         <button class="auth-tab" id="tab-btn-signup" onclick="switchAuthTab('signup')">✨ Sign Up</button>
       </div>
       <div id="mobile-form">
@@ -279,7 +441,7 @@
           <label>Mobile Number (+91)</label>
           <input type="tel" id="login-mobile" maxlength="13" autocomplete="off" placeholder="+91 9876543210" />
         </div>
-        <button class="btn btn-primary" onclick="sendOtp('mobile')">Send Mobile OTP</button>
+        <button class="btn btn-primary" onclick="sendOtp('mobile')">Send OTP</button>
       </div>
       <div id="email-form" style="display:none;">
         <div class="form-group">
@@ -292,66 +454,83 @@
         <div class="form-group"><label>Full Name</label><input type="text" id="su-name" autocomplete="off" placeholder="Full Name" /></div>
         <div class="form-group"><label>Mobile Number (+91)</label><input type="tel" id="su-phone" maxlength="13" autocomplete="off" placeholder="10-digit mobile" /></div>
         <div class="form-group"><label>Email Address</label><input type="email" id="su-email" autocomplete="off" placeholder="you@gmail.com" /></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="row-2">
           <div class="form-group"><label>Age</label><input type="number" id="su-age" placeholder="22" /></div>
-          <div class="form-group"><label>Pincode</label><input type="text" id="su-pincode" placeholder="245101" /></div>
+          <div class="form-group"><label>Pincode</label><input type="text" id="su-pincode" inputmode="numeric" placeholder="245101" /></div>
         </div>
         <button class="btn btn-amber" onclick="sendOtp('signup')">Create Account & Send OTP</button>
       </div>
       <span class="toggle-otp-link" onclick="toggleOtpBox()">Already received an OTP? Enter it here</span>
       <div id="otp-step-box">
-        <div class="form-group"><label>Verification Code (6 or 8 digits)</label><input type="text" id="otp-code" maxlength="8" inputmode="numeric" placeholder="Enter OTP" style="letter-spacing:4px;font-weight:800;text-align:center;" /></div>
+        <div class="form-group"><label>Verification Code (6 or 8 digits)</label><input type="text" id="otp-code" maxlength="8" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" /></div>
         <button class="btn btn-primary" onclick="verifyOtp()">Verify & Enter App</button>
       </div>
       <div id="auth-msg"></div>
+      <div class="auth-foot"><span class="powered">Powered by <img class="sh-logo-img" alt="Scoring Heroes" /></span></div>
     </div>
   </div>
 
   <!-- 3. MAIN APP SHELL -->
   <div id="app-shell">
-    <aside class="sidebar">
-      <div class="sb-brand"><img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" /><span>ALFS PRIME X</span></div>
+    <div class="drawer-scrim" id="drawer-scrim" onclick="toggleDrawer(false)"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand"><img src="/logo.png" alt="ALFS" onerror="handleLogoError(this)" /><span>ALFS PRIME X<small>HAPUR</small></span></div>
       <div class="profile-mini" onclick="openTab('profile')">
         <div class="avatar-round" id="sb-avatar">AL</div>
         <div style="overflow:hidden;">
-          <div id="sb-name" style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Player</div>
+          <div id="sb-name" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Player</div>
           <div id="sb-role" style="font-size:11px;color:var(--a);font-weight:700;">Member</div>
         </div>
       </div>
-      <button class="nav-item active" onclick="openTab('matches', this)">🏟️ Match Center</button>
-      <button class="nav-item" onclick="openTab('rankings', this)">🏆 Rankings</button>
-      <button class="nav-item" onclick="openTab('feed', this)">💬 Social Feed</button>
-      <button class="nav-item" onclick="openTab('scorer', this)">🏸 3D Court Scorer</button>
-      <button class="nav-item" onclick="openTab('tickers', this)">📺 52 Tickers & FX</button>
-      <button class="nav-item" onclick="openTab('profile', this)">👤 Profile & Share</button>
-      <button class="nav-item" onclick="openTab('gallery', this)">🖼️ Gallery</button>
-      <button class="nav-item" style="margin-top:auto;color:#ff8080;" onclick="logoutUser()">🚪 Logout</button>
+      <button class="nav-item active" data-tab="matches" onclick="openTab('matches', this)"><span class="ic">🏟️</span>Match Center</button>
+      <button class="nav-item" data-tab="rankings" onclick="openTab('rankings', this)"><span class="ic">🏆</span>Rankings</button>
+      <button class="nav-item" data-tab="feed" onclick="openTab('feed', this)"><span class="ic">💬</span>Social Feed</button>
+      <button class="nav-item" data-tab="scorer" onclick="openTab('scorer', this)"><span class="ic">🏸</span>3D Court Scorer</button>
+      <button class="nav-item" data-tab="tickers" onclick="openTab('tickers', this)"><span class="ic">📺</span>52 Tickers & FX</button>
+      <button class="nav-item" data-tab="profile" onclick="openTab('profile', this)"><span class="ic">👤</span>Profile & Share</button>
+      <button class="nav-item" data-tab="gallery" onclick="openTab('gallery', this)"><span class="ic">🖼️</span>Gallery</button>
+      <div class="sb-foot">
+        <button class="nav-item" style="color:var(--red);" onclick="logoutUser()"><span class="ic">🚪</span>Logout</button>
+        <span class="powered">Powered by <img class="sh-logo-img" alt="Scoring Heroes" /></span>
+      </div>
     </aside>
 
     <main class="main-area">
       <div class="topbar">
         <div class="topbar-brand">
+          <button class="icon-btn menu-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
           <img src="/logo.png" alt="ALFS" class="topbar-logo" onerror="handleLogoError(this)" />
-          <h2 style="font-size:18px;font-weight:900;">ALFS <span style="color:var(--a);">Badminton</span></h2>
+          <h2 class="topbar-title">ALFS <span>Badminton</span></h2>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button class="theme-btn" id="voice-btn" onclick="toggleVoiceComm()">🔇 Voice</button>
-          <button class="theme-btn" onclick="toggleTheme()">🌗 Theme</button>
+        <div class="topbar-actions">
+          <span class="sync-chip" id="sync-chip" title="Cloud save"><span id="sync-text">Local</span></span>
+          <button class="icon-btn" id="voice-btn" onclick="toggleVoiceComm()" title="Voice commentary">🔇</button>
+          <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Theme">🌙</button>
         </div>
       </div>
 
-      <!-- 1. MATCH CENTER + TEAM/TOURNAMENT LOGO & BANNER UPLOAD -->
+      <!-- 1. MATCH CENTER -->
       <section id="tab-matches" class="view-section active">
+        <div class="hero">
+          <div class="hero-kicker">Prime X Live</div>
+          <h2 id="hero-hello">Welcome to ALFS</h2>
+          <p>Start a match, create a tournament and score every rally live with broadcast graphics.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><b id="hs-live">0</b><span>Live</span></div>
+            <div class="hero-stat"><b id="hs-up">0</b><span>Upcoming</span></div>
+            <div class="hero-stat"><b id="hs-done">0</b><span>Finished</span></div>
+          </div>
+        </div>
+
         <div class="card">
-          <h3 style="margin-bottom:4px;">🏟️ Live Match Center (ALFS Priority → API / Demo)</h3>
-          <p id="mc-source-note" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Showing ALFS matches first, with live/demo fallback.</p>
+          <div class="card-head"><div class="card-title"><span class="chip-ic">🏟️</span>Live Match Center</div></div>
+          <p id="mc-source-note" class="sub-note">Showing ALFS matches first, with live/demo fallback.</p>
           <div class="cb-strip" id="cb-live-strip"></div>
         </div>
 
         <div class="grid-2">
-          <!-- START SINGLE MATCH WITH TEAM A & TEAM B LOGO UPLOADS -->
-          <div class="card">
-            <h3 style="margin-bottom:10px;">🏸 Start Single Match</h3>
+          <div class="card" id="card-single">
+            <div class="card-head"><div class="card-title"><span class="chip-ic">🏸</span>Start Single Match</div></div>
             <div class="form-group">
               <label>Player A / Team A</label>
               <input type="text" id="m-player-a" placeholder="e.g. Hemanth" />
@@ -368,65 +547,70 @@
                 <img id="prev-logo-b" class="mini-logo-prev" alt="Team B Logo" />
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="row-2">
               <div class="form-group"><label>Type</label><select id="m-type"><option value="Singles">Singles</option><option value="Doubles">Doubles</option></select></div>
               <div class="form-group"><label>Points</label><select id="m-points"><option value="21">3 × 21 (Cap 30)</option><option value="15">3 × 15 (Cap 21)</option></select></div>
             </div>
             <button class="btn btn-primary" onclick="createAndStartMatch()">▶ Start Match Now</button>
           </div>
 
-          <!-- CREATE TOURNAMENT WITH TOURNAMENT LOGO & BANNER UPLOADS -->
-          <div class="card">
-            <h3 style="margin-bottom:10px;">🏆 Create & Start Tournament</h3>
+          <div class="card" id="card-tour">
+            <div class="card-head"><div class="card-title"><span class="chip-ic amber">🏆</span>Create Tournament</div></div>
             <div class="form-group"><label>Tournament Name</label><input type="text" id="t-name" placeholder="e.g. ALFS Hapur Open 2027" /></div>
             <div class="form-group">
-              <label>Tournament Logo (Upload)</label>
+              <label>Tournament Logo</label>
               <div class="upload-preview-row">
                 <input type="file" id="t-logo-input" accept="image/*" style="flex:1;" onchange="previewImageFile(event, 'prev-t-logo', 'tourLogo')" />
                 <img id="prev-t-logo" class="mini-logo-prev" alt="Tournament Logo" />
               </div>
             </div>
             <div class="form-group">
-              <label>Tournament Banner (Upload)</label>
+              <label>Tournament Banner</label>
               <input type="file" id="t-banner-input" accept="image/*" onchange="previewImageFile(event, 'prev-t-banner', 'tourBanner')" />
               <img id="prev-t-banner" class="mini-banner-prev" alt="Tournament Banner" />
             </div>
-            <div class="form-group"><label>Format</label><select id="t-format"><option value="Knockout">Knockout</option><option value="League">League</option></select></div>
+            <div class="row-2">
+              <div class="form-group"><label>Format</label><select id="t-format"><option value="Knockout">Knockout</option><option value="League">League</option></select></div>
+              <div class="form-group"><label>Points</label><select id="t-points"><option value="21">3 × 21</option><option value="15">3 × 15</option></select></div>
+            </div>
             <div class="form-group"><label>Players (comma separated)</label><input type="text" id="t-players" placeholder="Hemanth, Rahul, Arjun, Vivek" /></div>
             <button class="btn btn-amber" onclick="createTournament()">⚡ Create Fixtures</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-bottom:6px;">🎙️ Live Commentary</h3>
+          <div class="card-head"><div class="card-title"><span class="chip-ic">🎙️</span>Live Commentary</div></div>
           <div class="comm-list" id="mc-comm-list"><div class="comm-item">Point-by-point commentary will appear here.</div></div>
         </div>
+        <div class="app-foot"><span class="powered">Powered by <img class="sh-logo-img" alt="Scoring Heroes" /></span></div>
       </section>
 
       <!-- 2. RANKINGS -->
       <section id="tab-rankings" class="view-section">
         <div class="card">
-          <h3 style="margin-bottom:10px;">🏆 ALFS Rankings Leaderboard</h3>
+          <div class="card-head"><div class="card-title"><span class="chip-ic amber">🏆</span>ALFS Rankings</div></div>
           <div class="pill-tabs">
             <button class="pill-tab active" onclick="setRankCat('Singles', this)">Singles</button>
             <button class="pill-tab" onclick="setRankCat('Doubles', this)">Doubles</button>
             <button class="pill-tab" onclick="setRankCat('Mixed', this)">Mixed</button>
           </div>
-          <table>
-            <thead><tr><th>#</th><th>Player</th><th>M</th><th>W/L</th><th>Win%</th><th>Pts</th></tr></thead>
-            <tbody id="rankings-body"><tr><td colspan="6">Loading...</td></tr></tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Player</th><th>M</th><th>W/L</th><th>Win%</th><th>Pts</th></tr></thead>
+              <tbody id="rankings-body"><tr><td colspan="6">Loading...</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
       <!-- 3. SOCIAL FEED -->
       <section id="tab-feed" class="view-section">
         <div class="card">
-          <h3 style="margin-bottom:10px;">💬 Players Social Feed</h3>
-          <div class="form-group"><textarea id="post-text" rows="2" placeholder="Share your match update or challenge players..."></textarea></div>
+          <div class="card-head"><div class="card-title"><span class="chip-ic">💬</span>Players Social Feed</div></div>
+          <div class="form-group"><textarea id="post-text" rows="3" placeholder="Share your match update or challenge players..."></textarea></div>
           <input type="file" id="post-photo-input" accept="image/*" style="display:none;" onchange="previewPostPhoto(event)" />
-          <div id="post-preview-wrap" style="margin-bottom:10px;display:none;"><img id="post-preview-img" style="max-height:150px;border-radius:10px;" /></div>
-          <div style="display:flex;gap:8px;">
+          <div id="post-preview-wrap" style="margin-bottom:10px;display:none;"><img id="post-preview-img" style="max-height:160px;border-radius:12px;" /></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
             <button class="btn btn-secondary btn-sm" onclick="document.getElementById('post-photo-input').click()">📷 Photo</button>
             <button class="btn btn-primary btn-sm" onclick="createSocialPost()">🚀 Post</button>
           </div>
@@ -434,38 +618,52 @@
         <div id="social-feed-list"></div>
       </section>
 
-      <!-- 4. 3D COURT SCORER (WITH UNDO BUTTON & TEAM LOGOS) -->
+      <!-- 4. 3D COURT SCORER -->
       <section id="tab-scorer" class="view-section">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="scorer-top">
             <strong id="scorer-title">Live 3D Court Scorer</strong>
-            <select id="pt-mode" style="padding:6px 10px;border-radius:8px;background:#071220;color:#fff;border:1px solid var(--border);">
+            <select id="pt-mode">
               <option value="21">BWF 21 (Cap 30)</option>
               <option value="15">BWF 15 (Cap 21)</option>
             </select>
           </div>
           <div class="scoreboard">
-            <div>
+            <div class="sb-side">
               <img id="sb-logo-a" class="sb-team-logo" alt="Team A" />
-              <div id="lbl-player-a" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER A</div>
+              <div id="lbl-player-a" class="sb-name">PLAYER A</div>
               <div class="score-num" id="score-a">0</div>
+              <div class="sb-games" id="games-a"><i></i><i></i></div>
+              <span class="serve-tag" id="serve-a">SERVE</span>
             </div>
-            <div style="font-weight:800;color:var(--b);">VS</div>
-            <div>
+            <div class="sb-mid">
+              <span class="sb-game-lbl" id="game-lbl">GAME 1</span>
+              <span class="sb-vs">VS</span>
+            </div>
+            <div class="sb-side">
               <img id="sb-logo-b" class="sb-team-logo" alt="Team B" style="border-color:var(--b);" />
-              <div id="lbl-player-b" style="font-size:12px;color:var(--muted);font-weight:700;">PLAYER B</div>
-              <div class="score-num" id="score-b" style="color:var(--b);">0</div>
+              <div id="lbl-player-b" class="sb-name">PLAYER B</div>
+              <div class="score-num" id="score-b">0</div>
+              <div class="sb-games" id="games-b"><i></i><i></i></div>
+              <span class="serve-tag" id="serve-b">SERVE</span>
             </div>
           </div>
           <div class="pips" id="rally-pips"></div>
           <div class="court-3d-wrap">
             <div class="court-3d" id="badminton-court" onclick="onCourtClick(event)">
+              <span class="court-side l" id="court-side-l">PLAYER A</span>
+              <span class="court-side r" id="court-side-r">PLAYER B</span>
               <div class="court-net"></div><div class="court-line-h"></div><div class="shuttle-dot" id="shuttle-dot"></div>
             </div>
+            <div class="court-hint">Tap where the shuttle landed — the other side wins the rally</div>
           </div>
-          <div style="display:flex;gap:10px;margin-top:10px;">
-            <button class="btn btn-amber" onclick="undoLastPoint()">↩ Undo Point</button>
-            <button class="btn btn-secondary" onclick="resetMatch()">🔄 Reset Match</button>
+          <div class="quick-pts">
+            <button class="pt-btn a" onclick="quickPoint('A')">+1 <span id="qp-a">Player A</span></button>
+            <button class="pt-btn b" onclick="quickPoint('B')">+1 <span id="qp-b">Player B</span></button>
+          </div>
+          <div class="row-2" style="margin-top:10px;">
+            <button class="btn btn-secondary" onclick="undoLastPoint()">↩ Undo Point</button>
+            <button class="btn btn-danger" onclick="confirmReset()">🔄 Reset Match</button>
           </div>
           <div class="comm-list" id="scorer-comm-list"></div>
         </div>
@@ -474,13 +672,13 @@
       <!-- 5. 52 TICKERS & FX -->
       <section id="tab-tickers" class="view-section">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h3>📺 Prime X — 52 Broadcast Tickers</h3>
-            <a href="/tickers.html" target="_blank" class="btn btn-amber btn-sm" style="text-decoration:none;">Open Full OBS Suite ↗</a>
+          <div class="card-head">
+            <div class="card-title"><span class="chip-ic">📺</span>Prime X — 52 Tickers</div>
+            <a href="/tickers.html" target="_blank" class="btn btn-amber btn-sm" style="text-decoration:none;">Open OBS Suite ↗</a>
           </div>
           <div class="form-group" id="admin-ticker-edit" style="display:none;">
             <label>Live Top Ticker Text (Admin Only)</label>
-            <div style="display:flex;gap:8px;">
+            <div class="inline-form">
               <input type="text" id="admin-ticker-input" value="ALFS Badminton Association (Hapur) • Prime X Live Broadcast Active" />
               <button class="btn btn-primary btn-sm" onclick="updateTickerText()">Update</button>
               <button class="btn btn-secondary btn-sm" onclick="toggleTickerBar()">Show/Hide</button>
@@ -493,72 +691,77 @@
       <!-- 6. PROFILE -->
       <section id="tab-profile" class="view-section">
         <div class="card">
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-            <div class="avatar-round" id="prof-avatar-box" style="width:84px;height:84px;font-size:26px;">AL</div>
+          <div class="profile-hero">
+            <div class="avatar-round" id="prof-avatar-box">AL</div>
             <div style="flex:1;min-width:180px;">
-              <h3 id="prof-name" style="font-size:20px;font-weight:800;">Player Name</h3>
-              <p id="prof-email" style="font-size:13px;color:var(--muted);"></p>
-              <p id="prof-phone" style="font-size:13px;color:var(--a);font-weight:600;"></p>
+              <h3 id="prof-name" style="font-size:22px;font-weight:900;">Player Name</h3>
+              <p id="prof-email" style="font-size:13px;color:var(--muted);margin-top:2px;"></p>
+              <p id="prof-phone" style="font-size:13px;color:var(--a);font-weight:700;margin-top:2px;"></p>
+              <span class="pid" id="prof-pid">PLAYER ID</span>
             </div>
           </div>
           <input type="file" id="photo-upload-input" accept="image/*" style="display:none;" onchange="handleFileUpload(event)" />
-          <div class="profile-actions">
-            <button class="btn btn-primary btn-sm" onclick="document.getElementById('photo-upload-input').click()">Upload Photo</button>
-            <button class="btn btn-secondary btn-sm" onclick="openCameraModal()">Take Selfie</button>
-            <button class="btn btn-secondary btn-sm" onclick="shareProfile()">Share Profile</button>
-            <button class="btn btn-secondary btn-sm" onclick="downloadPlayerCard()">Download Card</button>
-          </div>
-          <p id="upload-status" style="font-size:12px;color:#4ade80;margin-top:8px;"></p>
           <div class="stats-grid">
             <div class="stat-box"><div class="stat-val" id="stat-wins">0</div><div class="stat-lbl">WINS</div></div>
             <div class="stat-box"><div class="stat-val" id="stat-losses">0</div><div class="stat-lbl">LOSSES</div></div>
             <div class="stat-box"><div class="stat-val" id="stat-pts">0</div><div class="stat-lbl">POINTS</div></div>
           </div>
+          <div class="profile-actions">
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="document.getElementById('photo-upload-input').click()">📤 Upload Photo</button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="openCameraModal()">🤳 Take Selfie</button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="shareProfile()">🔗 Share Profile</button>
+            <button class="btn btn-secondary btn-sm" style="width:100%;" onclick="downloadPlayerCard()">🎴 Download Card</button>
+          </div>
+          <p id="upload-status" style="font-size:12px;color:#34d399;margin-top:10px;"></p>
         </div>
+        <button class="btn btn-danger" onclick="logoutUser()">🚪 Logout</button>
+        <div class="app-foot"><span class="powered">Powered by <img class="sh-logo-img" alt="Scoring Heroes" /></span></div>
       </section>
 
       <!-- 7. GALLERY -->
       <section id="tab-gallery" class="view-section">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3>🖼️ Gallery</h3>
+          <div class="card-head">
+            <div class="card-title"><span class="chip-ic">🖼️</span>Gallery</div>
             <button class="btn btn-primary btn-sm" onclick="document.getElementById('gallery-upload-input').click()">+ Upload</button>
           </div>
           <input type="file" id="gallery-upload-input" accept="image/*" style="display:none;" onchange="uploadGalleryPhoto(event)" />
-          <div class="gallery-grid" id="gallery-grid"><p style="font-size:13px;color:var(--muted);">No photos yet.</p></div>
+          <div class="gallery-grid" id="gallery-grid"></div>
         </div>
       </section>
     </main>
 
-    <!-- ALWAYS-VISIBLE BOTTOM NAVIGATION + CENTER + BUTTON -->
+    <!-- BOTTOM NAVIGATION + CENTER + BUTTON -->
     <nav class="mobile-nav">
-      <button class="nav-item active" onclick="openTab('matches', this)">🏟️<span>Matches</span></button>
-      <button class="nav-item" onclick="openTab('rankings', this)">🏆<span>Rank</span></button>
-      <button class="nav-plus-btn" onclick="openQuickStartModal()" title="Start Match / Tournament">+</button>
-      <button class="nav-item" onclick="openTab('feed', this)">💬<span>Feed</span></button>
-      <button class="nav-item" onclick="openTab('profile', this)">👤<span>Profile</span></button>
+      <button class="nav-item active" data-tab="matches" onclick="openTab('matches', this)"><span class="ic">🏟️</span><span>Matches</span></button>
+      <button class="nav-item" data-tab="rankings" onclick="openTab('rankings', this)"><span class="ic">🏆</span><span>Rank</span></button>
+      <button class="nav-plus-btn" onclick="openQuickStartModal()" title="Start Match / Tournament"><b>+</b></button>
+      <button class="nav-item" data-tab="scorer" onclick="openTab('scorer', this)"><span class="ic">🏸</span><span>Scorer</span></button>
+      <button class="nav-item" data-tab="more" onclick="toggleDrawer(true)"><span class="ic">☰</span><span>More</span></button>
     </nav>
   </div>
 
   <!-- QUICK START MODAL (CENTER +) -->
-  <div class="modal-backdrop" id="quick-start-modal">
+  <div class="modal-backdrop" id="quick-start-modal" onclick="if(event.target===this)closeQuickStartModal()">
     <div class="modal-box">
-      <h3 style="margin-bottom:14px;color:var(--a);">Quick Start</h3>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-primary" onclick="closeQuickStartModal(); openTab('matches'); document.getElementById('m-player-a').focus();">🏸 Start Single Match</button>
-        <button class="btn btn-amber" onclick="closeQuickStartModal(); openTab('matches'); document.getElementById('t-name').focus();">🏆 Create Tournament</button>
-        <button class="btn btn-secondary" onclick="closeQuickStartModal(); openTab('scorer');">📊 Open Live Scorer</button>
+      <h3>Quick Start</h3>
+      <div class="qs-list">
+        <button class="qs-item" onclick="closeQuickStartModal(); openTab('matches'); focusCard('card-single','m-player-a');"><span class="qi">🏸</span><span>Start Single Match<small>Singles or doubles, BWF scoring</small></span></button>
+        <button class="qs-item" onclick="closeQuickStartModal(); openTab('matches'); focusCard('card-tour','t-name');"><span class="qi">🏆</span><span>Create Tournament<small>Knockout or league fixtures</small></span></button>
+        <button class="qs-item" onclick="closeQuickStartModal(); openTab('scorer');"><span class="qi">📊</span><span>Open Live Scorer<small>Continue the current match</small></span></button>
+        <button class="qs-item" onclick="closeQuickStartModal(); openTab('feed');"><span class="qi">💬</span><span>New Post<small>Share a match update</small></span></button>
         <button class="btn btn-secondary" onclick="closeQuickStartModal()">Cancel</button>
       </div>
     </div>
   </div>
 
   <!-- CAMERA & SHOT MODALS -->
-  <div class="modal-backdrop" id="camera-modal"><div class="modal-box"><h4>Take Selfie</h4><video id="camera-video" autoplay playsinline muted></video><div style="display:flex;gap:8px;"><button class="btn btn-primary" onclick="captureCameraPhoto()">Capture</button><button class="btn btn-secondary" onclick="closeCameraModal()">Cancel</button></div></div></div>
-  <div class="modal-backdrop" id="shot-modal"><div class="modal-box"><h4 id="shot-side-title">Point Won — Select Shot</h4><div class="shot-grid"><button class="btn btn-primary" onclick="recordShot('Smash')">Smash</button><button class="btn btn-primary" onclick="recordShot('Drop')">Drop</button><button class="btn btn-secondary" onclick="recordShot('Clear')">Clear</button><button class="btn btn-secondary" onclick="recordShot('Net')">Net</button><button class="btn btn-secondary" onclick="recordShot('Ace')">Ace</button><button class="btn btn-secondary" onclick="closeShotModal()">Cancel</button></div></div></div>
+  <div class="modal-backdrop" id="camera-modal"><div class="modal-box"><h4>Take Selfie</h4><video id="camera-video" autoplay playsinline muted></video><div class="row-2"><button class="btn btn-primary" onclick="captureCameraPhoto()">Capture</button><button class="btn btn-secondary" onclick="closeCameraModal()">Cancel</button></div></div></div>
+  <div class="modal-backdrop" id="shot-modal" onclick="if(event.target===this)closeShotModal()"><div class="modal-box"><h4 id="shot-side-title">Point Won — Select Shot</h4><div class="shot-grid"><button class="btn btn-primary" onclick="recordShot('Smash')">Smash</button><button class="btn btn-primary" onclick="recordShot('Drop')">Drop</button><button class="btn btn-primary" onclick="recordShot('Net Kill')">Net Kill</button><button class="btn btn-secondary" onclick="recordShot('Clear')">Clear</button><button class="btn btn-secondary" onclick="recordShot('Drive')">Drive</button><button class="btn btn-secondary" onclick="recordShot('Ace')">Ace</button><button class="btn btn-secondary" onclick="recordShot('Error')">Opp. Error</button><button class="btn btn-secondary" onclick="recordShot('Fault')">Fault</button><button class="btn btn-danger" onclick="closeShotModal()">Cancel</button></div></div></div>
 
   <script>
     const ADMIN_EMAIL = 'ham.chanti14@gmail.com';
+    const SH_LOGO = 'data:image/webp;base64,UklGRv4mAABXRUJQVlA4WAoAAAAQAAAA7wAAVAAAQUxQSMwMAAABDAVt2zAzf9j7DCJiAvTxKcas3hXW3VyU4ri5VbiQpjpJXEq1acDEtT9s2wxJ8v8vEt2ztm3b9va87LVt27Zt27Z3bKx3tBjjNduqqoh4Iu7jqIyMeDK7uuvfiHAYAEjQQExnZoiAZG4HQA4AOIk0kf9WcFKBC0TgeV1cBcgkyFZwbVohPoFh/R0RDNw2UrTHdws+5g/AAVdRnCYOA4tsevjNH05sn3OWiEXTwihOnHPxmn+59I2fOwCAUF2rWR1Rkoo6tmxxzIOjK8hQK61r6F69KUHOeDY4/OFvtVNXKk2GJDDhPyJqQiWZJBdvu35EBYBVsl43Q2Uw8/xFmw1FsWM96x3/4i/OuUydXNQaXXesIkTSXK53hLjZhV90O7ajNeVyzlUvblLPRU3FMUqKt9UVQxUApZxrXSAjgSH9s1yzqb/eRcM1YGS9xI9KY+Y5LSKOm0z9JQ5/rz0r0YESIlLAQ83lJlEmwU1unARYqU0QSRmM3Ce7qqnkor++VgGUJMMh0DULNJvcgocNAYwiw0FtMGyXZnKVSIVY8pRvc9MAByTospaeLRXi5MRY6oLfAKm8hmOIfNV+3LPHS7kgqJpSei0oinF+Pae0fxbwgbZ4fkmRNoZYxLzqzaVJJFpPnAT426YMfdW6T2qwNns3RLEQ/xgOSO0tCdKEbRpuOqhTb75qp/dC7RgPkdvGGyuItOFGt9dCHIsl7jLQigy3GmmDG5rI7JcIcfAEaBkKaPzVFCqHN48oPY7F6q8AoVz92kAbM/YSadQ8So+c6dwkfBgffb+uSJtH1LrqS25pgUNi6EpNg2IhDpyOYMjKpSKXvl5SJE2jWsudrNIvPtTw7iKiWbSfinW+gtasHD/1zVYRN4022n5HzRgqRBpvLpS2Jh5MM8wYiKOoz20jEmcYVrVZcAu0eaaQFZaOchKPQUgpedRmUKl2V0VltJHcA9LM3Nc8BdmZZ591+XU33/PIk8+8+MLTTz5+7203XHreqUfu13+XrZeN+tr2l37XPx9QIFRnK7CRpo+66097776Lc95ZS+m89YQovPGFd76gIZ88acg6mxQZqTwZDFlM7mxOAJssZVk6Yz0NEY/QPsUrvcuMNWQzEyvp0/xYk+fG+UQsrS1c/Qa71ss3KE4bjYdkBHIhIqeoJsOonHcbaAD82Qns5+d3R9VJhW+560xIwwRTFhJppT0jQ1zML1I4jPnn183mlkyYfS9voafiYE+lHd1alP7dDcW4SRDINDwSldBDKkcEpPC/omeP1Jbffm9GKjAUVBQ0RqZxsen+bBhtygIiX0tUprZZY+vIZInRMBhjAjH45jCHv4ukEF0SviV5whsWBWyaDWGJWQ8aWwJYG2LKMh/9WW1gjMgofB7HURG6BuHlE0YLvJ56stzDciE4GjbEq+8Glqk1TFk4bFr/932LpBlJbz4HxSpRj3g+20CutIReKwxujYrc6MoAERVKSxc7UUgPGCyQoXIlSSUAUT4tQOd7iUogKlVJ8hM8ywLJ62I5DBWdETmiIN4QKXwYxQXoBKgQcVq0JSe+MD8cRgS65WNwPqtBYN3AD0VUTKG/SPh0ADST9Z6d8vNr48yQmAwVAiJ+4EMhS+RwQR76NIkjNrVJd1GhIUOcgIoGw0T/5YZfswwoqMPEkjlps5tI2LRjh9HM3vRMCXEXYzza4/PBXoYYX4p2mJ0GVmzfEczzcatYfyacPBUMoUs1nqBJEsciQxaWg4UpfGDZGOsgrXcUCXdb3uo/QzF0iIJWTyWCIYbDDE16PTmhE4sxYoLEyyLm7fARG14wGSo0klSev7BlqTmFtKmE+KVMcFwq0/5rWwTB2Ta82ulfVAHN0dNchiFQpv+ihnoE3UUkhj0yz78QpEiIpfd7bS4AVcKNbPnBp22E5+7CBxV1Zrq2WZSEcm0PTQUgFZXS22JAPZI/qNXATh8RSaiNR5HfvNXjkUy50GuGS+tJK0dxIF3gJ8AoqVRolaj4DBTyZox1LGrkNZiFW/US0sNFEjy/+s3DqwBgSCmlvLuIS5CTyyGLtG/ZslHBWluOr1IYsARreT/acP/rPvhdIYeuAmoqZV4m5nSp0T516rQZM6bPnFsJTmy9DLWdvRonpItbHMn322z/C+97fcCPU+dLk1ux5h8UhGBeYuhayyy11LLLLrvcmpNBvvhKa35H2C6fp8C8tfAjjJJt3IB9i4fHfPT2gJEjhg0fPmrkD12GKtMnTfj9D0XEvYBCFAKFz0uYVdt5JeIZOR+/7ECIXNSefoXBep92Qt3ndRLniZS1r2qpF3To9QvJytxJnz5x4xhobizscY0s0nbeFSiRqlQ8AJkTp+0YMnT0uLn+8ed0KCBQrT2C5LiyADPcmUnivTjlVIrFY1BSy2qle/BTz745ZAoRXKzVeJEVq8faT6baf7Y2hVhmutX5oL99+LCx37UTBdJQEgjTQk9xPAgLImSlCnNXEbFgwVskXVc+5Y3L/rLG7aD/3/DQ4Om8Yub6g85NJS4R/TOvvFocB+mxDetME2S86shdjQhKMpAGmCkY1JL6gbtWlkT7GE0aYwfOBIB2UvTuckJEW578s9WlgJt64gp9gEiZPfRLKENBMRbQjPAI5Kw0AOwP8sDX3KDNpE0jJogboDTJjcVyO5763HcwAKqjnzxyDfEJJPOwbncC1+QnHusjKTaVAc3khEKGiGWaYWb5M6+vDUtBPcw+MDCOeYv6i09Fx68Y4NrYqZbmDZwBAGpSjcKxfOHpSqHrfyL1DeB1qIUexMNePGgkRa2DiHMmx1PVdUeLq1NuIGJW+m9g4Ehc5qyktU4AjhPL73HBy98bGAPNBL9D9oLE//fykYDVrzk3EfJmBQwhOLOx/AOzTOOTA0Ec9SXszjkRiaN/JtMhzfRvh3z++t2vwP6xcYvIJL71u7Yyj5jAjeYk3u5AsyvwiKy2x+0p5QhT8xydy5zXEDxDWQYQyf2WfB+aYbBWb8H4iMVOgCYYAxe1UXPGv3vPKfuuIx7D2Legi4devrANX5+B5mfpU6i8RKQGgCJgPIavKW9iHODWtmrGrOlkGIDfFxMRA9aflgERdLVSrSpjLBzsmtxpZ842xAHyl3jasLhvQVD8HG1cMx5rBmYPenY2yGjPd60dfQrqDMF6jM1jU4WvtgDIhMdD2mdZDUVirVHWfN5h5uVHXktZq0ltAQMQI7rm6rdE5xEioLWJuB7SOEBG3ti2olhxvt+va00m7FIyetHhTmu/Y/QKnRnT5N2N17SJJPbhzfst4jrg7u9w3CYHXPXmj9IQgPqpOmZDVXARz1/61RYiiRbW32JTbC4KVnhJ1PGGTO5eSTG23JAhO3XBCyHdjVYhywkCRyShbShUxSvM1e4kPgh45VNc5Qj9LdC3A6ZJ1iMzr6AAaInKFS3BJ4JUHAaZ00WNfZN+8UIToB3DKbQSIXGfSD6C9AL30SsM4bHQVfywfMSDWKzZjvGv4Ys4TVvF5cBDYpkN9j3h1tfHVPjth7RfAp9t5VZbaH2qK+6GqAoNb4lS8R+qSilrsgAqVa+3bRQtNwkZxypjxOg8U+511uYZVwF2pcpx4HZNA4NWExF7F8FItL9l5yxX5yD6OzA6yfHzIKQ7tJyrArmpJ0eMn8IkYm/48BSRxtHXKAWHiSgVu1WQR4UQtv+IknDiRf1EzH8T+Qr78UwcEKWRWHEuutaJ0iRNWkQb8qZb4EMBXTcvzyhNkLsRY+ywbbGtVyBAvaw7DF2IEUM/9H1oQgwEicQjXN/32IZ1BhIUZBGHdWgRu6fnGhFjqEPfYX3KkXu0OTeIydrUOHQEiATGqglN3bR1TYB47G6L5GTB/JoTfhqGZ0QsIvERcILjApJkgUmOoQe/+mtYdD+xsWjA/eXyQH5IK7TpaaitPKfnLp/p8BnA+yJ23utsMK7Yc5lWgHxs4wI9EpqrJjKld1ApPY0rGYlc0iZxnJaDBbfgajgJ+PxHx7rFul34Y7Wst5s90IkCbZFUwOx7NsmmlT75dxFLzbKzv8QgR58+A84Xqx71vkIB0tICEy9ftS/NhZ34faAfO+y+UYsQB1jz62vzACOJXUJA91v7LeLJ9cVJtFEN87/HACGW2et2TQVeYpGWBsDIi9Z3PFGf/luQ+yHnKvPSe9OdiF8R85wCYMfduHssRNzn/yVAmyGjNQCteHWV+xzZOfCy7dJsXOSp/49r47fmOiGvlMS5VmnrRFQj7j1wHfetfJ//20QhRsNopbX2PQxprZTSucUHmvz+df9a3bW4wObW0x3z6J+V9zWiRR71rO8+ue+Uv224sHDbjZvG/1qIpXY74fpnPhkzYer8ru7u+TOnjB/w/kPXnrnfjqv18/yBWFNoFwBWUDggDBoAAJBTAJ0BKvAAVQA+YSiNRSQioRgtvixABgS2AGjdG63/UrNnwwedvEf9Z5vEsXcFnj/zPqH/R/sAfpx6c/+h6tf2w9RP9A/vX7S+8L6H/736gH9f/2HWNegB5cP7nfB3/a/+b+3fwLftD///YA/+mwb/13tD/sngr+L/Lv3b8tP7l7ZX9f39Om/+N6J/y/7x/pPzL9aP9R4I/Ar+4/Mb+wfIL+L/y3/I/2D91v7Z73nzP+O7jPSP8d/y/UI9nvoX+r/w370/4z0yv8X0O+w3/D9wD+Zf07/f+v3/F/yvi3/f/9d7AP83/sX/S/z/96/bj6Yv5//wf6H/UftV7YvzX/Af9P/OflB9g38q/pv+1/wH+h/ZL5u/ZN+3fst/sOqSYB4FFAQWi3+W//guWQS83tWClmcXgPXJd75mMPkK7uk2P5VIr/92WqDHeXpiir2NwbPz5htJ2k5pRGnJQxEqGkUjrhfoxcsaL+eFZb26hBKK9lV1nABULB0bf7z6J+MGbRxNYcO50hMszskMXdKrw2dnFXkNDHUmVR7T5yaeGRmqtagxIOkPTCrSyTFo6v/ToqjHK6/dCACkLPy2lAZkfj77TdAU3QIbPowjtQiZT4lrLitvb+p+/ikg/d1ejXCJxu9U49is+bFQuR8ePHS4lHxm88orXsi/eBVmFFmr3/ahB3fIg903zg84SaxgNPgVjHorhtbnSBz8sCQ0Q63n8xLRTPjg7X05ZkWf/VF+tvli+Njuo/KFSOpz/IbnecAQCtfTL31up0Ji05cvhOuoudQRDu2CFOAtgWyxP4NWu5GXHpXBxQJIQRXvK/X/LQT8LawaMZ2yOLfJ1OEtcr3o8Z7TosT6mKXA253Okh4ZxJ0lAH8luR9a6n2xF5V0Z6Nozy21wuwAAP7+R4AyTNly4d3WGC3Utu2B1brmeq8P7A1BaUiXXA/np7PyWyU9l13eLfTxxHD7OnU3gFFPx2KrY79pDsHv7v2RAsHYFScDFv6q9uepSM7Ayd+T+/10bsfUqr10G62Pc3ghKiF2OO1LrWMRRcG339gvnqN1SR7jf+A/9bfh4wDFWH1wDCZpZVzoC5zHRr4aQ4FoxGPWBK6hLwOFB3Bt//VS6XxscEO2plJfIbiDjqJ3akIGGSmLMwj2kMQB7Y9CJ/8NPGg55S5ybH7U6k7gMfNPRGFPryFdgp4uaufZD8A6F03VTOvED1komUFtztAXv70mjOJCmAryUgnMDOYOZgcLpfCUnr701Ht1riNUQ40AXg74mNZmoNznJKJzcTcrIsfdftwlW4gkkXv3ssV63WepVJXJJteLTrXanYZ+O4VJ5VM7pGaBsPBcFspy6q0iXMQlz5oYnU2FhsMlSICzuPq7Epx4HVKsu8cj0KqEsC8BTFurr/lAp0vUm9JbeBAzd9TJzi3Bt9pEp55LzGhjAzotgJXh9HkKqFYUyb/zwfMZecCQAAAEtvIEXx/QLSV/AsYHqK7cHEPTlpRnbXz9YIXxMfGc3Trxbq8o5c9lHJtYTYmADzIsoNhmXho1Brdfwb9NXekpLq6rD0rSc7y5w7+Lt2qM1bHSejWnXdV1dFv2q3QtIZpUad1KZfVEfJhCSxY3+ejZwSKwNjEcov7X/0mRXooxKT8yzNo+315b5SWSmITia2TE5mN+agsyIGsK0Duvt6j4+uSJN+XtPI/AH1MxAQBdV5LcREuRpD/tWVEZiDlgzjmVBLpc7i76icMRdT6jXMKEAPpaUt0YirpvZKPRpHsuR9qyNhcU7b8GHnulK5QHs0jgi2Re9XVLWLLJ6MYh91hoj/ILXN81Gxk+wwdzTKxTCOsG0XUbaLfOnMlzoRYFIalZjJdWApDVa/f82Ui1f4mUC0KajZZeSJ5uFKcoJlGG7noexDpNN8enzCdHoYHZXUOVqEuueRaVGXYFQ2/gHa+HHKk6x3zjR62K8EkAd27xFeJ/Yg1xFLSCoO/tyOc6PhoT4SknNtSt2rKCh+OhPFlSSMCEbttkM7UUWwN4HXc7UdjPuMAVv45foLgWiUIQJMd877KipxxknChVQ/0dBSoUKj+tJ8HX+kzNAyg/kVTNFJGrMHYJMex9xogK9PyoQr1MjEGF+qF5qn3iweBdFSXu8PMHVaQ3r6Uhuu688fT3/pc1GP/6aBUjrW/l0aRQW++LfjmjQ9fwYz6p3/8pvGH5aHNgjrzFiOZFAy5RQkp3zrTSZETNgpFFGesfctdxdJkgxvjS8bDcsz23DTCJ/MK3uFxMPaMvWRrGa063dnaeFLcUwkkELfuU7mRskjwYlmS0urbqCKSLwRua/AFIzNRy+VJjU3XyCwzXQWZYc9c9vy0BL8QC84KuH2WXDchHIp57R61BmBXzV4hgQHEqgDNbWxyoql/E/4EsVBZYj6gcz+Dl+cOQjcq/YgTu/OUP0EvN3evUIhkfbe7RRfNkO8ImqYnJa5h4nPOgxCFRZHtYATjueqk9FZOycCu8VbK6SiYOT/rsWRZGxafSZF2Xyn+K/WDKuid07htTS1f5B0t39re+5N+Zs6SyQgZcP/7zB1vOoZiYVqfpPjHD0hbhUAQoziyyTtx6E9MwJtqWO9N9VcxSIBvWthDeGaWX2WhvYiOxDAT8myEkP/cJMR6taukIn6fiVy/A3OU0cyv/KQOnRdkeNHIK5Mwm2BJJ3q0d0MHTm5cnbfylpbaTuYz/fARIaQ9rsCKQjRn7vkzAPFRwvYb74PJZnkRq0S8KqOm5ePPLehr3uD7bVZ9R8LiUzENNDXmHj6Tc86GI+keHQgAqIYz40l9StWr/cXhW6WTacVVnlZiWrp4q817Cf6H2iTSBcx4Yqf9h4ly80TyiAO8aGzVwVeeo1fLlgwntUA72g+78lPdY4N3YWwNnx8zdu9q3ND0TVbIVLTF5zxKe8mBTU2RCm4eM3lA/q+8BYysLryEieIXR5PhQUBEnSNCGQCStKazRpEvlIL3WKJ48rj3aJWHIXItrjm85JTNvucrNFap6un9ygocTJvYgxxAfS18vkdiGU9+WcQfECIi65Aoab1sXtB3YTnvqSrUxcK3pxb8JhDidjXfT4Lme2K6xaTUxi2e70BZca/5c+0Y4T5JUP80lnFQoFFpoZ2wCplrHlJ244FQ95KNw6STmuR6/mUozQvBjqkmBVsMoV/n0YPPmpH9EeynRbJZHF7bB3djBDGTRNJCLm+A1hfZDhu+BjGvTzCTz0pz5itZacKS93tz47L/PdnA/KT73z38Q6+iRP2zRFBW0S7r9MNfk8xXMbhCxIG0icWO+bnYRDJGbKhdboiTN4CVdRh6CeX9dSTMdjar9G8Tme7b8/FmREEwjV19ggOAR+wMO5vGUN4w4DNlW9W05dkVo2myCzWm5ydqvDAuaejkOx3b2Ze0N1egiLSJnDBSpWD7yLuL59TwuM04OW0OBUnd6uergWb+BqHVK8olCrEq+LDaqrBuM5H72cNf8sy0SfMc8PGxSmHhTXG6GhDLqhkqNYQcesBpOQtNYx2TfrdyJrgPuAX9ZG9jkoJz2BUi75Nli2XvdSC5Nj7/hegLV3z3av7F2suGz7bR9S/gnBNLK548xBfCfQhtMRYDMZyUMjdfrdq0iJsUhxisvZaK8X4dyDZGZd+ZeX6fv0RlhGGEy/0Nl4z/L+T8a66F5w6Y4ps8QX2dsXcKbFW8elhUUEsYHshQjTpoXHy53lXNBih/SEY4dyE01qwU8niT6BIIt8H0Gbqz7wMi7+0MIKmj/5xLSO6Gu40HzsAyEG0FeuZK5mQXKuql2T0twpMH9SAwVKBJ5ynsGkEMfkW7f4rZxXH5BnBF2zfGGJwhOvn81Tw6JNjkHDgnSsrlLCM7NtPOyO8SEbMcNmOCCSMZZte3CPVD8TF+YO/8hwHTrmOwPK5gPuZgg66VODjzVgnYx3HKpArv3HMiX88Qfb5xXN5ZR7jAyI6XB6iknwMk6ybdtcQJWgr8vZzSBbQ2xUQaa0Xt+KB9B/lEzstlOBgahYcFAGydZOyNrHb+y/CIRdJRNHZxT48/+s/urUW+iSkogm00Yip92+Y93nD1520IKELjGlz9lIgh7BiqJ22/EtM51ENeuxLYKI2xRCwG7TXIHGdd1Q/8grk5QlpJOnwdGf2rHHHSCn0rkTg2zGSABZs5AtSmMP2Hnlai2jdPGzNh/RgilIvVrqjefHUr9kbUefOkgBrujnCSgUo0Rt6O3Hk77118b1i6ZoBzbsH8/85rHZ3grezwEM5RJyACsAQfrXnSehyyR3VdEN7v2SkP8ZK7Xllk2lLj8uAb27rDsx0GIe0rLufLfMWNKGSJpPsUJfMAWxs2Yr39u3W3MLmN+i2HqSvMyZ/dSQKsM7zqEhnrccLW5gCPNARGg3+fgufhrii19qoBVt2xZOV/RZwWroPZgBdmx4nZpMx3JBT61pRatW2oZ6YiZ9ntmN/Y5B6wbGek8M3OXKFaid/z6aXAA8YXB4QkWWCBr9YXmZv98gdAjRWJqqglcjykklYtHfszzj6dz0O9lf2nUu4R4Co7muUdFlO4Z1LEvtaxIqDgYHF80Vbv4ETwvEBDJq8QRb1oIq9ULYeTh17/qHRS2bHyaX7IkVf+PA27+EjREKc1vDz2VbtPShvmLstdFvh3PA5UHyR4OeRIjlKW4lr9VB+gxZjPTZUgc/xJBqDkwLFKCiSqWGXjOoeyu2L5QL4M2fIrNy/nK01fHL9WPG1jKOYNWyK44dddqYu/lNu9HZe+1h62df1El8nFGGIRcCY2i2nXrmzGQjnsoJV9JCeNAUzuAAGQZq0/WQvnhFPEWrI4JVPM1V1qMLixNEyp0jkToNwASivgHN76ORIc9wSJ7NcggjgtPt/N04arZdVqXvPkHBmwgqIQQHOb28NrXLf/DJjsycjJB56evYXJTn7SsTlLAATxRShgKYZLFec/eWBPRlzNSV5WzM6wZS4/0Blpc+ZkohGbLG4zEwrVDmNnisTqPRZTuvAxUn3BADFjAJPTi9T1lXeQjGPOXoX+0uduP/vxFSi5IrJ1fGkHkYvEPh0TQIZAgxk+OVzMCTcaCh6V5SH4jrFi2MzPzSpnMZebnc9tYYit6wwqdfA5K5I92eyMSlJYFPapmQXvcWerRSwp1ZLJrn4rJaEOZtbYmosksPxnD+I8iBo2csddfLjqncEosX2YmUWEHpAv8Nfy/+2/aEyNlY5TCMfBpNnlGxP5jNcV4raoMXVXkYwYFE/xohEdtsZqNnEzaUJdLOuJn/mUJ6TIttqXmHweHw8FEc3phwtJNOOvQLfpVF86tMM6LaIhcnyhPUD69gOiDkd8616+EJFPsNbs/P6rJb60nqHaZx5+26ynotlWCKvErg9IbFXnCmDMOvljjm//eorUIn/5c6CRT/95fq3GVjdjcAGF8+DRXw514MIqvfkyPaOWrBVUJ4B4QuvS39YwiQ7PN63sxC5bKcER/fOJr7sp0vqioUXbubq+y5cgGnciOZKzG0NFOH8MER8rIKIwu3hJISkBbvcURFjp7ie1C3q2DFtaHi23ffUUY6jW4n1UCJDpeShObuIWlWbv1NjHGotLyaWCal8JypuxGmB1EIkzQpsEuFi2rzW7iXaZmyWRJ7ZvkLmdC7czGSigYRhQIiaRLEY8W+TYcvi/iD0E8xqkm83aPkXvwdFqyUaxDJaS0Cc8J2ougAvxwSv5KjhK7j/Ukw9pOH87LtHp4VPe8OiIA5PMBLhy7rNiR67A3T28XNPgAwYfAtRrMuAd3CAUUN5iRbFm0B+uuir7vxXFhVT9LugDGcJtGahgM1qK1PiPLTd+ulwTT1UDtiIirscvbJudo+jQL/BPvLQtm6eCCkBBGoBYeqiJUSAPiThszt/ZXiq6jM7i27de2GmQ2pYRIjmDP8rTv9UTolSAZMiMrOvxlZgyzlc72ZRJdkeEbfIgGAltkbP7E2aR04kWl7QPQsvEGO+NTuX2CfoCCEmzhvSucaNgatLpkZT2dnMTiX/UVKrGuFMOM+hMPRfmGqdDgkchFJ4UycogIxZl5Hi188EG7/V9qBqgfK9EGqM11m/Syw4DoTcdCYub68Da2Jkj75OfRgLsWP1gZOOjJ/6t1p3wAU59Rl7cu78yhoVkqx7xkFEjMR04CD/6Pg+dUxZ0wQ4i63cs0VHMwTMxcmKJ6VN09qCvcpIX0b5Pn252WNpsqBkjdYjM05WeqtUjHeXkopXGziDPuK+bQMP8yJVYZZd/qhtPoQYQxelIAlxWD59JZI2HgTut2659nyYpHMYq2vlEzCjLuiIdEW5am/Vu/V8Zayne+DN/VR3t76pnIrdtF9RmEhSgHI6rgF+Al0agVLlIoxmT1iUkBXTBUW9EnVCUG5lFdANad445VBUCi2Pg2U/6UyOA3q4ZWSS7xDhM4vIS7l91SlYmf1WpSdK/8dr4uvgsN63cjeYxYKih77IatBqaTs6FXoeEkXAjjBZVSXi2qqJ4LLvc/4+WDyQ8OWiOnK8k5efW10VPpVsc1dzz8fPqPxNRahEU8XDYqZxNGJ5IAUsp1Bybi9waYLaVoOXGnXAw41aFC+0lSZ/3lOkyru8JYsAteOWL/WgNVxcevxi2Nd9TmZhht/li3YqkrF+cN0SPKD1xPRtcg2lbylXPmNKOBSRI5p071HHkAUrPgjfiIPca6S8dvlMNQl4QOGyLnRHJIEbYDZLFWpPsrD+tXrCOLcpBCRrBzniWlDMpIwml7xyoQG5s76gkxGWhAs3xNKt3eU7UWMFn9I0RNF9Hjt2HeqKZeDLvZg+B6gy41qtBIGimSQhg/7ncPIaRRJ6o6ndgBt2jVQGTQuDifWGkj071T7KQ1bBAckuNIA/yqxeD8QAHxtPv/L/EIlpjuJ8O1Fu9PmX10hPgiv3Xc0G0Y09qViFkbSjZ3IBUEZuHu6zFxJLpFAzB0M8E/10RBmsVFBCdkyhAm3bARCGQ42DLmaR7olB2Ew3gjX9IXneAdSrN/alBog3W3g2XGB9zu6eKhO+eBzBnRPKAP97/AgVzBavXL/pz3HlM+hFVBU+cWXk4ORsAfGq8BUaktOvJh3vkdQmfeoGi1FRQs0A9HVLYIL3qIfVOfhRFqcGMpBKdSQ9Qh552kTXojRunXS3WMDTGZnecOKK0Jd/db/WH4ic3r25dbEaAI0LBMYKi+/fcqNP78HqRO93yeeE7y0H+pYdpykDuaGRnl2q7yMvUQg1G0HYGmV60XXpWgtM5xuQXzoEAW+vkWjBGWFnrHhsgYDoPL0hQ/bbiKEXkZhrpo/UbVg04IXgYnGF0TKA7ymfybND+w3sICtonYXCYyTl9qQpfviAuRty8ADPR+Qq6kwPeo2LPLqsr7yiFb1POIEezi2EWoyc/1l0moiZm/yMEhVuZqBAYjDxkXiayM61Ir5RtUdvxsgqmfYG7mlbkfYJsd3eFpf/9yFxRXRAKW/PAeOYKUy64QfXDtYFjmFEjyTNOZ5tMNofSbvL+31yZ2I5WFrI89ak3FjlkzF54jULOCfjIVuf99WqkxUUUafZrAx2X7t9KsQOa9x2vTv913ZplLCAgHhJvHL33Icj/ZDOZqlhGWjeR5vQ7fxphHs5D2ibLE+Y7vYSnn53486/p5ynFHh+oWr++Iv1oMFLgztJdA8fvnAW+MSxnoCt88xik3KVQsH/CuG4Zf9Av8h4Fki1GoeZty+wqIfbDYR3t0DqAsT/hdL4DYB/9AyBC+Vib1Vv2tsqRiLQVta1qQ0kqXcRJUKA8Fs7Ax80StXpLkEn0VMO+yPCFUpyyckAGWXGmcJca+ebVWzMIjPAgk4GTwcp02qXxtNLybDwuskzYzznDu8N5UJu+vA7Lwl7e2XJMD0xEDsL114mSMuWNk2Zox14cs/1mk8ttVAcI4/aKxSw+FOCiFY8HTNi7YTiuPyChE/rBY2tE+IvXvUeazXfSqMswIGGtAJGI7Lt1US8mr4OdeqiLmwxT+1TdWpdZffg6xRWqn5sgn/U2wspmlIH99966AsD6vCWVln422QH+DLSUF3tv8J/mPcaNUgF2+Q2awgXdOTNrvBfGmoV01XV5RYBa/K53ooSnm73lqfb10LXmIRkoWfJQN9fpl3wnAa5mKdG+e5K1dB6SGY8Jsnh/Zvl0C1xnOFQh5WyPFpWxiBI266iMyM4lzkR+/xupZMZ4AkQwrkl6V55vP53oWrk6hK1s6eCwS1dQs60P9BC4Ib2xyHE1iB8QaCgJuBpJyeDJtuHvA9gmm9uot3dT6Rba291FE8MXs33Ui+7KQJO+zN2tzoQ+bPzuGhVODExDpgIGpXSvT4vi/4QQsTK0G33W/eN6gPs36HFmlSCGeic3zLFJItxoVlZI486Zm9/Z/63bWjfDIun2jRthrm77kYhQ3YJnSCzCifr/bs8JAk4oSuwgDQcl2fhri4TifytpiZrfnUCPu1P1EbSrNviv+OcLYpnSm3OFQRk7wpcO8/WUXk+vSfp2kCn+KmAnLwdbHg3fd8kT7bKhnA8kaJU7tW/msEFcYiT3ML3Cu5gg21yQfgSA8YlHqHVFu9aIz0EgpHrkH7d14+nKyRUTbKwf8SbapIppb+DxTJILte7s84dRhbTUACiOqVnmttSDoFXTZ6+iWg9h0pI5WPCqoK11x4F+MKWduO8eyN0xQDqouNyUSPE9tf97kI8JipLPHQHg1tH2/wLkXvedvv0M1E+ObTTxQKYqfn68THDcHyGAlWEpub9W0rafwjKDWgeOm0/Q+TFLtRlOjmD6iFFJgBitYqaiP827MW7+YkQU/IOpCTUscOyfe2a1F76J7zCi0pMCZLJuLzLRInjf8dGupzHsTEN4Ajg2RdN2BLPR3rjNrwaTKrgV/wWd76SaDUfAebdrkGc43OAAAAAABykAAAAAA';
     const DEMO_API_MATCHES = [
       { id: 'demo-1', label: 'DEMO • ALFS Hapur Open', a: 'Hemanth', b: 'Rahul', score: '14 - 11', pts: '21', status: 'LIVE', isDemo: true },
       { id: 'demo-2', label: 'DEMO • Doubles Final', a: 'Arjun / Vivek', b: 'Aman / Rohit', score: '21 - 18', pts: '21', status: 'FINISHED', isDemo: true },
@@ -598,23 +801,47 @@
     let currentProfile = { name: 'Player', phone: '', wins: 0, losses: 0, tournaments: 0, avatarUrl: '' };
     let scoreA = 0, scoreB = 0, pendingSide = 'A', welcomeHidden = false, voiceEnabled = false, pendingPostImg = '';
     let rallyHistory = [];
+    let gamesA = 0, gamesB = 0, gameNo = 1, gameLocked = false, matchOver = false, currentMatchId = null, gameScores = [];
     let pendingUploads = { teamA: '', teamB: '', tourLogo: '', tourBanner: '' };
-    let matchesList = JSON.parse(localStorage.getItem('alfs_matches') || '[]');
+    let matchesList = safeJSON('alfs_matches');
     let externalMatches = [];
-    let commentaryLog = JSON.parse(localStorage.getItem('alfs_comm') || '[]');
-    let socialPosts = JSON.parse(localStorage.getItem('alfs_posts') || '[]');
-    let galleryList = JSON.parse(localStorage.getItem('alfs_gallery') || '[]');
+    let commentaryLog = safeJSON('alfs_comm');
+    let socialPosts = safeJSON('alfs_posts');
+    let galleryList = safeJSON('alfs_gallery');
 
-    function previewImageFile(e, imgId, key) {
+    function safeJSON(key) { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (_) { return []; } }
+    function saveLS(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} queueCloudSave(); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function $(id) { return document.getElementById(id); }
+
+    document.querySelectorAll('.sh-logo-img').forEach(i => { i.src = SH_LOGO; });
+    (function initTheme() { const t = localStorage.getItem('alfs_theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); })();
+
+    function shrinkImage(file, max, quality = 0.82) {
+      return new Promise(res => {
+        const r = new FileReader();
+        r.onerror = () => res('');
+        r.onloadend = () => {
+          const src = r.result, img = new Image();
+          img.onload = () => {
+            const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            try { res(c.toDataURL('image/jpeg', quality)); } catch (_) { res(src); }
+          };
+          img.onerror = () => res(src);
+          img.src = src;
+        };
+        r.readAsDataURL(file);
+      });
+    }
+    async function previewImageFile(e, imgId, key) {
       const f = e.target.files?.[0];
       if (!f) return;
-      const r = new FileReader();
-      r.onloadend = () => {
-        pendingUploads[key] = r.result;
-        const img = document.getElementById(imgId);
-        if (img) { img.src = r.result; img.style.display = 'block'; }
-      };
-      r.readAsDataURL(f);
+      const data = await shrinkImage(f, key === 'tourBanner' ? 1200 : 320);
+      pendingUploads[key] = data;
+      const img = $(imgId);
+      if (img) { img.src = data; img.style.display = 'block'; }
     }
 
     function handleLogoError(img) {
@@ -626,123 +853,205 @@
       else { img.style.display = 'none'; }
     }
 
-    function openQuickStartModal() { document.getElementById('quick-start-modal').style.display = 'flex'; }
-    function closeQuickStartModal() { document.getElementById('quick-start-modal').style.display = 'none'; }
+    function openQuickStartModal() { $('quick-start-modal').style.display = 'flex'; }
+    function closeQuickStartModal() { $('quick-start-modal').style.display = 'none'; }
+    function focusCard(cardId, inputId) { setTimeout(() => { const c = $(cardId); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); const i = $(inputId); if (i) i.focus({ preventScroll: true }); }, 60); }
+    function toggleDrawer(open) { $('sidebar').classList.toggle('open', open); $('drawer-scrim').classList.toggle('show', open); }
 
     function playFX(title, sub, tone = '#06d9b9', icon = 'PT', kicker = 'SCORING HEROES / PRIME X') {
-      const ov = document.getElementById('fx-overlay');
+      const ov = $('fx-overlay');
       ov.style.setProperty('--tone', tone);
-      document.getElementById('fx-icon').textContent = icon;
-      document.getElementById('fx-kicker').textContent = kicker;
-      document.getElementById('fx-title').textContent = title;
-      document.getElementById('fx-sub').textContent = sub;
+      $('fx-icon').textContent = icon;
+      $('fx-kicker').textContent = kicker;
+      $('fx-title').textContent = title;
+      $('fx-sub').textContent = sub;
       ov.classList.remove('show'); void ov.offsetWidth; ov.classList.add('show');
-      setTimeout(() => ov.classList.remove('show'), 2200);
+      clearTimeout(playFX._t); playFX._t = setTimeout(() => ov.classList.remove('show'), 2200);
     }
     function render52Tickers() {
-      document.getElementById('ticker-52-grid').innerHTML = CUES_52.map(c =>
-        `<button class="t-btn" onclick="playFX('${c[1]}','${c[3]}','${c[4]}','${c[5]}','${c[2]}')">${c[0]} / ${c[1]}<span>${c[2]} • ${c[3]}</span></button>`
+      $('ticker-52-grid').innerHTML = CUES_52.map((c, i) =>
+        `<button class="t-btn" style="--tc:${c[4]}" onclick="playCue(${i})">${c[0]} / ${esc(c[1])}<span>${esc(c[2])} • ${esc(c[3])}</span></button>`
       ).join('');
     }
-    function toggleVoiceComm() { voiceEnabled = !voiceEnabled; document.getElementById('voice-btn').textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice'; }
+    function playCue(i) { const c = CUES_52[i]; if (c) playFX(c[1], c[3], c[4], c[5], c[2]); }
+    function toggleVoiceComm() { voiceEnabled = !voiceEnabled; const b = $('voice-btn'); b.textContent = voiceEnabled ? '🔊' : '🔇'; b.classList.toggle('on', voiceEnabled); }
     function speakLine(text) { if (!voiceEnabled || !('speechSynthesis' in window)) return; try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; window.speechSynthesis.speak(u); } catch (_) {} }
     function addCommentary(scoreStr, text) {
       commentaryLog.unshift({ score: scoreStr, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      commentaryLog = commentaryLog.slice(0, 40); localStorage.setItem('alfs_comm', JSON.stringify(commentaryLog));
+      commentaryLog = commentaryLog.slice(0, 40); saveLS('alfs_comm', commentaryLog);
       renderCommentary(); speakLine(`${scoreStr}. ${text}`);
     }
     function renderCommentary() {
-      const html = commentaryLog.length ? commentaryLog.map(c => `<div class="comm-item"><span class="comm-score">${c.score}</span>${c.text} <span style="color:var(--muted);font-size:11px;float:right;">${c.time}</span></div>`).join('') : '<div class="comm-item">Point-by-point commentary will appear here.</div>';
-      document.getElementById('mc-comm-list').innerHTML = html;
-      document.getElementById('scorer-comm-list').innerHTML = html;
+      const html = commentaryLog.length ? commentaryLog.map(c => `<div class="comm-item"><span class="comm-time">${esc(c.time)}</span><span class="comm-score">${esc(c.score)}</span>${esc(c.text)}</div>`).join('') : '<div class="comm-item">Point-by-point commentary will appear here.</div>';
+      $('mc-comm-list').innerHTML = html;
+      $('scorer-comm-list').innerHTML = html;
     }
 
-    function hideWelcome() { if (welcomeHidden) return; welcomeHidden = true; document.getElementById('welcome-screen').classList.add('hidden'); checkSession(); }
+    function hideWelcome() { if (welcomeHidden) return; welcomeHidden = true; $('welcome-screen').classList.add('hidden'); checkSession(); }
     async function bootApp() {
       try { const res = await fetch('/config'); const cfg = await res.json(); if (cfg.supabaseUrl && cfg.supabaseAnonKey) sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey); } catch (_) {}
       setTimeout(hideWelcome, 2300);
     }
     async function checkSession() {
-      if (!sb) { document.getElementById('auth-gate').style.display = 'flex'; return; }
-      const { data: { session } } = await sb.auth.getSession();
-      if (session && session.user) enterApp(session.user); else document.getElementById('auth-gate').style.display = 'flex';
+      if (!sb) { $('auth-gate').style.display = 'flex'; return; }
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session && session.user) enterApp(session.user); else $('auth-gate').style.display = 'flex';
+      } catch (_) { $('auth-gate').style.display = 'flex'; }
     }
     function switchAuthTab(tab) {
       ['mobile','email','signup'].forEach(t => {
-        document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
-        document.getElementById(t + '-form').style.display = t === tab ? 'block' : 'none';
+        $('tab-btn-' + t).classList.toggle('active', t === tab);
+        $(t + '-form').style.display = t === tab ? 'block' : 'none';
       });
       setMsg('');
     }
-    function toggleOtpBox() { const b = document.getElementById('otp-step-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-    function setMsg(text, isErr = false) { const el = document.getElementById('auth-msg'); el.textContent = text; el.className = isErr ? 'msg-err' : 'msg-ok'; }
+    function toggleOtpBox() { const b = $('otp-step-box'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+    function setMsg(text, isErr = false) { const el = $('auth-msg'); el.textContent = text; el.className = isErr ? 'msg-err' : 'msg-ok'; }
     async function sendOtp(mode) {
       if (!sb) return setMsg('Supabase config missing.', true);
       let email = '';
       if (mode === 'mobile') {
-        const raw = document.getElementById('login-mobile').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
+        const raw = $('login-mobile').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
         if (raw.length !== 10) return setMsg('Enter a valid 10-digit mobile number.', true);
         const { data } = await sb.from('players').select('email').eq('phone', raw).maybeSingle();
         if (!data || !data.email) return setMsg('Mobile not linked yet. Use Email OTP or Sign Up first.', true);
         email = data.email;
       } else if (mode === 'email') {
-        email = document.getElementById('login-email').value.trim();
+        email = $('login-email').value.trim();
         if (!email.includes('@')) return setMsg('Enter a valid email address.', true);
       } else {
-        email = document.getElementById('su-email').value.trim();
-        const name = document.getElementById('su-name').value.trim();
-        const phone = document.getElementById('su-phone').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
+        email = $('su-email').value.trim();
+        const name = $('su-name').value.trim();
+        const phone = $('su-phone').value.trim().replace(/^\+91/, '').replace(/\D/g, '');
         if (!name || !email.includes('@') || phone.length !== 10) return setMsg('Enter valid Name, 10-digit Mobile & Email.', true);
-        localStorage.setItem('alfs_pending_profile', JSON.stringify({ name, phone, email, age: Number(document.getElementById('su-age').value) || null, pincode: document.getElementById('su-pincode').value.trim() }));
+        try {
+          const { data: ex } = await sb.from('players').select('email').or(`email.eq."${email}",phone.eq."${phone}"`).limit(1);
+          if (ex && ex.length) {
+            switchAuthTab('email');
+            $('login-email').value = ex[0].email || email;
+            return setMsg('You are already registered. Login with OTP (tap Send Email OTP).', true);
+          }
+        } catch (_) {}
+        localStorage.setItem('alfs_pending_profile', JSON.stringify({ name, phone, email, age: Number($('su-age').value) || null, pincode: $('su-pincode').value.trim() }));
       }
-      activeEmail = email; document.getElementById('otp-step-box').style.display = 'block';
+      activeEmail = email; $('otp-step-box').style.display = 'block';
+      setMsg('Sending OTP...');
       const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
       if (error) return setMsg(error.message, true);
       setMsg('OTP sent to ' + email);
+      setTimeout(() => $('otp-code').focus(), 50);
     }
     async function verifyOtp() {
-      const token = document.getElementById('otp-code').value.trim();
-      const emailToUse = activeEmail || document.getElementById('login-email').value.trim() || document.getElementById('su-email').value.trim();
+      if (!sb) return setMsg('Supabase config missing.', true);
+      const token = $('otp-code').value.trim();
+      const emailToUse = activeEmail || $('login-email').value.trim() || $('su-email').value.trim();
       if (!emailToUse || !emailToUse.includes('@')) return setMsg('Enter your email first.', true);
       if (token.length < 6 || token.length > 8) return setMsg('Enter the 6 or 8-digit OTP.', true);
+      setMsg('Verifying...');
       const { data, error } = await sb.auth.verifyOtp({ email: emailToUse, token, type: 'email' });
       if (error) return setMsg(error.message, true);
       const pending = localStorage.getItem('alfs_pending_profile');
       if (pending && data.user) { const p = JSON.parse(pending); await sb.from('players').upsert({ id: data.user.id, name: p.name, phone: p.phone, email: p.email, age: p.age, pincode: p.pincode }); localStorage.removeItem('alfs_pending_profile'); }
+      else if (data.user) {
+        try {
+          const { data: ex } = await sb.from('players').select('id').eq('email', data.user.email).maybeSingle();
+          if (!ex) await sb.from('players').upsert({ id: data.user.id, name: (data.user.email || 'Player').split('@')[0], email: data.user.email });
+        } catch (_) {}
+      }
       enterApp(data.user);
     }
 
-    function renderAvatar(url, fallback) { const a = document.getElementById('sb-avatar'), b = document.getElementById('prof-avatar-box'); if (url) { a.innerHTML = `<img src="${url}" />`; b.innerHTML = `<img src="${url}" />`; } else { a.textContent = fallback; b.textContent = fallback; } }
+    function initials(s) { const p = String(s || '').trim().split(/\s+/).filter(Boolean); if (!p.length) return 'PL'; return (p.length > 1 ? p[0][0] + p[1][0] : p[0].slice(0, 2)).toUpperCase(); }
+    function renderAvatar(url, fallback) { const a = $('sb-avatar'), b = $('prof-avatar-box'); if (url) { a.innerHTML = `<img src="${esc(url)}" alt="" />`; b.innerHTML = `<img src="${esc(url)}" alt="" />`; } else { a.textContent = fallback; b.textContent = fallback; } }
     async function enterApp(user) {
       currentUser = user;
-      document.getElementById('auth-gate').style.display = 'none';
-      document.getElementById('app-shell').style.display = 'block';
-      const email = user.email || '', initials = email.slice(0,2).toUpperCase();
-      document.getElementById('prof-email').textContent = email;
+      $('auth-gate').style.display = 'none';
+      $('app-shell').style.display = 'block';
+      const email = user.email || '', ini = email.slice(0,2).toUpperCase();
+      $('prof-email').textContent = email;
+      $('prof-pid').textContent = 'PLAYER ID • ' + playerId();
+      $('hero-hello').textContent = 'Welcome back';
       if (email.toLowerCase() === ADMIN_EMAIL) {
-        document.getElementById('admin-ticker-bar').style.display = 'flex';
-        document.getElementById('admin-ticker-edit').style.display = 'block';
+        $('admin-ticker-bar').style.display = 'flex';
+        $('admin-ticker-edit').style.display = 'block';
         document.body.classList.add('has-ticker');
-        document.getElementById('sb-role').textContent = 'Main Admin';
+        $('sb-role').textContent = 'Main Admin';
       }
       const saved = localStorage.getItem('alfs_avatar_' + email) || '';
-      renderAvatar(saved, initials);
-      render52Tickers(); renderMatches(); fetchExternalMatches(); renderCommentary(); renderSocialFeed(); renderGallery();
+      renderAvatar(saved, ini);
+      render52Tickers(); renderMatches(); fetchExternalMatches(); renderCommentary(); renderSocialFeed(); renderGallery(); syncThemeIcon();
       if (sb) {
-        const { data: prof } = await sb.from('players').select('*').eq('email', email).maybeSingle();
-        if (prof) {
-          currentProfile = { name: prof.name || 'Player', phone: prof.phone || '', wins: prof.wins || 0, losses: prof.losses || 0, tournaments: prof.tournaments || 0, avatarUrl: prof.avatar_url || saved };
-          document.getElementById('sb-name').textContent = currentProfile.name;
-          document.getElementById('prof-name').textContent = currentProfile.name;
-          document.getElementById('prof-phone').textContent = currentProfile.phone || '';
-          document.getElementById('stat-wins').textContent = currentProfile.wins;
-          document.getElementById('stat-losses').textContent = currentProfile.losses;
-          document.getElementById('stat-pts').textContent = currentProfile.wins * 3 + currentProfile.losses + currentProfile.tournaments * 2;
-          if (currentProfile.avatarUrl) renderAvatar(currentProfile.avatarUrl, initials);
-        }
+        try {
+          const { data: prof } = await sb.from('players').select('*').eq('email', email).maybeSingle();
+          if (prof) {
+            currentProfile = { name: prof.name || 'Player', phone: prof.phone || '', wins: prof.wins || 0, losses: prof.losses || 0, tournaments: prof.tournaments || 0, avatarUrl: prof.avatar_url || saved };
+            $('sb-name').textContent = currentProfile.name;
+            $('prof-name').textContent = currentProfile.name;
+            $('hero-hello').textContent = 'Welcome, ' + currentProfile.name.split(' ')[0];
+            $('prof-phone').textContent = currentProfile.phone || '';
+            $('stat-wins').textContent = currentProfile.wins;
+            $('stat-losses').textContent = currentProfile.losses;
+            $('stat-pts').textContent = currentProfile.wins * 3 + currentProfile.losses + currentProfile.tournaments * 2;
+            renderAvatar(currentProfile.avatarUrl, initials(currentProfile.name));
+          }
+        } catch (_) {}
         loadRankings();
+        cloudLoad();
       }
     }
+
+    /* CLOUD SAVE: every player's data is kept in their account (Supabase Storage, same bucket as profile photos) */
+    let cloudTimer = null, cloudReady = false, lastCloudOk = false;
+    function playerId() { return currentUser ? 'ALFS-' + String(currentUser.id || '').replace(/-/g, '').slice(0, 6).toUpperCase() : ''; }
+    function cloudPath() { return currentUser ? `${currentUser.id}-alfs-data.json` : ''; }
+    function localStamp() { return Number(localStorage.getItem('alfs_updated_' + (currentUser?.id || '')) || 0); }
+    function setSync(state, text) { const c = $('sync-chip'); if (!c) return; c.className = 'sync-chip ' + state; $('sync-text').textContent = text; }
+    function queueCloudSave() {
+      if (!currentUser) return;
+      try { localStorage.setItem('alfs_updated_' + currentUser.id, String(Date.now())); } catch (_) {}
+      if (!sb || !cloudReady) return;
+      setSync('saving', 'Saving');
+      clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudSave, 1200);
+    }
+    async function cloudSave() {
+      if (!sb || !currentUser) return false;
+      try {
+        const payload = { v: 1, player: playerId(), email: currentUser.email, updatedAt: localStamp() || Date.now(), matches: matchesList.slice(0, 30), comm: commentaryLog.slice(0, 40), posts: socialPosts.slice(0, 20), gallery: galleryList.slice(0, 24) };
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        const { error } = await sb.storage.from('player-photos').upload(cloudPath(), blob, { upsert: true, contentType: 'application/json', cacheControl: '0' });
+        lastCloudOk = !error;
+        setSync(error ? 'offline' : 'saved', error ? 'Saved on phone' : 'Saved');
+        return lastCloudOk;
+      } catch (_) { lastCloudOk = false; setSync('offline', 'Saved on phone'); return false; }
+    }
+    async function cloudLoad() {
+      if (!sb || !currentUser) return;
+      setSync('saving', 'Syncing');
+      let cloud = null;
+      try {
+        const { data } = await sb.storage.from('player-photos').download(cloudPath() + '?t=' + Date.now());
+        if (data) cloud = JSON.parse(await data.text());
+      } catch (_) {}
+      if (!cloud) { try { const { data } = await sb.storage.from('player-photos').download(cloudPath()); if (data) cloud = JSON.parse(await data.text()); } catch (_) {} }
+      const owner = localStorage.getItem('alfs_data_owner');
+      const localMine = !owner || owner === currentUser.id;
+      if (cloud && (!localMine || (cloud.updatedAt || 0) >= localStamp())) {
+        matchesList = Array.isArray(cloud.matches) ? cloud.matches : [];
+        commentaryLog = Array.isArray(cloud.comm) ? cloud.comm : [];
+        socialPosts = Array.isArray(cloud.posts) ? cloud.posts : [];
+        galleryList = Array.isArray(cloud.gallery) ? cloud.gallery : [];
+        try { ['alfs_comm', 'alfs_posts', 'alfs_gallery'].forEach((k, i) => localStorage.setItem(k, JSON.stringify([commentaryLog, socialPosts, galleryList][i]))); localStorage.setItem('alfs_matches', JSON.stringify(matchesList)); localStorage.setItem('alfs_updated_' + currentUser.id, String(cloud.updatedAt || Date.now())); } catch (_) {}
+        renderMatches(); renderCommentary(); renderSocialFeed(); renderGallery();
+      } else if (!localMine) {
+        matchesList = []; commentaryLog = []; socialPosts = []; galleryList = [];
+        renderMatches(); renderCommentary(); renderSocialFeed(); renderGallery();
+      }
+      try { localStorage.setItem('alfs_data_owner', currentUser.id); } catch (_) {}
+      cloudReady = true;
+      if (!cloud || (localMine && localStamp() > (cloud.updatedAt || 0))) await cloudSave(); else setSync('saved', 'Saved');
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cloudReady) cloudLoad(); else if (document.visibilityState === 'hidden' && cloudTimer) { clearTimeout(cloudTimer); cloudSave(); } });
 
     async function fetchExternalMatches() {
       try {
@@ -759,26 +1068,27 @@
             status: m.status?.short || 'LIVE',
             isExternal: true
           }));
-          document.getElementById('mc-source-note').textContent = 'ALFS local matches + live SportsAPI Pro feed active.';
+          $('mc-source-note').textContent = 'ALFS local matches + live SportsAPI Pro feed active.';
           renderMatches();
         }
       } catch (_) {}
     }
 
     function createAndStartMatch() {
-      const a = document.getElementById('m-player-a').value.trim() || 'Player A';
-      const b = document.getElementById('m-player-b').value.trim() || 'Player B';
-      const type = document.getElementById('m-type').value;
-      const pts = document.getElementById('m-points').value;
+      const a = $('m-player-a').value.trim() || 'Player A';
+      const b = $('m-player-b').value.trim() || 'Player B';
+      const type = $('m-type').value;
+      const pts = $('m-points').value;
       const m = {
         id: Date.now(), label: `${type} Match`, a, b, score: '0 - 0', pts, status: 'LIVE',
         logoA: pendingUploads.teamA || '', logoB: pendingUploads.teamB || ''
       };
       matchesList.unshift(m);
-      try { localStorage.setItem('alfs_matches', JSON.stringify(matchesList.slice(0, 15))); } catch (_) {}
+      saveMatches();
       pendingUploads.teamA = ''; pendingUploads.teamB = '';
-      document.getElementById('prev-logo-a').style.display = 'none';
-      document.getElementById('prev-logo-b').style.display = 'none';
+      $('prev-logo-a').style.display = 'none';
+      $('prev-logo-b').style.display = 'none';
+      $('m-logo-a').value = ''; $('m-logo-b').value = '';
       renderMatches();
       launchMatchInScorer(m.id);
       addCommentary('0-0', `Match started: ${a} vs ${b}`);
@@ -786,120 +1096,221 @@
     }
 
     function createTournament() {
-      const name = document.getElementById('t-name').value.trim() || 'ALFS Tournament';
-      const fmt = document.getElementById('t-format').value;
-      const ps = document.getElementById('t-players').value.split(',').map(s => s.trim()).filter(Boolean);
+      const name = $('t-name').value.trim() || 'ALFS Tournament';
+      const fmt = $('t-format').value;
+      const pts = $('t-points').value;
+      const ps = $('t-players').value.split(',').map(s => s.trim()).filter(Boolean);
       if (ps.length < 2) return alert('Enter at least 2 players.');
       const tLogo = pendingUploads.tourLogo || '';
       const tBanner = pendingUploads.tourBanner || '';
-      for (let i = 0; i < ps.length; i += 2) {
-        matchesList.unshift({
-          id: Date.now() + i, label: `${name} (${fmt})`, a: ps[i], b: ps[i+1] || 'BYE',
-          score: '0 - 0', pts: '21', status: 'UPCOMING',
-          tourLogo: tLogo, tourBanner: tBanner
-        });
-      }
-      try { localStorage.setItem('alfs_matches', JSON.stringify(matchesList.slice(0, 20))); } catch (_) {}
+      const pairs = [];
+      if (fmt === 'League') { for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) pairs.push([ps[i], ps[j]]); }
+      else { for (let i = 0; i < ps.length; i += 2) pairs.push([ps[i], ps[i + 1] || 'BYE']); }
+      const base = Date.now();
+      pairs.reverse().forEach((p, i) => {
+        matchesList.unshift({ id: base + i, label: `${name} (${fmt})`, a: p[0], b: p[1], score: '0 - 0', pts, status: p[1] === 'BYE' ? 'FINISHED' : 'UPCOMING', tourLogo: tLogo, tourBanner: tBanner });
+      });
+      saveMatches();
       pendingUploads.tourLogo = ''; pendingUploads.tourBanner = '';
-      document.getElementById('prev-t-logo').style.display = 'none';
-      document.getElementById('prev-t-banner').style.display = 'none';
+      $('prev-t-logo').style.display = 'none';
+      $('prev-t-banner').style.display = 'none';
+      $('t-logo-input').value = ''; $('t-banner-input').value = '';
       renderMatches();
-      playFX('TOURNAMENT CREATED', name, '#ffbb61', 'TR', fmt.toUpperCase());
+      $('cb-live-strip').scrollTo({ left: 0, behavior: 'smooth' });
+      playFX('TOURNAMENT CREATED', `${name} • ${pairs.length} fixtures`, '#ffbb61', 'TR', fmt.toUpperCase());
+    }
+
+    function saveMatches() {
+      let keep = matchesList.slice(0, 30);
+      for (;;) { try { localStorage.setItem('alfs_matches', JSON.stringify(keep)); break; } catch (_) { if (keep.length <= 1) break; keep = keep.slice(0, Math.ceil(keep.length / 2)); } }
+      queueCloudSave();
     }
 
     function renderMatches() {
-      const strip = document.getElementById('cb-live-strip');
+      const strip = $('cb-live-strip');
       const liveOrApi = [...matchesList.map(m => ({ ...m, isExternal: false })), ...externalMatches];
       const finalList = liveOrApi.length ? liveOrApi : DEMO_API_MATCHES;
-      if (!liveOrApi.length) {
-        document.getElementById('mc-source-note').textContent = 'Demo matches shown (no active API key or local match yet).';
-      }
+      if (!liveOrApi.length) $('mc-source-note').textContent = 'Demo matches shown (no active API key or local match yet).';
+      else if (!externalMatches.length) $('mc-source-note').textContent = 'Showing ALFS matches. Tap a match to score it.';
+      $('hs-live').textContent = matchesList.filter(m => m.status === 'LIVE').length;
+      $('hs-up').textContent = matchesList.filter(m => m.status === 'UPCOMING').length;
+      $('hs-done').textContent = matchesList.filter(m => m.status === 'FINISHED').length;
       strip.innerHTML = finalList.map(m => {
-        const badgeCls = m.status === 'FINISHED' ? 'badge-fin' : 'badge-live';
-        const tag = m.isDemo ? '🧪 ' : (m.isExternal ? '🌐 API • ' : '🏠 ALFS • ');
-        const onClick = m.isExternal ? '' : `launchMatchInScorer('${m.id}')`;
-        const bannerHtml = m.tourBanner ? `<img src="${m.tourBanner}" class="mc-banner" alt="Banner" />` : '';
-        const tLogoHtml = m.tourLogo ? `<img src="${m.tourLogo}" class="mc-team-logo" alt="Tour" />` : '';
-        const logoAHtml = m.logoA ? `<img src="${m.logoA}" class="mc-team-logo" alt="A" />` : '';
-        const logoBHtml = m.logoB ? `<img src="${m.logoB}" class="mc-team-logo" alt="B" />` : '';
+        const badgeCls = m.status === 'FINISHED' ? 'badge-fin' : (m.status === 'UPCOMING' ? 'badge-up' : 'badge-live');
+        const tag = m.isDemo ? '🧪' : (m.isExternal ? '🌐' : '🏠');
+        const onClick = m.isExternal ? '' : `launchMatchInScorer('${esc(m.id)}')`;
+        const bannerHtml = m.tourBanner ? `<img src="${esc(m.tourBanner)}" class="mc-banner" alt="Banner" />` : '';
+        const tLogoHtml = m.tourLogo ? `<img src="${esc(m.tourLogo)}" class="mc-team-logo" alt="Tour" />` : `<span>${tag}</span>`;
+        const logoAHtml = m.logoA ? `<img src="${esc(m.logoA)}" class="mc-team-logo" alt="A" />` : `<span class="mc-dot" style="background:#19e6c1">${esc(initials(m.a))}</span>`;
+        const logoBHtml = m.logoB ? `<img src="${esc(m.logoB)}" class="mc-team-logo" alt="B" />` : `<span class="mc-dot" style="background:#ffb547">${esc(initials(m.b))}</span>`;
         return `<div class="cb-match-card ${m.status === 'LIVE' ? 'live' : ''}" onclick="${onClick}">
           ${bannerHtml}
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
-            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-              ${tLogoHtml}
-              <span style="font-size:10px;color:${m.isExternal || m.isDemo ? 'var(--b)' : 'var(--a)'};font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tag}${m.label}</span>
-            </div>
-            <span class="${badgeCls}">${m.status}</span>
+          <div class="mc-head">
+            <div class="mc-label">${tLogoHtml}<span>${esc(m.label)}</span></div>
+            <span class="${badgeCls}">${esc(m.status)}</span>
           </div>
-          <div class="mc-team-row">${logoAHtml}<span style="font-weight:800;font-size:14px;">${m.a}</span></div>
-          <div class="mc-team-row">${logoBHtml}<span style="font-weight:800;font-size:14px;">${m.b}</span></div>
-          ${m.score ? `<div style="font-size:12px;color:var(--a);font-weight:800;margin-top:6px;">Score: ${m.score}</div>` : ''}
+          <div class="mc-team-row">${logoAHtml}<span class="nm">${esc(m.a)}</span></div>
+          <div class="mc-team-row">${logoBHtml}<span class="nm">${esc(m.b)}</span></div>
+          <div class="mc-score"><span>${m.pts === '15' ? 'BWF 3×15' : 'BWF 3×21'}</span>${m.score ? `<b>${esc(m.score)}</b>` : ''}</div>
         </div>`;
       }).join('');
     }
 
+    function setScorerNames(a, b) {
+      $('lbl-player-a').textContent = a; $('lbl-player-b').textContent = b;
+      $('court-side-l').textContent = a; $('court-side-r').textContent = b;
+      $('qp-a').textContent = a; $('qp-b').textContent = b;
+    }
     function launchMatchInScorer(matchId) {
       const all = [...matchesList, ...DEMO_API_MATCHES];
       const m = all.find(x => String(x.id) === String(matchId));
       if (!m) return openTab('scorer');
-      document.getElementById('lbl-player-a').textContent = (m.a || 'PLAYER A').toUpperCase();
-      document.getElementById('lbl-player-b').textContent = (m.b || 'PLAYER B').toUpperCase();
-      document.getElementById('pt-mode').value = m.pts || '21';
-      document.getElementById('scorer-title').textContent = m.label || 'Live 3D Court Scorer';
-      const lA = document.getElementById('sb-logo-a'), lB = document.getElementById('sb-logo-b');
+      currentMatchId = m.isDemo ? null : m.id;
+      setScorerNames((m.a || 'PLAYER A').toUpperCase(), (m.b || 'PLAYER B').toUpperCase());
+      $('pt-mode').value = m.pts || '21';
+      $('scorer-title').textContent = m.label || 'Live 3D Court Scorer';
+      const lA = $('sb-logo-a'), lB = $('sb-logo-b');
       if (m.logoA) { lA.src = m.logoA; lA.style.display = 'block'; } else lA.style.display = 'none';
       if (m.logoB) { lB.src = m.logoB; lB.style.display = 'block'; } else lB.style.display = 'none';
       resetMatch();
+      if (currentMatchId && m.status === 'UPCOMING') { m.status = 'LIVE'; saveMatches(); renderMatches(); }
       openTab('scorer');
     }
 
+    function updateScoreUI(bumpSide) {
+      $('score-a').textContent = scoreA;
+      $('score-b').textContent = scoreB;
+      if (bumpSide) { const el = $(bumpSide === 'A' ? 'score-a' : 'score-b'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+      $('rally-pips').innerHTML = rallyHistory.slice(-12).map(s => `<i class="pip" style="background:${s === 'A' ? '#19e6c1' : '#ffb547'}"></i>`).join('');
+      $('games-a').innerHTML = [0, 1].map(i => `<i class="${i < gamesA ? 'won' : ''}"></i>`).join('');
+      $('games-b').innerHTML = [0, 1].map(i => `<i class="${i < gamesB ? 'won' : ''}"></i>`).join('');
+      $('game-lbl').textContent = matchOver ? 'FINAL' : 'GAME ' + gameNo;
+      const server = rallyHistory.length ? rallyHistory[rallyHistory.length - 1] : (gameNo > 1 && gameScores.length ? gameScores[gameScores.length - 1].w : 'A');
+      const sScore = server === 'A' ? scoreA : scoreB;
+      ['a', 'b'].forEach(k => { const t = $('serve-' + k), on = !matchOver && server.toLowerCase() === k; t.classList.toggle('on', on); t.textContent = on ? (sScore % 2 === 0 ? 'SERVE • RIGHT' : 'SERVE • LEFT') : 'SERVE'; });
+      if (currentMatchId) {
+        const m = matchesList.find(x => String(x.id) === String(currentMatchId));
+        if (m) {
+          const prev = gameScores.map(g => `${g.a}-${g.b}`);
+          m.score = matchOver ? prev.join(', ') : [...prev, `${scoreA} - ${scoreB}`].join(' | ');
+          m.status = matchOver ? 'FINISHED' : 'LIVE';
+          saveMatches(); renderMatches();
+        }
+      }
+    }
+
     function undoLastPoint() {
-      if (!rallyHistory.length) return;
+      if (!rallyHistory.length || gameLocked) return;
       const last = rallyHistory.pop();
       if (last === 'A' && scoreA > 0) scoreA--;
       if (last === 'B' && scoreB > 0) scoreB--;
-      document.getElementById('score-a').textContent = scoreA;
-      document.getElementById('score-b').textContent = scoreB;
-      document.getElementById('rally-pips').innerHTML = rallyHistory.slice(-12)
-        .map(s => `<i class="pip" style="background:${s === 'A' ? '#06d9b9' : '#ffbb61'}"></i>`).join('');
-      const lbl = last === 'A' ? document.getElementById('lbl-player-a').textContent : document.getElementById('lbl-player-b').textContent;
+      matchOver = false;
+      updateScoreUI();
+      const lbl = last === 'A' ? $('lbl-player-a').textContent : $('lbl-player-b').textContent;
       addCommentary(`${scoreA}-${scoreB}`, `Undo: Last point (${lbl}) removed.`);
     }
 
     function setRankCat(cat, btn) { document.querySelectorAll('.pill-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); loadRankings(); }
     async function loadRankings() {
-      const tbody = document.getElementById('rankings-body');
-      if (!sb) { tbody.innerHTML = '<tr><td colspan="6">Supabase not connected.</td></tr>'; return; }
-      const { data } = await sb.from('public_player_cards').select('*').limit(50);
-      if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="6">No ranked players yet.</td></tr>'; return; }
+      const tbody = $('rankings-body');
+      if (!sb) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="big">🔌</span>Supabase not connected.</div></td></tr>'; return; }
+      let data = null;
+      try { ({ data } = await sb.from('public_player_cards').select('*').limit(50)); } catch (_) {}
+      if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="big">🏸</span>No ranked players yet.</div></td></tr>'; return; }
       const list = data.filter(p=>(p.email||'').toLowerCase()!==ADMIN_EMAIL).map(p=>{const w=p.wins||0,l=p.losses||0,m=w+l;return{name:p.name||'Player',m,w,l,wp:m?Math.round(w/m*100):0,pts:w*3+l+(p.tournaments||0)*2};}).sort((a,b)=>b.pts-a.pts);
-      tbody.innerHTML = list.map((p,i)=>`<tr><td><span class="rank-badge rank-${i+1}">${i+1}</span></td><td><strong>${p.name}</strong></td><td>${p.m}</td><td>${p.w}/${p.l}</td><td>${p.wp}%</td><td><strong>${p.pts}</strong></td></tr>`).join('');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty"><span class="big">🏸</span>No ranked players yet.</div></td></tr>'; return; }
+      tbody.innerHTML = list.map((p,i)=>`<tr><td><span class="rank-badge rank-${i+1}">${i+1}</span></td><td><strong>${esc(p.name)}</strong></td><td>${p.m}</td><td>${p.w}/${p.l}</td><td>${p.wp}%</td><td><strong style="color:var(--a)">${p.pts}</strong></td></tr>`).join('');
     }
 
-    function previewPostPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { pendingPostImg = r.result; document.getElementById('post-preview-img').src = r.result; document.getElementById('post-preview-wrap').style.display = 'block'; }; r.readAsDataURL(f); }
-    function createSocialPost() { const text = document.getElementById('post-text').value.trim(); if (!text && !pendingPostImg) return; socialPosts.unshift({ id:Date.now(), author:currentProfile.name||currentUser?.email||'Player', text, img:pendingPostImg, likes:0, liked:false, time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) }); try{localStorage.setItem('alfs_posts',JSON.stringify(socialPosts.slice(0,20)));}catch(_){} document.getElementById('post-text').value=''; pendingPostImg=''; document.getElementById('post-preview-wrap').style.display='none'; renderSocialFeed(); }
-    function likePost(id) { const p = socialPosts.find(x=>x.id===id); if (!p) return; p.liked=!p.liked; p.likes+=p.liked?1:-1; localStorage.setItem('alfs_posts',JSON.stringify(socialPosts)); renderSocialFeed(); }
-    function renderSocialFeed() { const box = document.getElementById('social-feed-list'); box.innerHTML = socialPosts.length ? socialPosts.map(p=>`<div class="post-card"><div class="post-head"><div class="avatar-round" style="width:36px;height:36px;font-size:13px;">${(p.author||'P').slice(0,2).toUpperCase()}</div><div><div style="font-weight:800;font-size:14px;">${p.author}</div><div style="font-size:11px;color:var(--muted);">${p.time}</div></div></div>${p.text?`<p style="font-size:14px;">${p.text}</p>`:''}${p.img?`<img src="${p.img}" class="post-img"/>`:''}<div class="post-actions"><button class="post-btn ${p.liked?'liked':''}" onclick="likePost(${p.id})">${p.liked?'❤️':'🤍'} ${p.likes}</button></div></div>`).join('') : '<div class="card"><p style="font-size:13px;color:var(--muted);">No posts yet.</p></div>'; }
+    async function previewPostPhoto(e) { const f = e.target.files?.[0]; if (!f) return; pendingPostImg = await shrinkImage(f, 1080); $('post-preview-img').src = pendingPostImg; $('post-preview-wrap').style.display = 'block'; }
+    function createSocialPost() { const text = $('post-text').value.trim(); if (!text && !pendingPostImg) return; socialPosts.unshift({ id:Date.now(), author:currentProfile.name||currentUser?.email||'Player', text, img:pendingPostImg, likes:0, liked:false, time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) }); socialPosts = socialPosts.slice(0,20); saveLS('alfs_posts', socialPosts); $('post-text').value=''; pendingPostImg=''; $('post-photo-input').value=''; $('post-preview-wrap').style.display='none'; renderSocialFeed(); }
+    function likePost(id) { const p = socialPosts.find(x=>x.id===id); if (!p) return; p.liked=!p.liked; p.likes+=p.liked?1:-1; saveLS('alfs_posts', socialPosts); renderSocialFeed(); }
+    function renderSocialFeed() { const box = $('social-feed-list'); box.innerHTML = socialPosts.length ? socialPosts.map(p=>`<div class="post-card"><div class="post-head"><div class="avatar-round" style="width:40px;height:40px;font-size:13px;">${esc(initials(p.author))}</div><div><div style="font-weight:800;font-size:14px;">${esc(p.author)}</div><div style="font-size:11px;color:var(--muted);">${esc(p.time)}</div></div></div>${p.text?`<p style="font-size:14px;line-height:1.5;">${esc(p.text)}</p>`:''}${p.img?`<img src="${esc(p.img)}" class="post-img" alt=""/>`:''}<div class="post-actions"><button class="post-btn ${p.liked?'liked':''}" onclick="likePost(${Number(p.id)})">${p.liked?'❤️':'🤍'} ${p.likes}</button></div></div>`).join('') : '<div class="card"><div class="empty"><span class="big">💬</span>No posts yet. Be the first to share!</div></div>'; }
 
-    function onCourtClick(e) { const r = document.getElementById('badminton-court').getBoundingClientRect(), x = ((e.clientX-r.left)/r.width)*100, y = ((e.clientY-r.top)/r.height)*100; const dot = document.getElementById('shuttle-dot'); dot.style.left=x+'%'; dot.style.top=y+'%'; dot.style.display='block'; pendingSide = x < 50 ? 'B' : 'A'; const lbl = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; document.getElementById('shot-side-title').textContent = `Point for ${lbl} — Select Shot`; document.getElementById('shot-modal').style.display = 'flex'; }
-    function recordShot(shot) { const target = Number(document.getElementById('pt-mode').value), cap = target===15?21:30; if (pendingSide==='A') scoreA++; else scoreB++; rallyHistory.push(pendingSide); document.getElementById('score-a').textContent=scoreA; document.getElementById('score-b').textContent=scoreB; document.getElementById('rally-pips').innerHTML = rallyHistory.slice(-12).map(s=>`<i class="pip" style="background:${s==='A'?'#06d9b9':'#ffbb61'}"></i>`).join(''); const winner = pendingSide==='A'?document.getElementById('lbl-player-a').textContent:document.getElementById('lbl-player-b').textContent; closeShotModal(); addCommentary(`${scoreA}-${scoreB}`, `${winner} scores with a ${shot.toUpperCase()}!`); playFX(shot.toUpperCase(), `${winner} • ${scoreA}-${scoreB}`, pendingSide==='A'?'#06d9b9':'#ffbb61', shot.slice(0,2).toUpperCase(), 'POINT SCORED'); if ((scoreA>=target&&scoreA-scoreB>=2)||scoreA>=cap) playFX('GAME WON', document.getElementById('lbl-player-a').textContent, '#f5c542', 'W', 'FINAL'); if ((scoreB>=target&&scoreB-scoreA>=2)||scoreB>=cap) playFX('GAME WON', document.getElementById('lbl-player-b').textContent, '#f5c542', 'W', 'FINAL'); }
-    function closeShotModal() { document.getElementById('shot-modal').style.display = 'none'; }
-    function resetMatch() { scoreA=0; scoreB=0; rallyHistory=[]; document.getElementById('score-a').textContent='0'; document.getElementById('score-b').textContent='0'; document.getElementById('rally-pips').innerHTML=''; }
+    function onCourtClick(e) { if (gameLocked || matchOver) return; const r = $('badminton-court').getBoundingClientRect(), x = ((e.clientX-r.left)/r.width)*100, y = ((e.clientY-r.top)/r.height)*100; const dot = $('shuttle-dot'); dot.style.display='none'; void dot.offsetWidth; dot.style.left=x+'%'; dot.style.top=y+'%'; dot.style.display='block'; pendingSide = x < 50 ? 'B' : 'A'; openShotModal(); }
+    function quickPoint(side) { if (gameLocked || matchOver) return; pendingSide = side; openShotModal(); }
+    function openShotModal() { const lbl = pendingSide==='A'?$('lbl-player-a').textContent:$('lbl-player-b').textContent; $('shot-side-title').textContent = `Point for ${lbl} — Select Shot`; $('shot-modal').style.display = 'flex'; }
+    function recordShot(shot) {
+      if (gameLocked || matchOver) return closeShotModal();
+      const target = Number($('pt-mode').value), cap = target===15?21:30;
+      if (pendingSide==='A') scoreA++; else scoreB++;
+      rallyHistory.push(pendingSide);
+      const winner = pendingSide==='A'?$('lbl-player-a').textContent:$('lbl-player-b').textContent;
+      closeShotModal();
+      updateScoreUI(pendingSide);
+      addCommentary(`${scoreA}-${scoreB}`, `${winner} scores with a ${shot.toUpperCase()}!`);
+      playFX(shot.toUpperCase(), `${winner} • ${scoreA}-${scoreB}`, pendingSide==='A'?'#06d9b9':'#ffbb61', shot.slice(0,2).toUpperCase(), 'POINT SCORED');
+      const aWins = (scoreA>=target&&scoreA-scoreB>=2)||scoreA>=cap, bWins = (scoreB>=target&&scoreB-scoreA>=2)||scoreB>=cap;
+      if (aWins || bWins) return finishGame(aWins ? 'A' : 'B');
+      const lead = pendingSide==='A'?scoreA:scoreB, other = pendingSide==='A'?scoreB:scoreA;
+      if (lead === (target === 21 ? 11 : 8) && other < lead) setTimeout(() => gameNo === 3 ? playFX('CHANGE OF ENDS', `Interval • ${winner} leads ${scoreA}-${scoreB}`, '#73bafb', '⇅', 'DECIDING GAME') : playFX('INTERVAL 60s', `${winner} leads ${scoreA}-${scoreB}`, '#73bafb', '60s', 'MATCH'), 900);
+      else if (lead >= target - 1 && lead > other) setTimeout(() => playFX(((pendingSide==='A'?gamesA:gamesB) === 1) ? 'MATCH POINT' : 'GAME POINT', winner, '#ffbb61', (pendingSide==='A'?gamesA:gamesB) === 1 ? 'MP' : 'GP', 'SCORING'), 900);
+      else if (scoreA === scoreB && scoreA >= target - 1) setTimeout(() => playFX('DEUCE', `${scoreA}-${scoreB}`, '#ffbb61', '=', 'SCORING'), 900);
+    }
+    function finishGame(side) {
+      const name = side === 'A' ? $('lbl-player-a').textContent : $('lbl-player-b').textContent;
+      if (side === 'A') gamesA++; else gamesB++;
+      gameScores.push({ a: scoreA, b: scoreB, w: side });
+      if (gamesA === 2 || gamesB === 2) {
+        matchOver = true; updateScoreUI();
+        setTimeout(() => playFX('MATCH WON', `${name} • ${gameScores.map(g => g.a + '-' + g.b).join(', ')}`, '#f5c542', 'W', 'FINAL'), 900);
+        addCommentary(gameScores.map(g => g.a + '-' + g.b).join(', '), `${name} wins the match!`);
+        return;
+      }
+      gameLocked = true; updateScoreUI();
+      setTimeout(() => playFX('GAME WON', `${name} • ${scoreA}-${scoreB}`, '#f5c542', 'G', 'GAME ' + gameNo), 900);
+      addCommentary(`${scoreA}-${scoreB}`, `${name} wins game ${gameNo}.`);
+      setTimeout(() => { gameNo++; scoreA = 0; scoreB = 0; rallyHistory = []; gameLocked = false; updateScoreUI(); if (gameNo === 3) playFX('DECIDING GAME', 'Game 3', '#ffbb61', 'G3', 'MATCH'); }, 3400);
+    }
+    function closeShotModal() { $('shot-modal').style.display = 'none'; }
+    function confirmReset() { if (confirm('Reset this match to 0-0?')) { resetMatch(); addCommentary('0-0', 'Match reset.'); } }
+    function resetMatch() { scoreA=0; scoreB=0; rallyHistory=[]; gamesA=0; gamesB=0; gameNo=1; gameScores=[]; gameLocked=false; matchOver=false; $('shuttle-dot').style.display='none'; updateScoreUI(); }
 
-    function updateTickerText() { const t = document.getElementById('admin-ticker-input').value.trim(); if (t) document.getElementById('ticker-live-text').textContent = t; }
-    function toggleTickerBar() { const b = document.getElementById('admin-ticker-bar'), show = b.style.display !== 'flex'; b.style.display = show ? 'flex' : 'none'; document.body.classList.toggle('has-ticker', show); }
-    function uploadGalleryPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onloadend = () => { galleryList.unshift(r.result); try{localStorage.setItem('alfs_gallery',JSON.stringify(galleryList.slice(0,12)));}catch(_){} renderGallery(); }; r.readAsDataURL(f); }
-    function renderGallery() { document.getElementById('gallery-grid').innerHTML = galleryList.length ? galleryList.map(s=>`<div class="gallery-item"><img src="${s}"/></div>`).join('') : '<p style="font-size:13px;color:var(--muted);">No photos yet.</p>'; }
-    async function saveAvatarBlob(blob) { const status = document.getElementById('upload-status'), email = currentUser?.email||'player'; renderAvatar(URL.createObjectURL(blob), email.slice(0,2).toUpperCase()); const r = new FileReader(); r.onloadend = () => { try{localStorage.setItem('alfs_avatar_'+email,r.result);}catch(_){} }; r.readAsDataURL(blob); if (sb && currentUser) { const fp = `${currentUser.id}-${Date.now()}.jpg`; const { error } = await sb.storage.from('player-photos').upload(fp, blob, { upsert:true, contentType:'image/jpeg' }); if (!error) { const { data:pub } = sb.storage.from('player-photos').getPublicUrl(fp); if (pub?.publicUrl) { await sb.from('players').update({ avatar_url:pub.publicUrl }).eq('email', email); status.textContent='Photo saved.'; return; } } } status.textContent='Photo saved locally.'; }
+    function updateTickerText() { const t = $('admin-ticker-input').value.trim(); if (t) $('ticker-live-text').textContent = t; }
+    function toggleTickerBar() { const b = $('admin-ticker-bar'), show = b.style.display !== 'flex'; b.style.display = show ? 'flex' : 'none'; document.body.classList.toggle('has-ticker', show); }
+    async function uploadGalleryPhoto(e) { const f = e.target.files?.[0]; if (!f) return; const data = await shrinkImage(f, 1080); if (!data) return; galleryList.unshift(data); galleryList = galleryList.slice(0,24); saveLS('alfs_gallery', galleryList); e.target.value=''; renderGallery(); }
+    function renderGallery() { $('gallery-grid').innerHTML = galleryList.length ? galleryList.map(s=>`<div class="gallery-item"><img src="${esc(s)}" alt=""/></div>`).join('') : '<div class="empty" style="grid-column:1/-1"><span class="big">🖼️</span>No photos yet.</div>'; }
+    async function saveAvatarBlob(blob) { const status = $('upload-status'), email = currentUser?.email||'player'; renderAvatar(URL.createObjectURL(blob), email.slice(0,2).toUpperCase()); const r = new FileReader(); r.onloadend = () => { try{localStorage.setItem('alfs_avatar_'+email,r.result);}catch(_){} }; r.readAsDataURL(blob); if (sb && currentUser) { try { const fp = `${currentUser.id}-${Date.now()}.jpg`; const { error } = await sb.storage.from('player-photos').upload(fp, blob, { upsert:true, contentType:'image/jpeg' }); if (!error) { const { data:pub } = sb.storage.from('player-photos').getPublicUrl(fp); if (pub?.publicUrl) { await sb.from('players').update({ avatar_url:pub.publicUrl }).eq('email', email); currentProfile.avatarUrl = pub.publicUrl; status.textContent='Photo saved.'; return; } } } catch (_) {} } status.textContent='Photo saved locally.'; }
     function handleFileUpload(e) { if (e.target.files?.[0]) saveAvatarBlob(e.target.files[0]); }
-    async function openCameraModal() { document.getElementById('camera-modal').style.display='flex'; try { cameraStream = await navigator.mediaDevices.getUserMedia({ video:{facingMode:'user'}, audio:false }); document.getElementById('camera-video').srcObject = cameraStream; } catch (_) { closeCameraModal(); } }
-    function captureCameraPhoto() { const v = document.getElementById('camera-video'), c = document.createElement('canvas'); c.width=400; c.height=400; c.getContext('2d').drawImage(v,0,0,400,400); c.toBlob(b=>{ if(b) saveAvatarBlob(b); closeCameraModal(); }, 'image/jpeg', 0.88); }
-    function closeCameraModal() { document.getElementById('camera-modal').style.display='none'; if (cameraStream) { cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; } }
-    async function shareProfile() { const text = `ALFS Badminton (Hapur)\nPlayer: ${currentProfile.name}\nW/L: ${currentProfile.wins}/${currentProfile.losses}`; if (navigator.share) { try { await navigator.share({ title:'ALFS Player', text, url:location.origin }); return; } catch (_) {} } await navigator.clipboard.writeText(text); document.getElementById('upload-status').textContent='Profile copied.'; }
-    function downloadPlayerCard() { const c = document.createElement('canvas'); c.width=600; c.height=340; const ctx = c.getContext('2d'), g = ctx.createLinearGradient(0,0,600,340); g.addColorStop(0,'#07111c'); g.addColorStop(1,'#0d3b38'); ctx.fillStyle=g; ctx.fillRect(0,0,600,340); ctx.strokeStyle='#06d9b9'; ctx.lineWidth=4; ctx.strokeRect(12,12,576,316); ctx.fillStyle='#06d9b9'; ctx.font='bold 24px sans-serif'; ctx.fillText('ALFS BADMINTON — PRIME X', 36, 56); ctx.fillStyle='#fff'; ctx.font='bold 34px sans-serif'; ctx.fillText(currentProfile.name, 36, 130); const a = document.createElement('a'); a.download='ALFS-Card.png'; a.href=c.toDataURL('image/png'); a.click(); }
-    function openTab(id, btn) { document.querySelectorAll('.view-section').forEach(s=>s.classList.remove('active')); document.getElementById('tab-'+id).classList.add('active'); if (btn) { document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); } }
-    function toggleTheme() { document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); }
-    async function logoutUser() { if (sb) await sb.auth.signOut(); location.reload(); }
+    async function openCameraModal() { $('camera-modal').style.display='flex'; try { cameraStream = await navigator.mediaDevices.getUserMedia({ video:{facingMode:'user'}, audio:false }); $('camera-video').srcObject = cameraStream; } catch (_) { closeCameraModal(); $('upload-status').textContent = 'Camera not available.'; } }
+    function captureCameraPhoto() { const v = $('camera-video'), c = document.createElement('canvas'); c.width=400; c.height=400; const s = Math.min(v.videoWidth || 400, v.videoHeight || 400); c.getContext('2d').drawImage(v, ((v.videoWidth||400)-s)/2, ((v.videoHeight||400)-s)/2, s, s, 0, 0, 400, 400); c.toBlob(b=>{ if(b) saveAvatarBlob(b); closeCameraModal(); }, 'image/jpeg', 0.88); }
+    function closeCameraModal() { $('camera-modal').style.display='none'; if (cameraStream) { cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; } }
+    async function shareProfile() { const text = `ALFS Badminton (Hapur)\nPlayer: ${currentProfile.name}\nPlayer ID: ${playerId()}\nW/L: ${currentProfile.wins}/${currentProfile.losses}\nPowered by Scoring Heroes`; if (navigator.share) { try { await navigator.share({ title:'ALFS Player', text, url:location.origin }); return; } catch (_) {} } try { await navigator.clipboard.writeText(text); $('upload-status').textContent='Profile copied.'; } catch (_) { $('upload-status').textContent='Could not share on this device.'; } }
+    function loadImg(src) { return new Promise(res => { if (!src) return res(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+    async function downloadPlayerCard() {
+      const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#061a24'); g.addColorStop(0.55, '#0b2f3a'); g.addColorStop(1, '#1d1a2c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 0.12; ctx.strokeStyle = '#19e6c1'; ctx.lineWidth = 60; ctx.beginPath(); ctx.arc(W - 80, 120, 260, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      const bar = ctx.createLinearGradient(0, 0, W, 0); bar.addColorStop(0, '#19e6c1'); bar.addColorStop(0.5, '#6ea8ff'); bar.addColorStop(1, '#ffb547'); ctx.fillStyle = bar; ctx.fillRect(0, 0, W, 14);
+      ctx.fillStyle = '#19e6c1'; ctx.font = '800 40px Outfit, sans-serif'; ctx.fillText('ALFS BADMINTON • HAPUR', 70, 110);
+      ctx.fillStyle = '#8a9bb0'; ctx.font = '700 28px Inter, sans-serif'; ctx.fillText('PRIME X PLAYER CARD', 70, 155);
+      const cx = W / 2, cy = 470, R = 210;
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R + 12, 0, Math.PI * 2); ctx.fillStyle = bar; ctx.fill(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      const av = await loadImg(currentProfile.avatarUrl || localStorage.getItem('alfs_avatar_' + (currentUser?.email || '')) || '');
+      if (av) { const s = Math.min(av.width, av.height); ctx.drawImage(av, (av.width - s) / 2, (av.height - s) / 2, s, s, cx - R, cy - R, R * 2, R * 2); }
+      else { ctx.fillStyle = '#123a44'; ctx.fillRect(cx - R, cy - R, R * 2, R * 2); ctx.fillStyle = '#19e6c1'; ctx.font = '900 150px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(initials(currentProfile.name), cx, cy + 6); }
+      ctx.restore(); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 78px Outfit, sans-serif'; ctx.fillText(String(currentProfile.name || 'Player').toUpperCase().slice(0, 22), cx, 790);
+      ctx.fillStyle = '#19e6c1'; ctx.font = '800 28px Inter, sans-serif'; ctx.fillText('PLAYER ID • ' + playerId(), cx, 840);
+      const pts = currentProfile.wins * 3 + currentProfile.losses + currentProfile.tournaments * 2;
+      [['WINS', currentProfile.wins, '#19e6c1'], ['LOSSES', currentProfile.losses, '#ff4d6d'], ['POINTS', pts, '#ffb547']].forEach((s, i) => {
+        const x = 110 + i * 300, y = 880; ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, 260, 190, 28); else ctx.rect(x, y, 260, 190); ctx.fill();
+        ctx.fillStyle = s[2]; ctx.font = '900 90px Outfit, sans-serif'; ctx.fillText(String(s[1]), x + 130, y + 115); ctx.fillStyle = '#8a9bb0'; ctx.font = '700 26px Inter, sans-serif'; ctx.fillText(s[0], x + 130, y + 160);
+      });
+      ctx.fillStyle = '#8a9bb0'; ctx.font = '700 24px Inter, sans-serif'; ctx.fillText('POWERED BY', cx, 1190);
+      const lg = await loadImg(SH_LOGO); if (lg) { const lw = 300, lh = lw * lg.height / lg.width; ctx.drawImage(lg, cx - lw / 2, 1205, lw, lh); }
+      const a = document.createElement('a'); a.download = 'ALFS-Card.png'; a.href = c.toDataURL('image/png'); a.click();
+    }
+    function openTab(id, btn) {
+      document.querySelectorAll('.view-section').forEach(s=>s.classList.remove('active'));
+      $('tab-'+id).classList.add('active');
+      document.querySelectorAll('.nav-item[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      toggleDrawer(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function syncThemeIcon() { $('theme-btn').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '🌙' : '☀️'; }
+    function toggleTheme() { const t = document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('alfs_theme', t); } catch (_) {} syncThemeIcon(); }
+    async function logoutUser() { if (cloudTimer) { clearTimeout(cloudTimer); await cloudSave(); } if (sb) { try { await sb.auth.signOut(); } catch (_) {} } location.reload(); }
 
     bootApp();
   </script>
